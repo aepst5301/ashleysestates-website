@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly Payment Calculator | Ashley Epstein</title>
+<meta name="description" content="Paste a StreetEasy link to see the full monthly cost of an NYC apartment, plus ways buyers can bring today's rate down.">
+<link rel="icon" href="/favicon.ico?v=4" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tools.css">
+<style>
+  .se { display:flex; border:1px solid #000; background:#fff; }
+  .se input { flex:1; min-width:0; height:58px; border:0; padding:0 18px; font-size:16px; outline:none; background:transparent; }
+  .se .btn { border:0; border-left:1px solid #000; min-height:58px; flex:none; }
+  .se-status { min-height:22px; margin-top:10px; font-size:13px; color:var(--muted); }
+  .se-status.ok { color:var(--good); } .se-status.bad { color:#a3261b; }
+  .addr { margin:30px 0 4px; font:600 12px/1.4 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .addr:empty { display:none; }
+  .mp { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:56px; align-items:start; margin-top:30px; }
+  .mp__form { display:flex; flex-direction:column; gap:20px; }
+  .down { display:grid; grid-template-columns:1fr 100px; gap:10px; } .down .input:last-child { text-align:center; }
+  .rate-src { font-size:11px; letter-spacing:0; text-transform:none; font-weight:400; color:var(--muted); }
+  .sum { padding-bottom:22px; border-bottom:1px solid #000; margin-bottom:8px; }
+  .sum .big { margin-top:8px; }
+
+  /* Rate strategies */
+  .strat { margin-top:96px; }
+  .strat__head { max-width:760px; }
+  .strat__head h2 { font-size:44px; text-transform:uppercase; margin-top:12px; }
+  .strat__head p { margin-top:14px; color:var(--text); }
+  .tabs { display:flex; gap:0; margin-top:36px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; }
+  .tabs button { flex:none; background:none; border:0; padding:14px 18px; font:600 13px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; transition:color .2s, border-color .2s; }
+  .tabs button[aria-selected="true"] { color:#000; border-color:#000; }
+  .tabpanel { padding-top:32px; }
+  .tabpanel[hidden] { display:none; }
+  .yrs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+  .yr { border:1px solid var(--line); padding:20px 20px 18px; background:#fff; }
+  .yr.full { background:#000; color:#fff; border-color:#000; }
+  .yr .eyebrow { color:inherit; opacity:.7; }
+  .yr .r { font:400 40px/1 var(--serif); margin-top:12px; font-variant-numeric:tabular-nums; }
+  .yr .p { font-weight:600; margin-top:10px; font-variant-numeric:tabular-nums; }
+  .yr .s { font-size:13px; margin-top:4px; color:var(--good); }
+  .yr.full .s { color:#cfcfcf; }
+  .kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:14px; }
+  .kpi { background:var(--soft); padding:22px 20px; }
+  .kpi .v { font:400 34px/1.05 var(--serif); margin-top:8px; font-variant-numeric:tabular-nums; }
+  .kpi p { font-size:13px; color:var(--text); margin-top:6px; }
+  .explain { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 56px; margin-top:32px; }
+  .explain h4 { font:600 14px/1.3 var(--sans); margin-bottom:6px; }
+  .explain p { font-size:14px; color:var(--text); }
+  .pts { display:flex; align-items:center; gap:18px; margin-bottom:24px; flex-wrap:wrap; }
+  .pts input[type=range] { flex:1; min-width:200px; accent-color:#000; }
+  .pts output { font-weight:600; min-width:140px; }
+  .cmp { width:100%; border-collapse:collapse; font-size:15px; }
+  .cmp th, .cmp td { padding:13px 14px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  .cmp th:first-child, .cmp td:first-child { text-align:left; }
+  .cmp thead th { font:600 12px/1.2 var(--sans); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid #000; }
+  .cmp tr.hl td { font-weight:600; background:var(--soft); }
+  .cmp-wrap { overflow-x:auto; }
+  .cta { margin-top:72px; display:flex; justify-content:space-between; align-items:center; gap:24px; padding:36px 40px; background:var(--stone); }
+  .cta h2 { font-size:30px; text-transform:uppercase; }
+  .cta p { margin-top:6px; color:var(--text); }
+  @media (max-width:960px) { .mp { grid-template-columns:1fr; gap:32px; } .yrs { grid-template-columns:repeat(2,minmax(0,1fr)); } .explain { grid-template-columns:1fr; } }
+  @media (max-width:768px) {
+    .se { flex-direction:column; } .se .btn { border-left:0; border-top:1px solid #000; width:100%; }
+    .strat { margin-top:64px; } .strat__head h2 { font-size:30px; }
+    .kpis { grid-template-columns:1fr; } .yr .r { font-size:32px; }
+    .cta { flex-direction:column; align-items:stretch; padding:26px 20px; } .cta .btn { width:100%; }
+    .cmp { font-size:13px; } .cmp th, .cmp td { padding:11px 8px; }
+  }
+</style>
+</head>
+<body data-page="payment">
+
+<header class="tool-hero">
+  <p class="eyebrow">Buyer tools</p>
+  <h1>Monthly payment calculator</h1>
+  <p class="lede">See the full monthly cost of an apartment: mortgage, common charges or maintenance, and taxes. Paste a StreetEasy link and the numbers fill in for you.</p>
+</header>
+
+<main class="tool">
+  <form class="se" id="seForm" onsubmit="return false" aria-label="Load a StreetEasy listing">
+    <input id="seUrl" type="url" inputmode="url" placeholder="Paste a StreetEasy listing link" aria-label="StreetEasy listing link" autocomplete="off">
+    <button class="btn btn--fill" id="seBtn" type="submit">Fill in</button>
+  </form>
+  <p class="se-status" id="seStatus" role="status"></p>
+  <p class="addr" id="addr"></p>
+
+  <div class="mp">
+    <form class="mp__form" onsubmit="return false" aria-label="Payment details">
+      <div class="field">
+        <span>Property type</span>
+        <div class="seg" role="group" aria-label="Property type">
+          <button type="button" data-type="condo" aria-pressed="true">Condo</button>
+          <button type="button" data-type="coop" aria-pressed="false">Co-op</button>
+        </div>
+      </div>
+      <label class="field"><span>Home price</span><input class="input" id="price" inputmode="numeric" autocomplete="off"></label>
+      <div class="field">
+        <span>Down payment <small id="minDown"></small></span>
+        <div class="down">
+          <input class="input" id="down" inputmode="numeric" autocomplete="off" aria-label="Down payment in dollars">
+          <input class="input" id="downPct" inputmode="decimal" autocomplete="off" aria-label="Down payment percent">
+        </div>
+      </div>
+      <div class="row2">
+        <label class="field"><span>Loan term</span>
+          <select class="input" id="term"><option value="30">30 years</option><option value="15">15 years</option></select></label>
+        <label class="field"><span>Interest rate</span><input class="input" id="rate" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <p class="rate-src" id="rateSrc" style="margin-top:-10px">Editable estimate</p>
+      <label class="field"><span id="chargesLabel">Common charges <small>· monthly</small></span><input class="input" id="charges" inputmode="numeric" autocomplete="off"></label>
+      <label class="field" id="taxField"><span>Real estate taxes <small>· monthly</small></span><input class="input" id="taxes" inputmode="numeric" autocomplete="off"></label>
+    </form>
+
+    <section class="panel" aria-live="polite" aria-label="Estimated monthly payment">
+      <div class="sum"><p class="eyebrow">Estimated monthly payment</p><div class="big" id="total">$0</div></div>
+      <ul class="lines">
+        <li><span>Mortgage amount</span><b id="oLoan">--</b></li>
+        <li><span>Mortgage payment<small>Principal and interest</small></span><b id="oPI">--</b></li>
+        <li><span id="oChargesLabel">Common charges<small>Building operations and shared upkeep</small></span><b id="oCharges">--</b></li>
+        <li id="oTaxRow"><span>Real estate taxes<small>NYC property tax for the unit</small></span><b id="oTax">--</b></li>
+        <li class="total"><span>Total monthly</span><b id="oTotal">--</b></li>
+      </ul>
+      <p class="note" style="margin-top:18px">Estimates only. Homeowner's insurance and any mortgage insurance aren't included. Rates, terms and approval depend on your lender and credit; confirm with your lender.</p>
+    </section>
+  </div>
+
+  <!-- Rate strategies: all numbers below follow the inputs above -->
+  <section class="strat" id="strategies">
+    <div class="strat__head reveal">
+      <p class="eyebrow">Today's rate isn't the whole story</p>
+      <h2>Ways to bring the rate down</h2>
+      <p>A high headline rate doesn't mean you're stuck with that payment. Buyers can negotiate a lower rate, or buy one down, and it often does more for the monthly payment than a price cut. These numbers update with the apartment above.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Rate strategies">
+      <button role="tab" id="t-321" aria-controls="p-321" aria-selected="true">3-2-1 buydown</button>
+      <button role="tab" id="t-21" aria-controls="p-21" aria-selected="false" tabindex="-1">2-1 buydown</button>
+      <button role="tab" id="t-perm" aria-controls="p-perm" aria-selected="false" tabindex="-1">Permanent buydown</button>
+      <button role="tab" id="t-cmp" aria-controls="p-cmp" aria-selected="false" tabindex="-1">Credit vs. price cut</button>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="p-321" aria-labelledby="t-321">
+      <div class="yrs" id="y321"></div>
+      <div class="kpis" id="k321"></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p-21" aria-labelledby="t-21" hidden>
+      <div class="yrs" id="y21"></div>
+      <div class="kpis" id="k21"></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p-perm" aria-labelledby="t-perm" hidden>
+      <div class="pts"><label class="label" for="points">Points paid</label><input type="range" id="points" min="0" max="4" step="1" value="2" aria-describedby="ptsOut"><output id="ptsOut"></output></div>
+      <div class="kpis" id="kPerm"></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p-cmp" aria-labelledby="t-cmp" hidden>
+      <div class="cmp-wrap"><table class="cmp" id="cmp"></table></div>
+      <p class="note" style="margin-top:14px" id="cmpNote"></p>
+    </div>
+
+    <div class="explain">
+      <div class="reveal"><h4>What's a temporary buydown?</h4><p>The rate starts lower for the first one to three years, then steps up to the full note rate. In a 3-2-1, year one is 3 points lower, year two 2 points, year three 1 point. A 2-1 starts 2 points lower. The cost is paid up front, usually by the seller as a credit, and roughly equals the payments it saves.</p></div>
+      <div class="reveal"><h4>What's a permanent buydown?</h4><p>You pay "points" at closing to lower the rate for the life of the loan. As a rule of thumb, one point (1% of the loan) lowers the rate about 0.25%. It pays off if you keep the loan past the break-even point.</p></div>
+      <div class="reveal"><h4>Who pays for it?</h4><p>Often the seller. Instead of cutting the price, a seller can offer a credit toward a buydown, which keeps the contract price up and lowers your payment more. Lenders cap seller credits: typically 3% of the price with under 10% down, 6% with 10–25% down, and 9% with more than 25% down.</p></div>
+      <div class="reveal"><h4>What to keep in mind</h4><p>With a temporary buydown you're qualified at the full rate, and the step-ups are disclosed up front, so there are no surprises. Co-op boards review the full payment too. Availability depends on the lender and loan program, so ask early.</p></div>
+    </div>
+  </section>
+
+  <div class="cta reveal">
+    <div><h2>Run your real numbers</h2><p>Ashley works with lenders who offer buydowns and can help structure a seller credit into your offer.</p></div>
+    <a class="btn btn--fill" href="mailto:a.epstein@casa-blanca.com?subject=Monthly%20payment%20and%20buydown%20question">Email Ashley</a>
+  </div>
+</main>
+
+<script src="/assets/chrome.js" defer></script>
+<script defer>
+addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id);
+  const { money, num, pmt } = window.zs;
+  const API = '/api/listing';
+  let type = 'condo', rateTouched = false, benchmark = { 30: 6.5, 15: 5.75 };
+
+  const setMoney = (el, v) => { el.value = v ? '$' + Math.round(v).toLocaleString('en-US') : ''; };
+  const setPct = (p) => { $('downPct').value = (Math.round(p * 100) / 100) + '%'; };
+  const vals = () => {
+    const price = num($('price').value), down = Math.min(num($('down').value), price);
+    const loan = Math.max(0, price - down), years = +$('term').value || 30, rate = num($('rate').value);
+    return { price, down, loan, years, rate, charges: num($('charges').value), taxes: type === 'coop' ? 0 : num($('taxes').value) };
+  };
+
+  function setType(t) {
+    type = t;
+    document.querySelectorAll('[data-type]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.type === t)));
+    const coop = t === 'coop';
+    $('chargesLabel').innerHTML = (coop ? 'Maintenance' : 'Common charges') + ' <small>· monthly</small>';
+    $('oChargesLabel').innerHTML = coop ? 'Maintenance<small>Includes the building\'s property taxes</small>' : 'Common charges<small>Building operations and shared upkeep</small>';
+    $('taxField').style.display = coop ? 'none' : ''; $('oTaxRow').style.display = coop ? 'none' : '';
+    recalc();
+  }
+
+  function recalc() {
+    const v = vals();
+    const pi = pmt(v.loan, v.rate, v.years);
+    $('oLoan').textContent = money(v.loan);
+    $('oPI').textContent = money(pi);
+    $('oCharges').textContent = money(v.charges, v.charges % 1 ? 2 : 0);
+    $('oTax').textContent = money(v.taxes, v.taxes % 1 ? 2 : 0);
+    const total = pi + v.charges + v.taxes;
+    $('oTotal').textContent = money(total); $('total').textContent = money(total);
+    strategies(v, pi);
+  }
+
+  // ---------- Rate strategies ----------
+  const pctTxt = (r) => (+(+r).toFixed(2)) + '%';
+  const r2 = (r) => +(Math.max(0, r)).toFixed(3);
+  function tempBuydown(v, steps) {
+    const full = pmt(v.loan, v.rate, v.years);
+    const yrs = steps.map((s) => { const rate = r2(v.rate - s); const p = pmt(v.loan, rate, v.years); return { rate, p, save: full - p }; });
+    const cost = yrs.reduce((s, y) => s + y.save * 12, 0);
+    return { full, yrs, cost };
+  }
+  function renderTemp(id, kid, v, steps) {
+    const b = tempBuydown(v, steps);
+    const cards = b.yrs.map((y, i) => `<div class="yr"><p class="eyebrow">Year ${i + 1}</p><div class="r">${pctTxt(y.rate)}</div><p class="p">${money(y.p)} / mo</p><p class="s">Saves ${money(y.save)} / mo</p></div>`).join('');
+    $(id).innerHTML = cards + `<div class="yr full"><p class="eyebrow">Years ${steps.length + 1}–${v.years}</p><div class="r">${pctTxt(v.rate)}</div><p class="p">${money(b.full)} / mo</p><p class="s">Full payment</p></div>`;
+    const cut = b.cost, cutSave = pmt(v.loan, v.rate, v.years) - pmt(Math.max(0, v.loan - cut * (v.loan / Math.max(v.price, 1))), v.rate, v.years);
+    $(kid).innerHTML = `
+      <div class="kpi"><p class="eyebrow">Buyer saves, ${steps.length} years</p><div class="v">${money(b.cost)}</div><p>Across ${steps.length * 12} lower payments</p></div>
+      <div class="kpi"><p class="eyebrow">Typical cost</p><div class="v">${money(b.cost)}</div><p>About ${v.loan ? ((b.cost / v.loan) * 100).toFixed(2) : '0'}% of the loan, usually a seller credit</p></div>
+      <div class="kpi"><p class="eyebrow">Same money as a price cut</p><div class="v">${money(cutSave * steps.length * 12)}</div><p>What a ${money(cut)} price reduction would save you over the same ${steps.length} years</p></div>`;
+  }
+  function renderPerm(v) {
+    const pts = +$('points').value, cut = pts * .25, rate = r2(v.rate - cut);
+    const full = pmt(v.loan, v.rate, v.years), p = pmt(v.loan, rate, v.years), save = full - p, cost = v.loan * pts / 100;
+    const be = save > 0 ? Math.ceil(cost / save) : 0;
+    $('ptsOut').textContent = pts ? `${pts} point${pts > 1 ? 's' : ''} · ${pctTxt(rate)} rate` : 'No points';
+    $('kPerm').innerHTML = `
+      <div class="kpi"><p class="eyebrow">New payment</p><div class="v">${money(p)}</div><p>${pts ? `Saves ${money(save)} a month for the life of the loan` : 'Same as the full-rate payment'}</p></div>
+      <div class="kpi"><p class="eyebrow">Cost at closing</p><div class="v">${money(cost)}</div><p>${pts}% of the loan amount, paid by you or as a seller credit</p></div>
+      <div class="kpi"><p class="eyebrow">Break-even</p><div class="v">${be ? (be >= 12 ? (be / 12).toFixed(1) + ' yrs' : be + ' mo') : '--'}</div><p>${be ? `After ${be} months, every payment is money saved` : 'Add points to see the break-even'}</p></div>`;
+  }
+  function renderCmp(v) {
+    // Credit equal to a 2-1 buydown's cost, used three ways
+    const credit = Math.round(tempBuydown(v, [2, 1]).cost / 1000) * 1000 || 0;
+    const full = pmt(v.loan, v.rate, v.years);
+    const ltv = v.price ? v.loan / v.price : 0;
+    const cutPrice = Math.max(0, v.price - credit), cutLoan = cutPrice * ltv, cutP = pmt(cutLoan, v.rate, v.years);
+    const t21 = tempBuydown(v, [2, 1]);
+    const ptsBuy = v.loan ? Math.min(4, Math.floor((credit / v.loan) * 100 * 4) / 4) : 0; // points the credit could buy
+    const permRate = r2(v.rate - ptsBuy * .25), permP = pmt(v.loan, permRate, v.years);
+    const cols = [
+      ['As offered', v.price, v.rate, full, full, 0],
+      [`Price cut ${money(credit)}`, cutPrice, v.rate, cutP, cutP, (full - cutP) * 36],
+      ['2-1 buydown credit', v.price, r2(v.rate - 2), t21.yrs[0].p, full, t21.cost],
+      ['Permanent buydown credit', v.price, permRate, permP, permP, (full - permP) * 36],
+    ];
+    const row = (label, f, hl) => `<tr${hl ? ' class="hl"' : ''}><td>${label}</td>${cols.map(f).join('')}</tr>`;
+    $('cmp').innerHTML = `<thead><tr><th></th>${cols.map((c) => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>
+      ${row('Price', (c) => `<td>${money(c[1])}</td>`)}
+      ${row('Starting rate', (c) => `<td>${pctTxt(c[2])}</td>`)}
+      ${row('Year-1 payment', (c) => `<td>${money(c[3])}</td>`)}
+      ${row('Monthly savings, year 1', (c, i) => `<td>${i ? money(full - c[3]) : '--'}</td>`, true)}
+      ${row('Savings over 3 years', (c, i) => `<td>${i ? money(c[5]) : '--'}</td>`, true)}
+      ${row('Payment after year 3', (c) => `<td>${money(c[4])}</td>`)}
+    </tbody>`;
+    $('cmpNote').textContent = `Same seller concession (${money(credit)}) used three ways. Payments are principal and interest with ${Math.round((1 - ltv) * 100)}% down. A permanent buydown assumes about 0.25% off the rate per point.`;
+  }
+  function strategies(v) {
+    const ok = v.loan > 0 && v.rate > 0;
+    document.getElementById('strategies').style.opacity = ok ? '' : '.4';
+    if (!ok) return;
+    renderTemp('y321', 'k321', v, [3, 2, 1]);
+    renderTemp('y21', 'k21', v, [2, 1]);
+    renderPerm(v); renderCmp(v);
+  }
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const selectTab = (t) => tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; });
+  tabs.forEach((t, i) => {
+    t.onclick = () => selectTab(t);
+    t.onkeydown = (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; selectTab(n); n.focus(); } };
+  });
+  $('points').oninput = () => renderPerm(vals());
+
+  // ---------- Inputs ----------
+  $('price').addEventListener('input', () => { const p = num($('price').value); setMoney($('price'), p); setMoney($('down'), p * num($('downPct').value) / 100); recalc(); });
+  $('down').addEventListener('input', () => { const p = num($('price').value), d = num($('down').value); setMoney($('down'), d); setPct(p ? d / p * 100 : 0); recalc(); });
+  $('downPct').addEventListener('input', () => { const raw = $('downPct').value.replace(/[^\d.]/g, ''); let pc = num(raw); if (pc > 100) pc = 100; $('downPct').value = raw; setMoney($('down'), num($('price').value) * pc / 100); recalc(); });
+  $('downPct').addEventListener('blur', () => setPct(num($('downPct').value)));
+  $('rate').addEventListener('input', () => { rateTouched = true; recalc(); });
+  $('rate').addEventListener('blur', () => { const r = num($('rate').value); $('rate').value = r ? r + '%' : ''; recalc(); });
+  $('term').addEventListener('change', () => { if (!rateTouched) $('rate').value = benchmark[$('term').value] + '%'; recalc(); });
+  ['charges', 'taxes'].forEach((id) => $(id).addEventListener('input', () => { setMoney($(id), num($(id).value)); recalc(); }));
+  document.querySelectorAll('[data-type]').forEach((b) => b.onclick = () => setType(b.dataset.type));
+
+  // ---------- StreetEasy autofill ----------
+  const status = (msg, cls) => { $('seStatus').textContent = msg; $('seStatus').className = 'se-status' + (cls ? ' ' + cls : ''); };
+  async function loadListing() {
+    const url = $('seUrl').value.trim();
+    if (!/streeteasy\.com\//i.test(url)) { status('Paste a StreetEasy listing link, like streeteasy.com/building/…', 'bad'); $('seUrl').focus(); return; }
+    $('seBtn').disabled = true; status('Reading the listing…');
+    try {
+      const r = await fetch(`${API}?url=${encodeURIComponent(url)}`);
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'Could not read that listing.');
+      const coop = /co-?op/i.test(d.buildingType || '') && !/condop/i.test(d.buildingType || '');
+      setType(coop ? 'coop' : 'condo');
+      if (d.price) setMoney($('price'), d.price);
+      const minDown = d.minDownPercent || (coop ? 20 : 10);
+      const pc = Math.max(20, minDown);
+      setPct(pc); setMoney($('down'), num($('price').value) * pc / 100);
+      $('minDown').textContent = d.minDownPercent ? `· building minimum ${d.minDownPercent}%` : '';
+      const charges = coop ? d.maintenance : d.commonCharges;
+      setMoney($('charges'), charges || 0); $('charges').value = charges ? money(charges, charges % 1 ? 2 : 0) : '';
+      $('taxes').value = !coop && d.taxes ? money(d.taxes, d.taxes % 1 ? 2 : 0) : '';
+      if (d.rate30) { benchmark[30] = d.rate30; if (d.rate15) benchmark[15] = d.rate15; }
+      if (d.rate30 && !rateTouched) { $('rate').value = benchmark[$('term').value] + '%'; $('rateSrc').textContent = `${d.rateSource || 'Market average'}${d.rateAsOf ? ', week of ' + d.rateAsOf : ''} · editable`; }
+      $('addr').textContent = [d.address, d.neighborhood].filter(Boolean).join(' · ');
+      const missing = [!d.price && 'price', !charges && (coop ? 'maintenance' : 'common charges'), !coop && !d.taxes && 'taxes'].filter(Boolean);
+      status(missing.length ? `Loaded. StreetEasy didn't list the ${missing.join(' or ')}; add ${missing.length > 1 ? 'them' : 'it'} below.` : 'Loaded from StreetEasy. Every number is still editable.', 'ok');
+      recalc();
+    } catch (e) { status(e.message || 'Something went wrong. Try again, or fill in the numbers yourself.', 'bad'); }
+    finally { $('seBtn').disabled = false; }
+  }
+  $('seForm').addEventListener('submit', loadListing);
+
+  // ---------- Defaults + today's rate ----------
+  setMoney($('price'), 800000); setPct(20); setMoney($('down'), 160000);
+  $('charges').value = '$1,000'; $('taxes').value = '$450';
+  $('rate').value = benchmark[30] + '%';
+  recalc();
+  fetch(`${API}?rate=1`).then((r) => r.json()).then((d) => {
+    if (!d.rate30) return;
+    benchmark[30] = d.rate30; if (d.rate15) benchmark[15] = d.rate15;
+    if (!rateTouched && $('term').value === '30') { $('rate').value = d.rate30 + '%'; recalc(); }
+    $('rateSrc').textContent = `${d.rateSource}, week of ${d.rateAsOf} · editable`;
+  }).catch(() => {});
+});
+</script>
+</body>
+</html>

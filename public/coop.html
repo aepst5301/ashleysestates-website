@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Co-op Checklist | Ashley Epstein</title>
+<meta name="description" content="Everything for a winning co-op offer package: the REBNY financial statement, buyer bio, pre-approval letter, proof of funds, and extra documents some sellers ask for.">
+<link rel="icon" href="/favicon.ico?v=4" sizes="32x32"><link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tools.css">
+<style>
+.cwrap{font-size:15px;line-height:1.6;color:var(--text)}
+.skip{position:absolute;left:12px;top:-80px;z-index:90;background:#000;color:#fff;padding:10px 14px;font-weight:600}
+.skip:focus{top:12px}
+p,li{text-wrap:pretty}
+
+/* hero: text left, Ashley right */
+.chero{max-width:1180px;margin:0 auto;padding:64px var(--gutter) 60px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.chero h1{font-size:clamp(40px,4.4vw,58px);line-height:1.04;text-transform:uppercase;letter-spacing:.005em;margin-top:16px;text-wrap:balance}
+.chero h1 em{font-style:normal;color:var(--muted)}
+.chero .lede{margin-top:20px;max-width:50ch;font-size:17px;color:var(--text)}
+.progress{margin-top:34px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.bar{flex:1 1 220px;max-width:420px;height:4px;background:var(--line);overflow:hidden;border-radius:2px}
+.bar i{display:block;height:100%;width:0;background:#000;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.count{font-weight:600;font-size:14px;color:#000;font-variant-numeric:tabular-nums}
+.count small{font-weight:400;font-size:13px;color:var(--muted)}
+.chero__photo{margin:0;background:var(--stone)}
+.chero__photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+
+/* steps */
+.band{background:var(--soft);padding:56px 0 72px}
+.list{max-width:1180px;margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;gap:20px}
+.step{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:128px minmax(0,1fr);transition:opacity .25s}
+.num{background:var(--stone);color:#000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:28px 8px;gap:16px}
+.num b{font:400 84px/.8 var(--serif);font-variant-numeric:lining-nums}
+.tick-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.num .tick{width:44px;height:44px;border:1px solid #000;border-radius:0;display:grid;place-items:center;cursor:pointer;background:#fff;color:transparent;transition:background-color .2s,color .2s,transform .12s}
+.num .tick:hover{color:#c9c6bf}
+.num .tick:active{transform:scale(.94)}
+.num .tick svg{width:22px;height:22px}
+.num .tick-l{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center}
+.body{padding:30px 34px 32px;min-width:0}
+.kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.badge{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid #000;color:#000;padding:3px 9px}
+.step h2{font-size:clamp(24px,2.4vw,31px);line-height:1.12;text-transform:uppercase;letter-spacing:.005em;margin:0 0 14px;text-wrap:balance}
+.step p{margin:0 0 12px;color:var(--text);max-width:66ch}
+.step p b{color:#000;font-weight:600}
+.step p a{text-decoration:underline;text-underline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:20px;align-items:center}
+.acts .btn{gap:10px}
+.acts .btn svg{width:16px;height:16px;flex:none}
+.mail{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;padding:2px 2px 2px 14px;font-weight:600;font-size:15px;color:#000}
+.mail .addr{user-select:all}
+.copylbl{font-weight:600;font-size:14px;color:#000}
+.cp{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;background:transparent;color:var(--muted);cursor:pointer;transition:background-color .2s,color .2s}
+.cp:active{transform:scale(.94)}
+.cp:hover{background:var(--soft);color:#000}
+.cp svg{width:18px;height:18px}
+.cp.ok{color:var(--good)}
+.fine{font-size:13px;color:var(--muted)}
+p.fine.after{margin-top:12px}
+
+/* lenders */
+.lenders{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:18px 0 4px;align-items:start}
+.lender{border:1px solid var(--line);padding:14px 16px;background:var(--soft);min-width:0}
+.lender .bank{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lender .nm{font:400 21px/1.15 var(--serif);color:#000;margin:4px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lender .ttl{font-size:12.5px;line-height:1.5;color:var(--muted)}
+.lender .ttl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lender summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.lender summary::-webkit-details-marker{display:none}
+.lender summary>div{min-width:0;flex:1}
+.lender .tri{flex:none;width:0;height:0;margin-top:4px;border-left:7px solid #000;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .2s}
+.lender[open] .tri{transform:rotate(90deg)}
+.lender .ct{margin-top:8px;padding-left:17px;font-size:13px;display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}
+.lender .ct a{color:#000;overflow-wrap:anywhere;padding:3px 0}
+.lender .ct a:hover{text-decoration:underline}
+.flow{margin:4px 0 14px;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--text);max-width:70ch}
+.flow li::marker{color:#000}
+.flow b{color:#000;font-weight:600}
+.callout{border-left:2px solid #000;padding:12px 16px;margin-top:16px;background:var(--soft);color:#000;font-size:14px;max-width:72ch}
+
+/* done state */
+.step.done{opacity:.6}
+.step.done h2{text-decoration:line-through;text-decoration-color:#000;text-decoration-thickness:1px}
+.step.done .tick{background:#000;border-color:#000;color:#fff}
+.step.done .num b{color:#b9b6ae}
+
+.optdiv{display:flex;align-items:center;gap:16px;margin:16px 0 4px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.optdiv::before,.optdiv::after{content:"";flex:1;height:0;border-top:1px solid #d8d6d0}
+.qline{max-width:1180px;margin:32px auto 0;padding:0 var(--gutter);font-size:14px;color:var(--text)}
+.qline a{text-decoration:underline;text-underline-offset:3px;color:#000}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000;color:#fff;padding:12px 18px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:75;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1}
+
+@media (max-width:900px){
+  .chero{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:44px;padding-bottom:44px}
+}
+@media (max-width:680px){
+  .chero h1{font-size:36px}
+  .chero .lede{font-size:16px}
+  .band{padding:32px 0 48px}
+  .step{grid-template-columns:minmax(0,1fr)}
+  .num{flex-direction:row;justify-content:space-between;align-items:center;padding:14px 20px}
+  .num b{font-size:56px}
+  .tick-wrap{flex-direction:row;gap:10px}
+  .body{padding:22px 20px 24px}
+  .acts .btn{width:100%}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}.tick:active,.cp:active{transform:none}}
+</style>
+</head>
+<body data-page="coop">
+<a class="skip" href="#steps">Skip to the steps</a>
+
+<div class="cwrap">
+<header class="chero">
+  <div class="chero__text">
+    <p class="eyebrow">Co-op offer package</p>
+    <h1>A <em>winning</em> co-op offer, step&nbsp;by&nbsp;step</h1>
+    <p class="lede">The board and the seller want proof you're ready. Most people finish these in one evening, then Ashley takes it from there.</p>
+    <div class="progress" aria-live="polite">
+      <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+      <div class="count" id="count">0 of 4 done <small>· step 5 only if asked</small></div>
+    </div>
+  </div>
+  <figure class="chero__photo"><div style="aspect-ratio:4/3;background:#d8d5ce;position:relative"><span style="position:absolute;left:16px;bottom:12px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8f8a80">Photo of Ashley with a client</span></div></figure>
+</header>
+
+<div class="band">
+<main class="list" id="steps">
+
+  <article class="step" data-step="1">
+    <div class="num"><b>1</b><div class="tick-wrap"><button class="tick" type="button" aria-pressed="false" aria-label="Mark step 1 done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tick-l">Done?</div></div></div>
+    <div class="body">
+      <h2>Fill out the REBNY Financial Statement</h2>
+      <p>This is the standard Real Estate Board of New York (REBNY) financial statement that every co-op board asks for: your income, monthly expenses, what you own and what you owe. The page adds up the totals for you and shows the finished form as you type. When you're done, click <b>Share with Ashley</b>: the page builds your PDF and an Excel copy and helps you email both to her.</p>
+      <p>It also works out your <b>down payment</b>, which you'll need for Step 4. Many co-ops ask for 20%, some ask for 25% or more, and you can always put down more or pay all cash.</p>
+      <div class="acts"><a class="btn btn--fill" href="/coop/step-1">Start the financial statement <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="fine">Everything you type stays on your device.</span></div>
+    </div>
+  </article>
+
+  <article class="step" data-step="2">
+    <div class="num"><b>2</b><div class="tick-wrap"><button class="tick" type="button" aria-pressed="false" aria-label="Mark step 2 done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tick-l">Done?</div></div></div>
+    <div class="body">
+      <h2>Write your buyer bio</h2>
+      <p>A short paragraph about who you are, written for the board. It's not a love letter to the apartment. It shows you're responsible, steady and easy to approve. Start from three bios that have won offers before, and have AI tailor one to you, this building and this neighborhood.</p>
+      <div class="acts"><a class="btn btn--dark" href="/coop/step-2">See the sample bios <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </article>
+
+  <article class="step" data-step="3">
+    <div class="num"><b>3</b><div class="tick-wrap"><button class="tick" type="button" aria-pressed="false" aria-label="Mark step 3 done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tick-l">Done?</div></div></div>
+    <div class="body">
+      <div class="kicker"><span class="badge">If financing</span></div>
+      <h2>Get your pre-approval letter</h2>
+      <p><b>You only need this if you're financing the purchase.</b> Paying all cash? You can skip straight to Step 4.</p>
+      <p>A financing pre-approval letter shows the seller and the board that you can get the loan. Here's how it works:</p>
+      <ul class="flow">
+        <li><b>Using one of Ashley's preferred lenders?</b> Let Ashley make the introduction. She'll set the stage and share the context up front, so you don't have to explain everything yourself. You can also reach out to them directly: click a lender below to see their phone and email.</li>
+        <li><b>Already have a lender?</b> Make sure they know NYC co-op sales well. Co-op financing has its own rules, and not every lender handles it. Then set up a discovery call.</li>
+        <li><b>If the lender has an onboarding form, fill it out before your discovery call.</b> They'll come to the call already knowing your numbers, which makes it a much more productive conversation.</li>
+      </ul>
+      <p>These are Ashley's preferred lenders. Each one knows NYC co-op financing.</p>
+      <div class="lenders">
+        <details class="lender"><summary><span class="tri" aria-hidden="true"></span><div><div class="bank">Citizens</div><div class="nm">Adam Dahill</div><div class="ttl"><span>VP, Mortgage Sales Manager</span><span>NMLS #66099</span></div></div></summary>
+          <div class="ct" data-c="XSJtb2Mua25hYnNuZXppdGljQGxsaWhhZC5tYWRhIiwiMDEwNjY5NjcxOTErIiwiMDEwNi02OTYgKTcxOSgiWw=="></div></details>
+        <details class="lender"><summary><span class="tri" aria-hidden="true"></span><div><div class="bank">Guaranteed Rate Affinity</div><div class="nm">Brian Scott Cohen</div><div class="ttl"><span>SVP of Mortgage Lending</span><span>NMLS #410025</span></div></div></summary>
+          <div class="ct" data-c="XSJtb2MuZXRhcmFyZ0BuZWhvY3R0b2NzbmFpcmIiLCI5MDA4NDg1NjQ2MSsiLCI5MDA4LTQ4NSApNjQ2KCJb"></div></details>
+        <details class="lender"><summary><span class="tri" aria-hidden="true"></span><div><div class="bank">Chase</div><div class="nm">Christopher D. Ruddle</div><div class="ttl"><span>Sr. Home Lending Advisor II</span><span>NMLS #602271</span></div></div></summary>
+          <div class="ct" data-c="XSJtb2MuZXNhaGNAZWxkZHVyLmQucmVocG90c2lyaGMiLCIxNzU4MTI3NzE5MSsiLCIxNzU4LTEyNyApNzE5KCJb"></div></details>
+        <details class="lender"><summary><span class="tri" aria-hidden="true"></span><div><div class="bank">TD Bank</div><div class="nm">Jim Kroll</div><div class="ttl"><span>Mortgage Loan Officer</span><span>NMLS #53335</span></div></div></summary>
+          <div class="ct" data-c="XSJtb2MuZHRAbGxvcmsuc2VtYWoiLCI4NjMzODY1NzE5MSsiLCI4NjMzLTg2NSApNzE5KCJb"></div></details>
+      </div>
+      <div class="callout">If the co-op building has its own designated lenders, or you'd rather use your own, just let Ashley know.</div>
+      <p class="fine after">Provided as a courtesy, not a guarantee of services or outcomes. You're free to work with any lender you choose.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="4">
+    <div class="num"><b>4</b><div class="tick-wrap"><button class="tick" type="button" aria-pressed="false" aria-label="Mark step 4 done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tick-l">Done?</div></div></div>
+    <div class="body">
+      <h2>Email Ashley a bank statement showing your down payment</h2>
+      <p>Send a recent bank or brokerage statement as a <b>PDF</b> showing you have the funds for your down payment. Not sure what that comes to? Go back to <a href="/coop/step-1">Step 1</a>: enter the purchase price in Step 1 of the form and it shows your <b>down payment</b>.</p>
+      <div class="acts">
+        <span class="copylbl">Copy this email address:</span>
+        <span class="mail"><span class="addr">a.epstein@casa-blanca.com</span><button class="cp" type="button" data-copy="a.epstein@casa-blanca.com" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></span>
+      </div>
+      <p class="fine after">Remember to attach the PDF before you hit send.</p>
+    </div>
+  </article>
+
+  <div class="optdiv" role="separator" aria-label="The next step is only if requested"><span>If requested</span></div>
+
+  <article class="step" data-step="5">
+    <div class="num"><b>5</b><div class="tick-wrap"><button class="tick" type="button" aria-pressed="false" aria-label="Mark step 5 done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tick-l">Done?</div></div></div>
+    <div class="body">
+      <div class="kicker"><span class="badge">If requested</span></div>
+      <h2>Extra documents some sellers ask for</h2>
+      <p>Different sellers, listing agents and buildings have different requirements. Some ask for these before they'll accept an offer, so it helps to have them ready. Ashley will let you know if they're needed. Send each one as a <b>PDF</b>:</p>
+      <ul class="flow">
+        <li><b>Credit report</b> showing your latest score, from Experian, Equifax or TransUnion</li>
+        <li><b>Recent pay stubs</b></li>
+        <li><b>Tax returns</b>, usually the last two years</li>
+      </ul>
+      <div class="acts">
+        <span class="copylbl">Copy this email address:</span>
+        <span class="mail"><span class="addr">a.epstein@casa-blanca.com</span><button class="cp" type="button" data-copy="a.epstein@casa-blanca.com" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></span>
+      </div>
+    </div>
+  </article>
+
+</main>
+<p class="qline">Questions at any point? Call or text Ashley at <a href="tel:+15165785996">(516) 578-5996</a>, or email <a href="mailto:a.epstein@casa-blanca.com">a.epstein@casa-blanca.com</a>.</p>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var KEY = "zs-coop-checklist-v1";
+
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+  var steps = document.querySelectorAll(".step");
+  function paint(){
+    var req = 0;
+    steps.forEach(function(s){
+      var n = s.dataset.step, on = !!done[n];
+      s.classList.toggle("done", on);
+      var t = s.querySelector(".tick"); t.setAttribute("aria-pressed", on); t.nextElementSibling.textContent = on ? "Done" : "Done?";
+      if (on && n !== "5") req++;
+    });
+    document.getElementById("barFill").style.width = (req / 4 * 100) + "%";
+    document.getElementById("count").innerHTML = req === 4
+      ? "All 4 done. Nice work. <small>· step 5 only if asked</small>"
+      : req + " of 4 done <small>· step 5 only if asked</small>";
+  }
+  steps.forEach(function(s){
+    s.querySelector(".tick").addEventListener("click", function(){
+      done[s.dataset.step] = !done[s.dataset.step];
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+      paint();
+    });
+  });
+  paint();
+
+  var tt;
+  function toast(m){ var t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove("on"); }, 2200); }
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.dataset.copy;
+      var ok = function(){ toast("Email address copied"); b.classList.add("ok"); setTimeout(function(){ b.classList.remove("ok"); }, 1600); };
+      var legacy = function(){
+        var ta = document.createElement("textarea"); ta.value = v; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, v.length); var done = false; try { done = document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
+        if (done) ok(); else { var r = document.createRange(); r.selectNodeContents(b.previousElementSibling); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Selected. Press Ctrl+C (or ⌘+C) to copy."); }
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(ok, legacy); else legacy();
+    });
+  });
+})();
+</script>
+<script>
+/* Lender phones and emails are stored scrambled so scrapers can't harvest them from the page; they're filled in when a visitor opens a lender's box. */
+document.querySelectorAll(".lender").forEach(function(d){
+  d.addEventListener("toggle", function(){
+    var c = d.querySelector(".ct[data-c]"); if (!d.open || !c) return;
+    var v = JSON.parse(atob(c.getAttribute("data-c")).split("").reverse().join(""));
+    c.innerHTML = '<a href="tel:' + v[1] + '">' + v[0] + '</a><a href="mailto:' + v[2] + '">' + v[2] + '</a>';
+    c.removeAttribute("data-c");
+  });
+});
+</script>
+<script src="/assets/chrome.js" defer></script>
+</body>
+</html>

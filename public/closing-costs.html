@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Buyer Closing Cost Calculator | Ashley Epstein</title>
+<meta name="description" content="Estimate what you'll pay at closing when buying a condo, co-op or house in New York City.">
+<link rel="icon" href="/favicon.ico?v=4" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tools.css">
+<style>
+  .cc { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:56px; align-items:start; }
+  .cc__form { display:flex; flex-direction:column; gap:22px; position:sticky; top:118px; }
+  .fin { display:grid; grid-template-columns:1fr 110px; gap:10px; }
+  .fin .input:last-child { text-align:center; }
+  .toggle { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .toggle b { display:block; font-weight:600; font-size:15px; } .toggle small { color:var(--muted); font-size:12px; }
+  .switch { flex:none; width:44px; height:26px; border:0; border-radius:13px; background:#bbb; position:relative; cursor:pointer; transition:background .2s; }
+  .switch::after { content:""; position:absolute; left:2px; top:2px; width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 2px 2px rgba(0,0,0,.15); transition:transform .2s; }
+  .switch[aria-checked="true"] { background:#000; } .switch[aria-checked="true"]::after { transform:translateX(18px); }
+  .sum { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; padding-bottom:22px; border-bottom:1px solid #000; margin-bottom:8px; }
+  .sum .pct { font-size:14px; color:var(--muted); white-space:nowrap; }
+  .grp { margin-top:26px; }
+  .grp h3 { font:600 12px/1.2 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+  .lines li .amt { text-align:right; }
+  .lines li .amt i { display:block; font-style:normal; font-size:11px; color:var(--muted); font-weight:400; }
+  .grp[hidden] { display:none; }
+  .actions { display:flex; gap:12px; flex-wrap:wrap; }
+  .cta { margin-top:56px; display:flex; justify-content:space-between; align-items:center; gap:24px; padding:36px 40px; background:var(--stone); }
+  .cta h2 { font-size:30px; text-transform:uppercase; }
+  .cta p { margin-top:6px; color:var(--text); }
+  .faq { margin-top:64px; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:36px 56px; }
+  .faq h3 { font-size:22px; margin-bottom:8px; }
+  .faq p { font-size:15px; color:var(--text); }
+  @media (max-width:960px) { .cc { grid-template-columns:1fr; gap:32px; } .cc__form { position:static; } .faq { grid-template-columns:1fr; } }
+  @media (max-width:768px) { .cta { flex-direction:column; align-items:stretch; padding:26px 20px; } .cta .btn { width:100%; } .actions .btn { flex:1; } .sum .big { font-size:38px; } }
+  @media print { .nav, .menu, .foot, .cookie, .pmodal, .actions, .cta, .faq { display:none !important; } .cc { grid-template-columns:1fr; } .cc__form { position:static; } }
+</style>
+</head>
+<body data-page="closing">
+
+<header class="tool-hero">
+  <p class="eyebrow">Buyer tools</p>
+  <h1>Closing cost calculator</h1>
+  <p class="lede">Estimate what you'll pay at closing when buying a condo, co-op or house in New York City, from mansion tax and mortgage recording tax to title, attorney and building fees.</p>
+</header>
+
+<main class="tool">
+  <div class="cc">
+    <form class="cc__form" id="ccForm" onsubmit="return false" aria-label="Property details">
+      <label class="field"><span>Purchase price</span><input class="input" id="price" inputmode="numeric" autocomplete="off" value="$1,500,000"></label>
+
+      <div class="field">
+        <span>Amount financed <small>· 0% for an all-cash purchase</small></span>
+        <div class="fin">
+          <input class="input" id="loanAmt" inputmode="numeric" autocomplete="off" aria-label="Loan amount in dollars">
+          <input class="input" id="loanPct" inputmode="decimal" autocomplete="off" aria-label="Loan amount as a percent of price" value="80%">
+        </div>
+      </div>
+
+      <div class="field">
+        <span>Property type</span>
+        <div class="seg" role="group" aria-label="Property type">
+          <button type="button" data-type="condo" aria-pressed="true">Condo</button>
+          <button type="button" data-type="coop" aria-pressed="false">Co-op</button>
+          <button type="button" data-type="house" aria-pressed="false">House</button>
+        </div>
+      </div>
+
+      <label class="field"><span>Buyer's attorney fee</span><input class="input" id="atty" inputmode="numeric" autocomplete="off" value="$3,500"></label>
+
+      <div class="toggle">
+        <div><b>New construction</b><small>Sponsor sale: buyer usually pays the transfer taxes and sponsor's attorney</small></div>
+        <button type="button" class="switch" id="newDev" role="switch" aria-checked="false" aria-label="New construction"></button>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn--dark" id="printBtn">Print / save PDF</button>
+        <button type="button" class="btn btn--dark" id="resetBtn">Reset</button>
+      </div>
+    </form>
+
+    <section class="panel" aria-live="polite" aria-label="Estimated closing costs">
+      <div class="sum">
+        <div><p class="eyebrow">Estimated closing costs</p><div class="big" id="total">$0</div></div>
+        <div class="pct" id="totalPct">0% of price</div>
+      </div>
+      <div class="grp" id="gGeneral"><h3>General</h3><ul class="lines" id="lGeneral"></ul></div>
+      <div class="grp" id="gFinance"><h3>Financing related</h3><ul class="lines" id="lFinance"></ul></div>
+      <div class="grp" id="gNew" hidden><h3>New construction related</h3><ul class="lines" id="lNew"></ul></div>
+      <p class="note" style="margin-top:22px">Estimates only, based on typical NYC fees and current New York State and City tax rates. Your building, lender and attorney set the final numbers. Refundable deposits are included because you'll need the cash at closing.</p>
+    </section>
+  </div>
+
+  <div class="cta reveal">
+    <div><h2>Want a line-by-line review?</h2><p>Ashley can walk you through the costs for a specific apartment, including what's negotiable.</p></div>
+    <a class="btn btn--fill" href="mailto:a.epstein@casa-blanca.com?subject=Closing%20costs%20question">Email Ashley</a>
+  </div>
+
+  <section class="faq">
+    <div class="reveal"><h3>How much are closing costs in NYC?</h3><p>As a rough guide for a financed purchase: about 2% of the price for a co-op, about 4% for a condo or house, and 6% or more for new development, where buyers usually cover the seller's transfer taxes. All-cash purchases come in lower because there's no mortgage tax or lender fees.</p></div>
+    <div class="reveal"><h3>What is the mansion tax?</h3><p>A one-time New York State tax on purchases of $1 million or more, paid by the buyer. The rate applies to the whole price and steps up by price band: 1% from $1M, then 1.25%, 1.5%, 2.25%, 3.25%, 3.5%, 3.75% and 3.9% at $25M and above.</p></div>
+    <div class="reveal"><h3>Why don't co-op buyers pay mortgage recording tax?</h3><p>A co-op buyer purchases shares in a corporation, not real property, so the loan is a share loan rather than a recorded mortgage. That's why co-ops skip the recording tax and title insurance and are typically the cheapest to close.</p></div>
+    <div class="reveal"><h3>Can the mortgage recording tax be reduced?</h3><p>Sometimes. With a purchase CEMA, the buyer takes over the seller's existing mortgage and only pays recording tax on the new money. It needs both lenders' cooperation and has its own fees, so it's worth asking about early.</p></div>
+  </section>
+</main>
+
+<script src="/assets/chrome.js" defer></script>
+<script defer>
+addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id);
+  const { money, num } = window.zs;
+  let type = 'condo';
+
+  // Mansion tax: whole-price rate by band (NYS)
+  const mansionRate = (p) => p >= 25e6 ? .039 : p >= 20e6 ? .0375 : p >= 15e6 ? .035 : p >= 10e6 ? .0325 : p >= 5e6 ? .0225 : p >= 3e6 ? .015 : p >= 2e6 ? .0125 : p >= 1e6 ? .01 : 0;
+
+  const fmtInput = (el) => { const v = num(el.value); el.value = v ? '$' + Math.round(v).toLocaleString('en-US') : ''; };
+  const price = () => num($('price').value);
+  const pct = () => Math.min(100, Math.max(0, num($('loanPct').value)));
+
+  const row = (label, amt, p, note) => `<li><span>${label}${note ? `<small>${note}</small>` : ''}</span><span class="amt"><b>${money(amt)}</b><i>${p > 0 ? ((amt / p) * 100).toFixed(3) + '%' : '--'}</i></span></li>`;
+
+  function calc() {
+    const p = price(), loan = p * pct() / 100, atty = num($('atty').value), isNew = $('newDev').getAttribute('aria-checked') === 'true';
+    const C = type === 'condo', K = type === 'coop', H = type === 'house';
+    const gen = [], fin = [], nd = [];
+    const mr = mansionRate(p);
+    gen.push(['Mansion tax', p * mr, mr ? `${(mr * 100).toFixed(2).replace(/\.?0+$/, '')}% of the price (NYS, $1M and up)` : 'Not due under $1M']);
+    if (!K) gen.push(["Owner's title insurance", p * .0045, 'Approx. 0.45% of the price']);
+    gen.push(["Buyer's attorney", atty]);
+    if (!H) gen.push(['Move-in deposit', 1000, 'Usually refundable']);
+    if (!K) gen.push(['Title search', 600]);
+    if (H) gen.push(['Survey', 300]);
+    if (!H) gen.push(['Board application', 500]);
+    if (!H) gen.push(['Move-in fee', 500]);
+    if (!H) gen.push(['Building questionnaire', 350]);
+    if (!K) gen.push(['Title closer', 300]);
+    if (!K) gen.push(['Title endorsements', 250]);
+    if (!K) gen.push(['Deed recording', 200]);
+    if (K) gen.push(['Lien search', 300]);
+    gen.push(['Credit check', 100]);
+
+    if (loan > 0) {
+      if (!K) fin.push(['Mortgage recording tax', loan * (loan >= 5e5 ? .01925 : .018), `${loan >= 5e5 ? '1.925' : '1.8'}% of the loan (buyer's share)`]);
+      if (!K) fin.push(["Lender's title policy", loan * .0015, 'Approx. 0.15% of the loan']);
+      fin.push(["Bank's attorney", 1000]);
+      fin.push(['Loan application', 1000]);
+      fin.push(['Appraisal', 750]);
+      if (!K) fin.push(['Mortgage recording fee', 200]);
+      if (K) fin.push(['Recognition agreement', 350]);
+      if (K) fin.push(['UCC-1 filing', 100]);
+    }
+    if (isNew) {
+      nd.push(['NYC transfer tax (RPTT)', p * (p > 5e5 ? .01425 : .01), `${p > 5e5 ? '1.425' : '1'}% of the price`]);
+      nd.push(['NYS transfer tax', p * (p >= 3e6 ? .0065 : .004), `${p >= 3e6 ? '0.65' : '0.4'}% of the price`]);
+      nd.push(["Sponsor's attorney", 3000]);
+    }
+    const put = (id, list) => { $(id).innerHTML = list.map(([l, a, n]) => row(l, a, p, n)).join(''); };
+    put('lGeneral', gen); put('lFinance', fin); put('lNew', nd);
+    $('gFinance').hidden = !fin.length; $('gNew').hidden = !nd.length;
+    const total = [...gen, ...fin, ...nd].reduce((s, [, a]) => s + a, 0);
+    $('total').textContent = p > 0 ? money(total) : '$0';
+    $('totalPct').textContent = p > 0 ? `${((total / p) * 100).toFixed(2)}% of price` : 'Enter a price';
+  }
+
+  const syncFromPct = () => { const v = price() * pct() / 100; $('loanAmt').value = '$' + Math.round(v).toLocaleString('en-US'); };
+  $('price').addEventListener('input', () => { fmtInput($('price')); syncFromPct(); calc(); });
+  $('loanAmt').addEventListener('input', () => { fmtInput($('loanAmt')); const p = price(); const a = Math.min(num($('loanAmt').value), p); $('loanPct').value = p ? (Math.round(a / p * 10000) / 100) + '%' : '0%'; calc(); });
+  $('loanPct').addEventListener('input', () => { const raw = $('loanPct').value.replace(/[^\d.]/g, ''); $('loanPct').value = raw; syncFromPct(); calc(); });
+  $('loanPct').addEventListener('blur', () => { $('loanPct').value = pct() + '%'; syncFromPct(); calc(); });
+  $('atty').addEventListener('input', () => { fmtInput($('atty')); calc(); });
+  document.querySelectorAll('[data-type]').forEach((b) => b.onclick = () => {
+    type = b.dataset.type; document.querySelectorAll('[data-type]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); calc();
+  });
+  $('newDev').onclick = () => { const on = $('newDev').getAttribute('aria-checked') !== 'true'; $('newDev').setAttribute('aria-checked', String(on)); calc(); };
+  $('printBtn').onclick = () => print();
+  $('resetBtn').onclick = () => {
+    $('price').value = '$1,500,000'; $('loanPct').value = '80%'; $('atty').value = '$3,500'; $('newDev').setAttribute('aria-checked', 'false');
+    type = 'condo'; document.querySelectorAll('[data-type]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.type === 'condo')));
+    syncFromPct(); calc();
+  };
+  syncFromPct(); calc();
+});
+</script>
+</body>
+</html>
