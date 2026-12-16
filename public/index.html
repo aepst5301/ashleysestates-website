@@ -436,64 +436,73 @@
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
 <style>
   /* ---------- Deal History (list + map), modeled on gongrealty.com/deals ---------- */
-  .deals { padding:96px var(--gutter) 40px; max-width:1440px; margin:0 auto; }
-  .deals__head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:22px; }
-  .dstats { display:grid; grid-template-columns:repeat(4,auto); border:1px solid #1a1a1a; }
-  .dstats .s { padding:10px 18px; font:600 10px/1.2 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); border-left:1px solid var(--line); }
+  /* palette: oxblood + light blue */
+  .deals { --ox:#5e1621; --ox-dk:#3f0d15; --ox-soft:rgba(94,22,33,.14); --sky:#cfe2f0; --sky-lt:#eaf3f9; --sky-mid:#7fa8c9; --sky-line:#cbdcea;
+    padding:96px var(--gutter) 64px; max-width:1440px; margin:0 auto; background:var(--sky-lt);
+    box-shadow:0 0 0 100vmax var(--sky-lt); clip-path:inset(0 -100vmax); }
+  .deals .h2 { color:var(--ox); }
+  .deals__eyebrow { font:600 12px/1.2 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--sky-mid); margin-bottom:10px; }
+  .deals__head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:24px; }
+  .dstats { display:grid; grid-template-columns:repeat(4,auto); background:var(--ox); box-shadow:0 18px 40px -26px rgba(63,13,21,.7); }
+  .dstats .s { padding:12px 22px; font:600 10px/1.2 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--sky); border-left:1px solid rgba(207,226,240,.18); }
   .dstats .s:first-child { border-left:0; }
-  .dstats b { display:block; font:400 28px/1 var(--serif); color:#000; letter-spacing:0; margin-bottom:4px; }
-  .dseg { display:inline-flex; border:1px solid #000; margin-bottom:16px; }
-  .dseg button { border:0; background:#fff; padding:9px 18px; font:600 12px/1 var(--sans); letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }
-  .dseg button + button { border-left:1px solid #000; }
-  .dseg button.on { background:#000; color:#fff; }
-  .dapp { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); height:640px; border:1px solid #1a1a1a; }
-  .dlist { overflow-y:auto; padding:18px; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; align-content:start; background:var(--soft); scrollbar-width:thin; }
-  .dgroup { grid-column:1/-1; display:flex; align-items:center; gap:10px; margin:10px 2px 0; font:600 11px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; }
+  .dstats b { display:block; font:400 32px/1 var(--serif); color:#fff; letter-spacing:0; margin-bottom:5px; }
+  .dseg { display:inline-flex; border:1px solid var(--ox); margin-bottom:16px; background:#fff; }
+  .dseg button { border:0; background:transparent; color:var(--ox); padding:10px 20px; font:600 12px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:background .25s, color .25s; }
+  .dseg button + button { border-left:1px solid var(--ox); }
+  .dseg button:not(.on):hover { background:var(--sky-lt); }
+  .dseg button.on { background:var(--ox); color:#fff; }
+  .dapp { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); height:640px; background:#fff; border:1px solid var(--sky-line); box-shadow:0 30px 60px -40px rgba(63,13,21,.45); }
+  .dlist { overflow-y:auto; padding:18px; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; align-content:start; background:#f6fafd; scrollbar-width:thin; scrollbar-color:var(--sky) transparent; }
+  .dgroup { grid-column:1/-1; display:flex; align-items:center; gap:10px; margin:10px 2px 0; font:600 11px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--ox); }
   .dgroup:first-child { margin-top:0; }
-  .dgroup::after { content:""; flex:1; height:1px; background:var(--line); }
-  .dgroup .n { color:var(--muted); }
-  .dcard { background:#fff; border:1px solid var(--line); padding:14px 16px 15px; cursor:pointer; transition:border-color .3s, transform .4s, box-shadow .4s; }
-  .dcard:hover, .dcard.hot { border-color:#000; transform:translateY(-2px); box-shadow:0 14px 28px -20px rgba(0,0,0,.45); }
-  .dcard.active { border-color:#000; box-shadow:0 0 0 1px #000; }
+  .dgroup::after { content:""; flex:1; height:1px; background:var(--sky-line); }
+  .dgroup .n { color:var(--sky-mid); }
+  .dcard { background:#fff; border:1px solid var(--sky-line); padding:14px 16px 15px; cursor:pointer; transition:border-color .3s, transform .4s, box-shadow .4s; }
+  .dcard:hover, .dcard.hot { border-color:var(--sky-mid); transform:translateY(-2px); box-shadow:0 16px 30px -22px rgba(63,13,21,.5); }
+  .dcard.active { border-color:var(--ox); box-shadow:0 0 0 1px var(--ox), 0 16px 30px -22px rgba(63,13,21,.5); }
   .dcard__top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
-  .dside { display:inline-block; margin:0 0 8px -16px; padding:4px 10px 4px 16px; background:#000; color:#fff; font:600 9.5px/1.2 var(--sans); letter-spacing:.14em; text-transform:uppercase; }
-  .dside.sell { background:#6b6a66; }
-  .daddr { font:400 21px/1.1 var(--serif); }
-  .daddr .u { font:600 12px/1 var(--sans); color:var(--muted); letter-spacing:.04em; }
+  .dside { display:inline-block; margin:0 0 8px -16px; padding:4px 10px 4px 16px; background:var(--ox); color:#fff; font:600 9.5px/1.2 var(--sans); letter-spacing:.14em; text-transform:uppercase; }
+  .dside.sell { background:var(--sky); color:var(--ox-dk); }
+  .daddr { font:400 21px/1.1 var(--serif); color:var(--ox-dk); }
+  .daddr .u { font:600 12px/1 var(--sans); color:var(--ox); letter-spacing:.04em; }
   .dhood { font:600 10px/1.3 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
-  .dpill { flex:none; font:600 10px/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; padding:6px 10px; border:1px solid #000; white-space:nowrap; }
-  .dpill.closed { background:#000; color:#fff; } .dpill.contract { background:#fff; } .dpill.accepted, .dpill.forsale { border-color:var(--line); color:var(--muted); }
+  .dpill { flex:none; font:600 10px/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; padding:6px 10px; white-space:nowrap; border:1px solid transparent; }
+  .dpill.closed { background:var(--ox); color:#fff; }
+  .dpill.contract { background:var(--sky); color:var(--ox-dk); }
+  .dpill.accepted, .dpill.forsale { border-color:var(--sky-line); color:var(--sky-mid); background:#fff; }
   .dtrack { display:flex; margin-top:14px; }
   .dstep { flex:1; position:relative; text-align:center; padding-top:18px; }
-  .dstep::before { content:""; position:absolute; top:5px; left:calc(-50% + 6px); width:100%; height:1px; background:var(--line); }
+  .dstep::before { content:""; position:absolute; top:5px; left:calc(-50% + 6px); width:100%; height:2px; background:var(--sky-lt); }
   .dstep:first-child::before { display:none; }
-  .dstep.done::before { background:#000; }
-  .dstep .dot { position:absolute; top:0; left:50%; transform:translateX(-50%); width:11px; height:11px; border-radius:50%; background:#fff; border:1px solid #b5b3ad; }
-  .dstep.done .dot { background:#000; border-color:#000; }
-  .dstep.current .dot { box-shadow:0 0 0 4px rgba(0,0,0,.12); }
-  .dstep .l { font:600 9px/1.2 var(--sans); letter-spacing:.06em; text-transform:uppercase; color:#9a988f; }
-  .dstep.done .l { color:#000; }
+  .dstep.done::before { background:var(--ox); }
+  .dstep .dot { position:absolute; top:0; left:50%; transform:translateX(-50%); width:12px; height:12px; border-radius:50%; background:#fff; border:2px solid var(--sky); }
+  .dstep.done .dot { background:var(--ox); border-color:var(--ox); }
+  .dstep.current .dot { box-shadow:0 0 0 4px var(--ox-soft); }
+  .dstep .l { font:600 9px/1.2 var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--sky-mid); }
+  .dstep.done .l { color:var(--ox-dk); }
   .dstep .d { font-size:10px; color:var(--muted); margin-top:2px; min-height:13px; }
-  .dstep .d.est { font-style:italic; }
-  .dmapwrap { position:relative; background:#e9e8e4; border-left:1px solid #1a1a1a; }
+  .dstep .d.est { font-style:italic; color:var(--sky-mid); }
+  .dmapwrap { position:relative; background:var(--sky-lt); border-left:1px solid var(--sky-line); }
   #dmap { position:absolute; inset:0; }
   .dmapwrap .maplibregl-ctrl-attrib, .dmapwrap .maplibregl-ctrl-attrib a { font-size:9px; opacity:.7; }
   .dmapwrap .maplibregl-ctrl-bottom-left { display:none; }
-  .ddot { width:14px; height:14px; border-radius:50%; border:2.5px solid #fff; box-shadow:0 2px 7px -1px rgba(0,0,0,.5); cursor:pointer; transition:transform .25s; }
+  .ddot { width:15px; height:15px; border-radius:50%; border:2.5px solid #fff; box-shadow:0 2px 8px -1px rgba(63,13,21,.55); cursor:pointer; transition:transform .25s; }
   .ddot:hover, .ddot.hot { transform:scale(1.35); }
-  .ddot.active { transform:scale(1.6); box-shadow:0 0 0 4px rgba(255,255,255,.6),0 2px 8px rgba(0,0,0,.5); }
-  .ddot.closed { background:#000; } .ddot.contract { background:#6b6a66; } .ddot.accepted, .ddot.forsale { background:#b5b3ad; }
-  .dlegend { position:absolute; left:12px; bottom:12px; z-index:3; display:flex; gap:14px; background:rgba(255,255,255,.92); padding:8px 12px; font:600 10.5px/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; }
+  .ddot.active { transform:scale(1.6); box-shadow:0 0 0 4px rgba(255,255,255,.7),0 2px 8px rgba(63,13,21,.6); }
+  .ddot.closed { background:#5e1621; } .ddot.contract { background:#5f8fb8; } .ddot.accepted, .ddot.forsale { background:#a9cbe4; }
+  .dlegend { position:absolute; left:12px; bottom:12px; z-index:3; display:flex; gap:14px; background:rgba(255,255,255,.94); border:1px solid var(--sky-line); padding:8px 12px; font:600 10.5px/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--ox-dk); }
   .dlegend span { display:inline-flex; align-items:center; gap:6px; }
   .dlegend i { width:9px; height:9px; border-radius:50%; }
-  .deals__note { margin-top:12px; font-size:12px; color:var(--muted); }
+  .deals__note { margin-top:14px; font-size:12px; color:var(--sky-mid); }
   @media (max-width:900px) {
-    .deals { padding:64px 16px 24px; }
+    .deals { padding:64px 16px 40px; }
     .dstats { grid-template-columns:repeat(4,1fr); width:100%; }
-    .dstats .s { padding:9px 10px; }
-    .dapp { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) 240px; height:760px; }
+    .dstats .s { padding:10px; }
+    .dstats b { font-size:26px; }
+    .dapp { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) 260px; height:780px; }
     .dlist { padding:12px; grid-template-columns:1fr; }
-    .dmapwrap { border-left:0; border-top:1px solid #1a1a1a; }
+    .dmapwrap { border-left:0; border-top:1px solid var(--sky-line); }
   }
 </style>
 </head>
@@ -540,7 +549,7 @@
 <!-- DEAL HISTORY (list + map) -->
 <section class="deals" id="deals">
   <div class="deals__head">
-    <h2 class="h2 reveal">Deal History</h2>
+    <div><p class="deals__eyebrow">Track record</p><h2 class="h2 reveal">Deal History</h2></div>
     <div class="dstats" id="dstats"></div>
   </div>
   <div class="dseg" id="dseg" role="group" aria-label="Filter deals">
@@ -550,7 +559,7 @@
     <div class="dlist" id="dlist"></div>
     <div class="dmapwrap">
       <div id="dmap" aria-label="Map of deals"></div>
-      <div class="dlegend"><span><i style="background:#b5b3ad"></i>Accepted</span><span><i style="background:#6b6a66"></i>In contract</span><span><i style="background:#000"></i>Closed</span></div>
+      <div class="dlegend"><span><i style="background:#a9cbe4"></i>Accepted</span><span><i style="background:#5f8fb8"></i>In contract</span><span><i style="background:#5e1621"></i>Closed</span></div>
     </div>
   </div>
   <p class="deals__note">Sample deals shown. Ashley&rsquo;s real transactions go here.</p>
