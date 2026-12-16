@@ -433,6 +433,68 @@
   .val__bg.ph { background:linear-gradient(135deg,#6c6a65,#3b3a37); }
   .fill { color:var(--muted); font-style:italic; }
 </style>
+<style>
+  /* ---------- Deal History (list + map), modeled on gongrealty.com/deals ---------- */
+  .deals { padding:96px var(--gutter) 40px; max-width:1440px; margin:0 auto; }
+  .deals__head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:22px; }
+  .dstats { display:grid; grid-template-columns:repeat(4,auto); border:1px solid #1a1a1a; }
+  .dstats .s { padding:10px 18px; font:600 10px/1.2 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); border-left:1px solid var(--line); }
+  .dstats .s:first-child { border-left:0; }
+  .dstats b { display:block; font:400 28px/1 var(--serif); color:#000; letter-spacing:0; margin-bottom:4px; }
+  .dseg { display:inline-flex; border:1px solid #000; margin-bottom:16px; }
+  .dseg button { border:0; background:#fff; padding:9px 18px; font:600 12px/1 var(--sans); letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }
+  .dseg button + button { border-left:1px solid #000; }
+  .dseg button.on { background:#000; color:#fff; }
+  .dapp { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); height:640px; border:1px solid #1a1a1a; }
+  .dlist { overflow-y:auto; padding:18px; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; align-content:start; background:var(--soft); scrollbar-width:thin; }
+  .dgroup { grid-column:1/-1; display:flex; align-items:center; gap:10px; margin:10px 2px 0; font:600 11px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; }
+  .dgroup:first-child { margin-top:0; }
+  .dgroup::after { content:""; flex:1; height:1px; background:var(--line); }
+  .dgroup .n { color:var(--muted); }
+  .dcard { background:#fff; border:1px solid var(--line); padding:14px 16px 15px; cursor:pointer; transition:border-color .3s, transform .4s, box-shadow .4s; }
+  .dcard:hover, .dcard.hot { border-color:#000; transform:translateY(-2px); box-shadow:0 14px 28px -20px rgba(0,0,0,.45); }
+  .dcard.active { border-color:#000; box-shadow:0 0 0 1px #000; }
+  .dcard__top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .dside { display:inline-block; margin:0 0 8px -16px; padding:4px 10px 4px 16px; background:#000; color:#fff; font:600 9.5px/1.2 var(--sans); letter-spacing:.14em; text-transform:uppercase; }
+  .dside.sell { background:#6b6a66; }
+  .daddr { font:400 21px/1.1 var(--serif); }
+  .daddr .u { font:600 12px/1 var(--sans); color:var(--muted); letter-spacing:.04em; }
+  .dhood { font:600 10px/1.3 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+  .dpill { flex:none; font:600 10px/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; padding:6px 10px; border:1px solid #000; white-space:nowrap; }
+  .dpill.closed { background:#000; color:#fff; } .dpill.contract { background:#fff; } .dpill.accepted, .dpill.forsale { border-color:var(--line); color:var(--muted); }
+  .dtrack { display:flex; margin-top:14px; }
+  .dstep { flex:1; position:relative; text-align:center; padding-top:18px; }
+  .dstep::before { content:""; position:absolute; top:5px; left:calc(-50% + 6px); width:100%; height:1px; background:var(--line); }
+  .dstep:first-child::before { display:none; }
+  .dstep.done::before { background:#000; }
+  .dstep .dot { position:absolute; top:0; left:50%; transform:translateX(-50%); width:11px; height:11px; border-radius:50%; background:#fff; border:1px solid #b5b3ad; }
+  .dstep.done .dot { background:#000; border-color:#000; }
+  .dstep.current .dot { box-shadow:0 0 0 4px rgba(0,0,0,.12); }
+  .dstep .l { font:600 9px/1.2 var(--sans); letter-spacing:.06em; text-transform:uppercase; color:#9a988f; }
+  .dstep.done .l { color:#000; }
+  .dstep .d { font-size:10px; color:var(--muted); margin-top:2px; min-height:13px; }
+  .dstep .d.est { font-style:italic; }
+  .dmapwrap { position:relative; background:#e9e8e4; border-left:1px solid #1a1a1a; }
+  #dmap { position:absolute; inset:0; }
+  .dmapwrap .maplibregl-ctrl-attrib, .dmapwrap .maplibregl-ctrl-attrib a { font-size:9px; opacity:.7; }
+  .dmapwrap .maplibregl-ctrl-bottom-left { display:none; }
+  .ddot { width:14px; height:14px; border-radius:50%; border:2.5px solid #fff; box-shadow:0 2px 7px -1px rgba(0,0,0,.5); cursor:pointer; transition:transform .25s; }
+  .ddot:hover, .ddot.hot { transform:scale(1.35); }
+  .ddot.active { transform:scale(1.6); box-shadow:0 0 0 4px rgba(255,255,255,.6),0 2px 8px rgba(0,0,0,.5); }
+  .ddot.closed { background:#000; } .ddot.contract { background:#6b6a66; } .ddot.accepted, .ddot.forsale { background:#b5b3ad; }
+  .dlegend { position:absolute; left:12px; bottom:12px; z-index:3; display:flex; gap:14px; background:rgba(255,255,255,.92); padding:8px 12px; font:600 10.5px/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; }
+  .dlegend span { display:inline-flex; align-items:center; gap:6px; }
+  .dlegend i { width:9px; height:9px; border-radius:50%; }
+  .deals__note { margin-top:12px; font-size:12px; color:var(--muted); }
+  @media (max-width:900px) {
+    .deals { padding:64px 16px 24px; }
+    .dstats { grid-template-columns:repeat(4,1fr); width:100%; }
+    .dstats .s { padding:9px 10px; }
+    .dapp { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) 240px; height:760px; }
+    .dlist { padding:12px; grid-template-columns:1fr; }
+    .dmapwrap { border-left:0; border-top:1px solid #1a1a1a; }
+  }
+</style>
 </head>
 <body>
 
@@ -473,6 +535,25 @@
 </section>
 
 <div class="fair">We are committed to upholding the principles of all applicable <a href="/fair-housing-notice.pdf" target="_blank" rel="noopener">Fair Housing Laws</a></div>
+
+<!-- DEAL HISTORY (list + map) -->
+<section class="deals" id="deals">
+  <div class="deals__head">
+    <h2 class="h2 reveal">Deal History</h2>
+    <div class="dstats" id="dstats"></div>
+  </div>
+  <div class="dseg" id="dseg" role="group" aria-label="Filter deals">
+    <button type="button" class="on" data-f="all">All</button><button type="button" data-f="buy">Buy side</button><button type="button" data-f="sell">Sell side</button>
+  </div>
+  <div class="dapp">
+    <div class="dlist" id="dlist"></div>
+    <div class="dmapwrap">
+      <div id="dmap" aria-label="Map of deals"></div>
+      <div class="dlegend"><span><i style="background:#b5b3ad"></i>Accepted</span><span><i style="background:#6b6a66"></i>In contract</span><span><i style="background:#000"></i>Closed</span></div>
+    </div>
+  </div>
+  <p class="deals__note">Sample deals shown. Ashley&rsquo;s real transactions go here.</p>
+</section>
 
 <!-- MEET -->
 <section class="meet" id="about">
@@ -675,6 +756,97 @@
     mail(listing ? 'Inquiry: ' + listing : 'Early access to new listings', 'Name: ' + n + '\nEmail: ' + em + '\nPhone: ' + ph + (listing ? '\nListing: ' + listing : ''));
   };
   document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous" defer></script>
+<script>
+/* Deal History. Edit DEALS only. side: buy|sell. status: For Sale | Accepted Offer | In Contract | Closed.
+   m = milestone month for each step ("Mon YYYY"). cd = closing date (actual, or expected while active). */
+(function(){
+  var DEALS = [
+    {a:"Street address", u:"#1A", n:"Neighborhood", side:"buy",  status:"In Contract",    cd:"2027-02-15", lat:40.7736, lon:-73.9566, m:{"Accepted Offer":"Nov 2026","In Contract":"Dec 2026"}},
+    {a:"Street address", u:"#2B", n:"Neighborhood", side:"sell", status:"Accepted Offer", cd:"",           lat:40.7265, lon:-73.9815, m:{"Listed":"Oct 2026","Accepted Offer":"Dec 2026"}},
+    {a:"Street address", u:"#3C", n:"Neighborhood", side:"buy",  status:"Closed",         cd:"2026-10-20", lat:40.7831, lon:-73.9712, m:{"Accepted Offer":"Jul 2026","In Contract":"Aug 2026","Closed":"Oct 2026"}},
+    {a:"Street address", u:"#4D", n:"Neighborhood", side:"sell", status:"Closed",         cd:"2026-08-12", lat:40.7420, lon:-73.9840, m:{"Listed":"Apr 2026","Accepted Offer":"May 2026","In Contract":"Jun 2026","Closed":"Aug 2026"}},
+    {a:"Street address", u:"#5E", n:"Neighborhood", side:"buy",  status:"Closed",         cd:"2026-05-28", lat:40.7178, lon:-74.0080, m:{"Accepted Offer":"Feb 2026","In Contract":"Mar 2026","Closed":"May 2026"}}
+  ];
+  var PIPE = { buy:["Accepted Offer","In Contract","Closed"], sell:["Listed","In Contract","Closed"] };
+  var PCLS = {"For Sale":"forsale","Accepted Offer":"accepted","In Contract":"contract","Closed":"closed"};
+  var MONF = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var filter = "all", map = null, markers = [], cards = [], active = -1;
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function key(d){ return (d.side==="sell" && (d.status==="For Sale"||d.status==="Accepted Offer")) ? "Listed" : d.status; }
+  function idx(d){ var i = PIPE[d.side].indexOf(key(d)); return d.status==="Accepted Offer" && d.side==="buy" ? 0 : i; }
+  function monYr(s){ var p=s.split("-"); return MONF[+p[1]-1]+" "+p[0]; }
+  function shown(d){ return filter==="all" || d.side===filter; }
+  function stepper(d){
+    var pipe=PIPE[d.side], si=idx(d), h="";
+    pipe.forEach(function(l,i){
+      var done=i<=si, date=d.m[l]||"", est="";
+      if(!done && l==="Closed" && d.cd){ date="est. "+monYr(d.cd); est=" est"; }
+      h+='<div class="dstep'+(done?" done":"")+(i===si?" current":"")+'"><span class="dot"></span><div class="l">'+esc(l)+'</div><div class="d'+est+'">'+esc(date)+'</div></div>';
+    });
+    return '<div class="dtrack">'+h+'</div>';
+  }
+  function card(d,i){
+    return '<div class="dcard" data-i="'+i+'"><div class="dcard__top"><div>'
+      +'<span class="dside '+d.side+'">'+(d.side==="buy"?"Buy side":"Sell side")+'</span>'
+      +'<div class="daddr">'+esc(d.a)+' <span class="u">'+esc(d.u)+'</span></div><div class="dhood">'+esc(d.n)+'</div>'
+      +'</div><span class="dpill '+(PCLS[d.status]||"contract")+'">'+esc(d.status)+'</span></div>'+stepper(d)+'</div>';
+  }
+  function render(){
+    var set=DEALS.map(function(d,i){ return [d,i]; }).filter(function(x){ return shown(x[0]); });
+    var act=set.filter(function(x){ return x[0].status!=="Closed"; }), cl=set.filter(function(x){ return x[0].status==="Closed"; });
+    var inc=set.filter(function(x){ return x[0].status==="In Contract"; }).length;
+    document.getElementById("dstats").innerHTML='<span class="s"><b>'+set.length+'</b>Deals</span><span class="s"><b>'+act.length+'</b>Active</span><span class="s"><b>'+inc+'</b>In contract</span><span class="s"><b>'+cl.length+'</b>Closed</span>';
+    cl.sort(function(a,b){ return a[0].cd<b[0].cd?1:-1; });
+    var h="";
+    if(act.length) h+='<div class="dgroup">Active <span class="n">'+act.length+'</span></div>'+act.map(function(x){ return card(x[0],x[1]); }).join("");
+    if(cl.length) h+='<div class="dgroup">Closed <span class="n">'+cl.length+'</span></div>'+cl.map(function(x){ return card(x[0],x[1]); }).join("");
+    var L=document.getElementById("dlist"); L.innerHTML=h; L.scrollTop=0; cards=[];
+    L.querySelectorAll(".dcard").forEach(function(el){
+      var i=+el.dataset.i; cards[i]=el;
+      el.onmouseenter=function(){ hot(i,true); }; el.onmouseleave=function(){ hot(i,false); };
+      el.onclick=function(){ focus(i,true); };
+    });
+    markers.forEach(function(mk,i){ mk.getElement().style.display=shown(DEALS[i])?"":"none"; });
+    fit();
+  }
+  function hot(i,on){ if(cards[i]) cards[i].classList.toggle("hot",on); if(markers[i]) markers[i].getElement().classList.toggle("hot",on); }
+  function focus(i,fromCard){
+    if(active>=0){ if(cards[active]) cards[active].classList.remove("active"); if(markers[active]) markers[active].getElement().classList.remove("active"); }
+    active=i; if(cards[i]) cards[i].classList.add("active"); if(markers[i]) markers[i].getElement().classList.add("active");
+    if(map) map.flyTo({center:[DEALS[i].lon,DEALS[i].lat],zoom:14.5,duration:900,essential:true});
+    if(!fromCard && cards[i]) cards[i].scrollIntoView({block:"nearest",behavior:"smooth"});
+  }
+  function fit(){
+    if(!map) return; var bb=new maplibregl.LngLatBounds(), any=false;
+    DEALS.forEach(function(d){ if(shown(d)){ bb.extend([d.lon,d.lat]); any=true; } });
+    if(any) try{ map.fitBounds(bb,{padding:60,maxZoom:13.5,duration:600}); }catch(e){}
+  }
+  function initMap(){
+    map=new maplibregl.Map({container:"dmap", style:"https://tiles.openfreemap.org/styles/positron", center:[-73.97,40.75], zoom:11.2, attributionControl:{compact:true}, cooperativeGestures:true});
+    map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
+    map.on("load",function(){
+      DEALS.forEach(function(d,i){
+        var el=document.createElement("div"); el.className="ddot "+(PCLS[d.status]||"contract");
+        el.onmouseenter=function(){ hot(i,true); }; el.onmouseleave=function(){ hot(i,false); };
+        el.onclick=function(){ focus(i,false); };
+        markers[i]=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([d.lon,d.lat]).addTo(map);
+        if(!shown(d)) el.style.display="none";
+      });
+      fit();
+    });
+  }
+  document.getElementById("dseg").onclick=function(e){
+    var b=e.target.closest("button"); if(!b) return; filter=b.dataset.f; active=-1;
+    this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on",x===b); }); render();
+  };
+  render();
+  // load the map only when the section is near the screen
+  var started=false, io=new IntersectionObserver(function(es){ if(es[0].isIntersecting && !started){ started=true; io.disconnect();
+    (function boot(){ if(window.maplibregl) initMap(); else setTimeout(boot,120); })(); } },{rootMargin:"400px"});
+  io.observe(document.getElementById("deals"));
+})();
 </script>
 </body>
 </html>
