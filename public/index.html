@@ -494,6 +494,8 @@
   .dlegend { position:absolute; left:12px; bottom:12px; z-index:3; display:flex; gap:14px; background:rgba(255,255,255,.94); border:1px solid var(--sky-line); padding:8px 12px; font:600 10.5px/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--ox-dk); }
   .dlegend span { display:inline-flex; align-items:center; gap:6px; }
   .dlegend i { width:9px; height:9px; border-radius:50%; }
+  .dlink { display:inline-block; margin-top:8px; font:600 11px/1 var(--sans); letter-spacing:.04em; color:var(--ox); border-bottom:1px solid rgba(94,22,33,.35); padding-bottom:2px; }
+  .dlink:hover { border-color:var(--ox); }
   .deals__note { margin-top:14px; font-size:12px; color:var(--sky-mid); }
   @media (max-width:900px) {
     .deals { padding:64px 16px 40px; }
@@ -562,7 +564,7 @@
       <div class="dlegend"><span><i style="background:#a9cbe4"></i>Accepted</span><span><i style="background:#5f8fb8"></i>In contract</span><span><i style="background:#5e1621"></i>Closed</span></div>
     </div>
   </div>
-  <p class="deals__note">Sample deals shown. Ashley&rsquo;s real transactions go here.</p>
+  <p class="deals__note">Closed deals are verified by recorded closings on StreetEasy. Active deals shown are samples.</p>
 </section>
 
 <!-- MEET -->
@@ -571,29 +573,10 @@
   <div class="meet__text reveal">
     <h2 class="h2">Meet Ashley</h2>
     <div class="bio">
-      <p class="fill">Intro paragraph about Ashley goes here: her approach to buying and selling, what clients can expect working with her, and what sets her apart.</p>
+      <p>Ashley is a passionate and dedicated real estate agent serving her clients in the dynamic and ever-evolving NYC market. As a lifelong resident of this incredible city, Ashley has an intimate knowledge of its diverse neighborhoods, hidden gems, and the endless possibilities it offers for finding the perfect home or investment property for her clients. Whether you are a first-time homebuyer, a seasoned investor, or someone looking to relocate within the city, Ashley&rsquo;s expertise and market insights will guide you every step of the way.</p>
     </div>
   </div>
 
-  <div class="bio__more" id="bioMore">
-    <div class="story">
-      <div class="story__row story__row--text reveal">
-        <p class="story__text fill">Background paragraph goes here: where Ashley grew up, how she got into real estate, and the experience she brings to every deal.</p>
-      </div>
-      <div class="story__row reveal">
-        <div class="story__photo ph" data-label="Lifestyle photo 1"></div>
-        <p class="story__text fill">Second story paragraph goes here: something personal or professional that shapes how Ashley works with buyers and sellers.</p>
-      </div>
-      <div class="story__row story__row--flip reveal">
-        <div class="story__photo ph" data-label="Lifestyle photo 2"></div>
-        <p class="story__text fill">Neighborhoods paragraph goes here: the areas Ashley lives in and covers, and the local knowledge she brings to clients there.</p>
-      </div>
-      <div class="story__row reveal">
-        <div class="story__photo ph" data-label="Lifestyle photo 3"></div>
-        <p class="story__text fill">Closing paragraph goes here: the property types Ashley works with and how she guides clients from first showing to closing.</p>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- FEATURED PROPERTIES -->
@@ -773,11 +756,41 @@
    m = milestone month for each step ("Mon YYYY"). cd = closing date (actual, or expected while active). */
 (function(){
   var DEALS = [
+    // Active deals below are SAMPLES (placeholders)
     {a:"Street address", u:"#1A", n:"Neighborhood", side:"buy",  status:"In Contract",    cd:"2027-02-15", lat:40.7736, lon:-73.9566, m:{"Accepted Offer":"Nov 2026","In Contract":"Dec 2026"}},
     {a:"Street address", u:"#2B", n:"Neighborhood", side:"sell", status:"Accepted Offer", cd:"",           lat:40.7265, lon:-73.9815, m:{"Listed":"Oct 2026","Accepted Offer":"Dec 2026"}},
-    {a:"Street address", u:"#3C", n:"Neighborhood", side:"buy",  status:"Closed",         cd:"2026-10-20", lat:40.7831, lon:-73.9712, m:{"Accepted Offer":"Jul 2026","In Contract":"Aug 2026","Closed":"Oct 2026"}},
-    {a:"Street address", u:"#4D", n:"Neighborhood", side:"sell", status:"Closed",         cd:"2026-08-12", lat:40.7420, lon:-73.9840, m:{"Listed":"Apr 2026","Accepted Offer":"May 2026","In Contract":"Jun 2026","Closed":"Aug 2026"}},
-    {a:"Street address", u:"#5E", n:"Neighborhood", side:"buy",  status:"Closed",         cd:"2026-05-28", lat:40.7178, lon:-74.0080, m:{"Accepted Offer":"Feb 2026","In Contract":"Mar 2026","Closed":"May 2026"}}
+    // Closed deals: recorded closings from StreetEasy; coordinates verified with NYC GeoSearch
+    {a:"385 East 18th Street", u:"#6J", n:"Ditmas Park, Brooklyn", side:"buy", status:"Closed", cd:"2024-03-19", lat:40.641858, lon:-73.961361, m:{"Closed":"Mar 2024"}, L:"https://streeteasy.com/building/385-east-18-street-brooklyn/6j"},
+    {a:"340 East 74th Street", u:"#1G", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-05-22", lat:40.769256, lon:-73.955872, m:{"Closed":"May 2024"}, L:"https://streeteasy.com/building/340-east-74-street-new_york/1g"},
+    {a:"205 East 78th Street", u:"#3C", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-07-22", lat:40.77364, lon:-73.957462, m:{"Closed":"Jul 2024"}, L:"https://streeteasy.com/building/205-east-78-street-new_york/3c"},
+    {a:"822 Greenwich Street", u:"#2G", n:"West Village", side:"sell", status:"Closed", cd:"2024-07-24", lat:40.738551, lon:-74.006735, m:{"Closed":"Jul 2024"}, L:"https://streeteasy.com/building/822-greenwich-street-new_york/2g"},
+    {a:"246 East 90th Street", u:"#1B", n:"Yorkville", side:"buy", status:"Closed", cd:"2024-08-12", lat:40.780467, lon:-73.950513, m:{"Closed":"Aug 2024"}, L:"https://streeteasy.com/building/246-east-90-street-new_york/1b"},
+    {a:"350 East 62nd Street", u:"#3P", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-08-21", lat:40.761493, lon:-73.961124, m:{"Closed":"Aug 2024"}, L:"https://streeteasy.com/building/350-east-62-street-new_york/3p"},
+    {a:"212 East 48th Street", u:"#9A", n:"Turtle Bay", side:"buy", status:"Closed", cd:"2024-09-27", lat:40.754072, lon:-73.971003, m:{"Closed":"Sep 2024"}, L:"https://streeteasy.com/building/212-east-48-street-new_york/9a"},
+    {a:"24 5th Avenue", u:"#712", n:"Greenwich Village", side:"buy", status:"Closed", cd:"2024-10-24", lat:40.733248, lon:-73.996402, m:{"Closed":"Oct 2024"}, L:"https://streeteasy.com/building/24-5-avenue-new_york/712"},
+    {a:"433 West 24th Street", u:"#1A", n:"West Chelsea", side:"buy", status:"Closed", cd:"2024-10-29", lat:40.747979, lon:-74.002211, m:{"Closed":"Oct 2024"}, L:"https://streeteasy.com/building/433-west-24-street-new_york/1a"},
+    {a:"345 East 69th Street", u:"#11D", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-10-31", lat:40.766193, lon:-73.957566, m:{"Closed":"Oct 2024"}, L:"https://streeteasy.com/building/345-east-69-street-new_york/11d"},
+    {a:"160 East 26th Street", u:"#5F", n:"Kips Bay", side:"buy", status:"Closed", cd:"2024-12-11", lat:40.740742, lon:-73.98209, m:{"Closed":"Dec 2024"}, L:"https://streeteasy.com/building/160-east-26-street-new_york/5f"},
+    {a:"325 East 41st Street", u:"#804", n:"Murray Hill", side:"buy", status:"Closed", cd:"2025-01-30", lat:40.748973, lon:-73.971674, m:{"Closed":"Jan 2025"}, L:"https://streeteasy.com/building/325-east-41-street-new_york/804"},
+    {a:"143 East 34th Street", u:"#10N", n:"Murray Hill", side:"buy", status:"Closed", cd:"2025-02-06", lat:40.74636, lon:-73.978979, m:{"Closed":"Feb 2025"}, L:"https://streeteasy.com/building/the-benson-condominium/10n"},
+    {a:"515 East 72nd Street", u:"#10M", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2025-03-13", lat:40.766777, lon:-73.952873, m:{"Closed":"Mar 2025"}, L:"https://streeteasy.com/building/515-east-72/10m"},
+    {a:"245 East 25th Street", u:"#8D", n:"Kips Bay", side:"buy", status:"Closed", cd:"2025-07-15", lat:40.739486, lon:-73.980159, m:{"Closed":"Jul 2025"}, L:"https://streeteasy.com/building/245-east-25-street-new_york/8d"},
+    {a:"505 East 79th Street", u:"#2C", n:"Yorkville", side:"buy", status:"Closed", cd:"2025-08-08", lat:40.771248, lon:-73.949446, m:{"Closed":"Aug 2025"}, L:"https://streeteasy.com/building/east-river-house/2c"},
+    {a:"170 East 77th Street", u:"#6G", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2025-08-20", lat:40.773101, lon:-73.959122, m:{"Closed":"Aug 2025"}, L:"https://streeteasy.com/building/the-diamond-house/6g"},
+    {a:"161 West 61st Street", u:"#5C", n:"Lincoln Square", side:"buy", status:"Closed", cd:"2025-09-10", lat:40.771541, lon:-73.985875, m:{"Closed":"Sep 2025"}, L:"https://streeteasy.com/building/the-alfred/5c"},
+    {a:"8 East 96th Street", u:"#4C", n:"Carnegie Hill", side:"buy", status:"Closed", cd:"2025-09-24", lat:40.787379, lon:-73.955179, m:{"Closed":"Sep 2025"}, L:"https://streeteasy.com/building/8-east-96-street-new_york/4c"},
+    {a:"228 13th Street", u:"#206", n:"Park Slope, Brooklyn", side:"buy", status:"Closed", cd:"2025-09-24", lat:40.66728, lon:-73.98994, m:{"Closed":"Sep 2025"}, L:"https://streeteasy.com/building/the-ainsley/206"},
+    {a:"149 East 18th Street", u:"#2", n:"Gramercy Park", side:"buy", status:"Closed", cd:"2025-12-15", lat:40.736238, lon:-73.985948, m:{"Closed":"Dec 2025"}, L:"https://streeteasy.com/building/149-east-18-street-new_york/2"},
+    {a:"16 East 98th Street", u:"#1A", n:"Carnegie Hill", side:"buy", status:"Closed", cd:"2026-01-06", lat:40.788595, lon:-73.953886, m:{"Closed":"Jan 2026"}, L:"https://streeteasy.com/building/16-east-98-street-new_york/1a"},
+    {a:"301 East 69th Street", u:"#14L", n:"Lenox Hill", side:"sell", status:"Closed", cd:"2026-03-12", lat:40.766951, lon:-73.95925, m:{"Closed":"Mar 2026"}, L:"https://streeteasy.com/building/the-mayfair-301-east-69-street-new_york/14l"},
+    {a:"100 United Nations Plaza", u:"#3D", n:"Turtle Bay", side:"buy", status:"Closed", cd:"2026-04-03", lat:40.753199, lon:-73.967788, m:{"Closed":"Apr 2026"}, L:"https://streeteasy.com/building/100-united-nations-plaza-new_york/3d"},
+    {a:"215 West 91st Street", u:"#111", n:"Upper West Side", side:"buy", status:"Closed", cd:"2026-04-15", lat:40.791461, lon:-73.97353, m:{"Closed":"Apr 2026"}, L:"https://streeteasy.com/building/215-west-91-street-new_york/111"},
+    {a:"301 East 48th Street", u:"#2G", n:"Turtle Bay", side:"buy", status:"Closed", cd:"2026-06-01", lat:40.753751, lon:-73.968934, m:{"Closed":"Jun 2026"}, L:"https://streeteasy.com/building/marlo-towers/2g"},
+    {a:"49 West 12th Street", u:"#8H", n:"Greenwich Village", side:"buy", status:"Closed", cd:"2026-07-14", lat:40.735669, lon:-73.996458, m:{"Closed":"Jul 2026"}, L:"https://streeteasy.com/building/49-west-12-street-new_york/8h"},
+    {a:"77 Bleecker Street", u:"#421E", n:"Greenwich Village", side:"buy", status:"Closed", cd:"2026-08-27", lat:40.727017, lon:-73.99604, m:{"Closed":"Aug 2026"}, L:"https://streeteasy.com/building/bleecker-court/421e"},
+    {a:"450 West 17th Street", u:"#2208", n:"West Chelsea", side:"buy", status:"Closed", cd:"2026-09-08", lat:40.74348, lon:-74.006405, m:{"Closed":"Sep 2026"}, L:"https://streeteasy.com/building/the-caledonia/2208"},
+    {a:"609 2nd Avenue", u:"#901", n:"Kips Bay", side:"buy", status:"Closed", cd:"2026-09-28", lat:40.744524, lon:-73.976426, m:{"Closed":"Sep 2026"}, L:"https://streeteasy.com/building/nolen/901"},
+    {a:"802 Dean Street", u:"#401", n:"Crown Heights, Brooklyn", side:"buy", status:"Closed", cd:"2026-12-08", lat:40.679057, lon:-73.963367, m:{"Closed":"Dec 2026"}, L:"https://streeteasy.com/building/collection-apartments-802-dean-street-brooklyn/401"}
   ];
   var PIPE = { buy:["Accepted Offer","In Contract","Closed"], sell:["Listed","In Contract","Closed"] };
   var PCLS = {"For Sale":"forsale","Accepted Offer":"accepted","In Contract":"contract","Closed":"closed"};
@@ -801,7 +814,7 @@
     return '<div class="dcard" data-i="'+i+'"><div class="dcard__top"><div>'
       +'<span class="dside '+d.side+'">'+(d.side==="buy"?"Buy side":"Sell side")+'</span>'
       +'<div class="daddr">'+esc(d.a)+' <span class="u">'+esc(d.u)+'</span></div><div class="dhood">'+esc(d.n)+'</div>'
-      +'</div><span class="dpill '+(PCLS[d.status]||"contract")+'">'+esc(d.status)+'</span></div>'+stepper(d)+'</div>';
+      +(d.L?'<a class="dlink" href="'+esc(d.L)+'" target="_blank" rel="noopener">StreetEasy <span aria-hidden="true">&#8599;</span></a>':"")+'</div><span class="dpill '+(PCLS[d.status]||"contract")+'">'+esc(d.status)+'</span></div>'+stepper(d)+'</div>';
   }
   function render(){
     var set=DEALS.map(function(d,i){ return [d,i]; }).filter(function(x){ return shown(x[0]); });
@@ -816,7 +829,7 @@
     L.querySelectorAll(".dcard").forEach(function(el){
       var i=+el.dataset.i; cards[i]=el;
       el.onmouseenter=function(){ hot(i,true); }; el.onmouseleave=function(){ hot(i,false); };
-      el.onclick=function(){ focus(i,true); };
+      el.onclick=function(e){ if(e.target.closest("a")) return; focus(i,true); };
     });
     markers.forEach(function(mk,i){ mk.getElement().style.display=shown(DEALS[i])?"":"none"; });
     fit();
