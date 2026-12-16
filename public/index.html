@@ -578,6 +578,28 @@
   @media (max-width:768px) { .media { padding-top:80px; } .media__head { flex-wrap:wrap; } .media__count { margin-left:0; width:100%; } .press-q { font-size:19px; } }
   @media (prefers-reduced-motion:reduce) { .press-a, .mention, .ar { transition:none; } }
 </style>
+<style>
+  /* Deal cards with listing photo */
+  .dlist { grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; }
+  .dcard--photo { padding:0; overflow:hidden; display:flex; flex-direction:column; }
+  .dpic { position:relative; aspect-ratio:3/2; overflow:hidden; background:var(--sky-lt); }
+  .dpic img { width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+  .dcard--photo:hover .dpic img, .dcard--photo.hot .dpic img { transform:scale(1.05); }
+  .dpic::after { content:""; position:absolute; inset:auto 0 0 0; height:58%; background:linear-gradient(transparent, rgba(30,8,12,.72)); pointer-events:none; }
+  .dpic .dside { position:absolute; top:12px; left:0; margin:0; z-index:1; padding:5px 10px 5px 12px; }
+  .dpic .dside.sell { background:#fff; color:var(--ox-dk); }
+  .dpic .dpill { position:absolute; top:12px; right:12px; z-index:1; background:rgba(255,255,255,.94); color:var(--ox-dk); backdrop-filter:blur(4px); }
+  .dpic .dpill.closed { background:rgba(255,255,255,.94); color:var(--ox); }
+  .dprice { position:absolute; left:14px; bottom:12px; z-index:1; color:#fff; font:400 25px/1 var(--serif); letter-spacing:.01em; text-shadow:0 1px 10px rgba(0,0,0,.3); }
+  .dprice small { display:block; margin-bottom:5px; font:600 9.5px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; opacity:.85; }
+  .dbody { padding:14px 16px 15px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .dcard--photo .daddr { font-size:20px; }
+  .dfoot { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; }
+  .dfoot .dhood { margin:0; }
+  .dfoot .dlink { margin:0; flex:none; }
+  .dcard--photo .dsteps { margin-top:4px; }
+  @media (max-width:768px) { .dprice { font-size:23px; } }
+</style>
 </head>
 <body>
 
@@ -873,37 +895,37 @@
 (function(){
   var DEALS = [
     // Closed deals: recorded closings from StreetEasy; coordinates verified with NYC GeoSearch
-    {a:"385 East 18th Street", u:"#6J", n:"Ditmas Park, Brooklyn", side:"buy", status:"Closed", cd:"2024-03-19", lat:40.641858, lon:-73.961361, m:{"Closed":"Mar 2024"}, L:"https://streeteasy.com/building/385-east-18-street-brooklyn/6j"},
-    {a:"340 East 74th Street", u:"#1G", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-05-22", lat:40.769256, lon:-73.955872, m:{"Closed":"May 2024"}, L:"https://streeteasy.com/building/340-east-74-street-new_york/1g"},
-    {a:"205 East 78th Street", u:"#3C", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-07-22", lat:40.77364, lon:-73.957462, m:{"Closed":"Jul 2024"}, L:"https://streeteasy.com/building/205-east-78-street-new_york/3c"},
-    {a:"822 Greenwich Street", u:"#2G", n:"West Village", side:"sell", status:"Closed", cd:"2024-07-24", lat:40.738551, lon:-74.006735, m:{"Closed":"Jul 2024"}, L:"https://streeteasy.com/building/822-greenwich-street-new_york/2g"},
-    {a:"246 East 90th Street", u:"#1B", n:"Yorkville", side:"buy", status:"Closed", cd:"2024-08-12", lat:40.780467, lon:-73.950513, m:{"Closed":"Aug 2024"}, L:"https://streeteasy.com/building/246-east-90-street-new_york/1b"},
-    {a:"350 East 62nd Street", u:"#3P", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-08-21", lat:40.761493, lon:-73.961124, m:{"Closed":"Aug 2024"}, L:"https://streeteasy.com/building/350-east-62-street-new_york/3p"},
-    {a:"212 East 48th Street", u:"#9A", n:"Turtle Bay", side:"buy", status:"Closed", cd:"2024-09-27", lat:40.754072, lon:-73.971003, m:{"Closed":"Sep 2024"}, L:"https://streeteasy.com/building/212-east-48-street-new_york/9a"},
-    {a:"24 5th Avenue", u:"#712", n:"Greenwich Village", side:"buy", status:"Closed", cd:"2024-10-24", lat:40.733248, lon:-73.996402, m:{"Closed":"Oct 2024"}, L:"https://streeteasy.com/building/24-5-avenue-new_york/712"},
-    {a:"433 West 24th Street", u:"#1A", n:"West Chelsea", side:"buy", status:"Closed", cd:"2024-10-29", lat:40.747979, lon:-74.002211, m:{"Closed":"Oct 2024"}, L:"https://streeteasy.com/building/433-west-24-street-new_york/1a"},
-    {a:"345 East 69th Street", u:"#11D", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-10-31", lat:40.766193, lon:-73.957566, m:{"Closed":"Oct 2024"}, L:"https://streeteasy.com/building/345-east-69-street-new_york/11d"},
-    {a:"160 East 26th Street", u:"#5F", n:"Kips Bay", side:"buy", status:"Closed", cd:"2024-12-11", lat:40.740742, lon:-73.98209, m:{"Closed":"Dec 2024"}, L:"https://streeteasy.com/building/160-east-26-street-new_york/5f"},
-    {a:"325 East 41st Street", u:"#804", n:"Murray Hill", side:"buy", status:"Closed", cd:"2025-01-30", lat:40.748973, lon:-73.971674, m:{"Closed":"Jan 2025"}, L:"https://streeteasy.com/building/325-east-41-street-new_york/804"},
-    {a:"143 East 34th Street", u:"#10N", n:"Murray Hill", side:"buy", status:"Closed", cd:"2025-02-06", lat:40.74636, lon:-73.978979, m:{"Closed":"Feb 2025"}, L:"https://streeteasy.com/building/the-benson-condominium/10n"},
-    {a:"515 East 72nd Street", u:"#10M", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2025-03-13", lat:40.766777, lon:-73.952873, m:{"Closed":"Mar 2025"}, L:"https://streeteasy.com/building/515-east-72/10m"},
-    {a:"245 East 25th Street", u:"#8D", n:"Kips Bay", side:"buy", status:"Closed", cd:"2025-07-15", lat:40.739486, lon:-73.980159, m:{"Closed":"Jul 2025"}, L:"https://streeteasy.com/building/245-east-25-street-new_york/8d"},
-    {a:"505 East 79th Street", u:"#2C", n:"Yorkville", side:"buy", status:"Closed", cd:"2025-08-08", lat:40.771248, lon:-73.949446, m:{"Closed":"Aug 2025"}, L:"https://streeteasy.com/building/east-river-house/2c"},
-    {a:"170 East 77th Street", u:"#6G", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2025-08-20", lat:40.773101, lon:-73.959122, m:{"Closed":"Aug 2025"}, L:"https://streeteasy.com/building/the-diamond-house/6g"},
-    {a:"161 West 61st Street", u:"#5C", n:"Lincoln Square", side:"buy", status:"Closed", cd:"2025-09-10", lat:40.771541, lon:-73.985875, m:{"Closed":"Sep 2025"}, L:"https://streeteasy.com/building/the-alfred/5c"},
-    {a:"8 East 96th Street", u:"#4C", n:"Carnegie Hill", side:"buy", status:"Closed", cd:"2025-09-24", lat:40.787379, lon:-73.955179, m:{"Closed":"Sep 2025"}, L:"https://streeteasy.com/building/8-east-96-street-new_york/4c"},
-    {a:"228 13th Street", u:"#206", n:"Park Slope, Brooklyn", side:"buy", status:"Closed", cd:"2025-09-24", lat:40.66728, lon:-73.98994, m:{"Closed":"Sep 2025"}, L:"https://streeteasy.com/building/the-ainsley/206"},
-    {a:"149 East 18th Street", u:"#2", n:"Gramercy Park", side:"buy", status:"Closed", cd:"2025-12-15", lat:40.736238, lon:-73.985948, m:{"Closed":"Dec 2025"}, L:"https://streeteasy.com/building/149-east-18-street-new_york/2"},
-    {a:"16 East 98th Street", u:"#1A", n:"Carnegie Hill", side:"buy", status:"Closed", cd:"2026-01-06", lat:40.788595, lon:-73.953886, m:{"Closed":"Jan 2026"}, L:"https://streeteasy.com/building/16-east-98-street-new_york/1a"},
-    {a:"301 East 69th Street", u:"#14L", n:"Lenox Hill", side:"sell", status:"Closed", cd:"2026-03-12", lat:40.766951, lon:-73.95925, m:{"Closed":"Mar 2026"}, L:"https://streeteasy.com/building/the-mayfair-301-east-69-street-new_york/14l"},
-    {a:"100 United Nations Plaza", u:"#3D", n:"Turtle Bay", side:"buy", status:"Closed", cd:"2026-04-03", lat:40.753199, lon:-73.967788, m:{"Closed":"Apr 2026"}, L:"https://streeteasy.com/building/100-united-nations-plaza-new_york/3d"},
-    {a:"215 West 91st Street", u:"#111", n:"Upper West Side", side:"buy", status:"Closed", cd:"2026-04-15", lat:40.791461, lon:-73.97353, m:{"Closed":"Apr 2026"}, L:"https://streeteasy.com/building/215-west-91-street-new_york/111"},
-    {a:"301 East 48th Street", u:"#2G", n:"Turtle Bay", side:"buy", status:"Closed", cd:"2026-06-01", lat:40.753751, lon:-73.968934, m:{"Closed":"Jun 2026"}, L:"https://streeteasy.com/building/marlo-towers/2g"},
-    {a:"49 West 12th Street", u:"#8H", n:"Greenwich Village", side:"buy", status:"Closed", cd:"2026-07-14", lat:40.735669, lon:-73.996458, m:{"Closed":"Jul 2026"}, L:"https://streeteasy.com/building/49-west-12-street-new_york/8h"},
-    {a:"77 Bleecker Street", u:"#421E", n:"Greenwich Village", side:"buy", status:"Closed", cd:"2026-08-27", lat:40.727017, lon:-73.99604, m:{"Closed":"Aug 2026"}, L:"https://streeteasy.com/building/bleecker-court/421e"},
-    {a:"450 West 17th Street", u:"#2208", n:"West Chelsea", side:"buy", status:"Closed", cd:"2026-09-08", lat:40.74348, lon:-74.006405, m:{"Closed":"Sep 2026"}, L:"https://streeteasy.com/building/the-caledonia/2208"},
-    {a:"609 2nd Avenue", u:"#901", n:"Kips Bay", side:"buy", status:"Closed", cd:"2026-09-28", lat:40.744524, lon:-73.976426, m:{"Closed":"Sep 2026"}, L:"https://streeteasy.com/building/nolen/901"},
-    {a:"802 Dean Street", u:"#401", n:"Crown Heights, Brooklyn", side:"buy", status:"Closed", cd:"2026-12-08", lat:40.679057, lon:-73.963367, m:{"Closed":"Dec 2026"}, L:"https://streeteasy.com/building/collection-apartments-802-dean-street-brooklyn/401"}
+    {a:"385 East 18th Street", u:"#6J", n:"Ditmas Park, Brooklyn", side:"buy", status:"Closed", cd:"2024-03-19", lat:40.641858, lon:-73.961361, m:{"Closed":"Mar 2024"}, L:"https://streeteasy.com/building/385-east-18-street-brooklyn/6j", p:539000, img:"assets/deals/385-east-18-street-brooklyn-6j.jpg"},
+    {a:"340 East 74th Street", u:"#1G", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-05-22", lat:40.769256, lon:-73.955872, m:{"Closed":"May 2024"}, L:"https://streeteasy.com/building/340-east-74-street-new_york/1g", p:615000, img:"assets/deals/340-east-74-street-new_york-1g.jpg"},
+    {a:"205 East 78th Street", u:"#3C", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-07-22", lat:40.77364, lon:-73.957462, m:{"Closed":"Jul 2024"}, L:"https://streeteasy.com/building/205-east-78-street-new_york/3c", p:700000, img:"assets/deals/205-east-78-street-new_york-3c.jpg"},
+    {a:"822 Greenwich Street", u:"#2G", n:"West Village", side:"sell", status:"Closed", cd:"2024-07-24", lat:40.738551, lon:-74.006735, m:{"Closed":"Jul 2024"}, L:"https://streeteasy.com/building/822-greenwich-street-new_york/2g", p:2850000, img:"assets/deals/822-greenwich-street-new_york-2g.jpg"},
+    {a:"246 East 90th Street", u:"#1B", n:"Yorkville", side:"buy", status:"Closed", cd:"2024-08-12", lat:40.780467, lon:-73.950513, m:{"Closed":"Aug 2024"}, L:"https://streeteasy.com/building/246-east-90-street-new_york/1b", p:379000, img:"assets/deals/246-east-90-street-new_york-1b.jpg"},
+    {a:"350 East 62nd Street", u:"#3P", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-08-21", lat:40.761493, lon:-73.961124, m:{"Closed":"Aug 2024"}, L:"https://streeteasy.com/building/350-east-62-street-new_york/3p", p:545000, img:"assets/deals/350-east-62-street-new_york-3p.jpg"},
+    {a:"212 East 48th Street", u:"#9A", n:"Turtle Bay", side:"buy", status:"Closed", cd:"2024-09-27", lat:40.754072, lon:-73.971003, m:{"Closed":"Sep 2024"}, L:"https://streeteasy.com/building/212-east-48-street-new_york/9a", p:735000, img:"assets/deals/212-east-48-street-new_york-9a.jpg"},
+    {a:"24 5th Avenue", u:"#712", n:"Greenwich Village", side:"buy", status:"Closed", cd:"2024-10-24", lat:40.733248, lon:-73.996402, m:{"Closed":"Oct 2024"}, L:"https://streeteasy.com/building/24-5-avenue-new_york/712", p:370000, img:"assets/deals/24-5-avenue-new_york-712.jpg"},
+    {a:"433 West 24th Street", u:"#1A", n:"West Chelsea", side:"buy", status:"Closed", cd:"2024-10-29", lat:40.747979, lon:-74.002211, m:{"Closed":"Oct 2024"}, L:"https://streeteasy.com/building/433-west-24-street-new_york/1a", p:1350000, img:"assets/deals/433-west-24-street-new_york-1a.jpg"},
+    {a:"345 East 69th Street", u:"#11D", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-10-31", lat:40.766193, lon:-73.957566, m:{"Closed":"Oct 2024"}, L:"https://streeteasy.com/building/345-east-69-street-new_york/11d", p:425000, img:"assets/deals/345-east-69-street-new_york-11d.jpg"},
+    {a:"160 East 26th Street", u:"#5F", n:"Kips Bay", side:"buy", status:"Closed", cd:"2024-12-11", lat:40.740742, lon:-73.98209, m:{"Closed":"Dec 2024"}, L:"https://streeteasy.com/building/160-east-26-street-new_york/5f", p:363000, img:"assets/deals/160-east-26-street-new_york-5f.jpg"},
+    {a:"325 East 41st Street", u:"#804", n:"Murray Hill", side:"buy", status:"Closed", cd:"2025-01-30", lat:40.748973, lon:-73.971674, m:{"Closed":"Jan 2025"}, L:"https://streeteasy.com/building/325-east-41-street-new_york/804", p:589000, img:"assets/deals/325-east-41-street-new_york-804.jpg"},
+    {a:"143 East 34th Street", u:"#10N", n:"Murray Hill", side:"buy", status:"Closed", cd:"2025-02-06", lat:40.74636, lon:-73.978979, m:{"Closed":"Feb 2025"}, L:"https://streeteasy.com/building/the-benson-condominium/10n", p:1515000, img:"assets/deals/the-benson-condominium-10n.jpg"},
+    {a:"515 East 72nd Street", u:"#10M", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2025-03-13", lat:40.766777, lon:-73.952873, m:{"Closed":"Mar 2025"}, L:"https://streeteasy.com/building/515-east-72/10m", p:960000, img:"assets/deals/515-east-72-10m.jpg"},
+    {a:"245 East 25th Street", u:"#8D", n:"Kips Bay", side:"buy", status:"Closed", cd:"2025-07-15", lat:40.739486, lon:-73.980159, m:{"Closed":"Jul 2025"}, L:"https://streeteasy.com/building/245-east-25-street-new_york/8d", p:1485000, img:"assets/deals/245-east-25-street-new_york-8d.jpg"},
+    {a:"505 East 79th Street", u:"#2C", n:"Yorkville", side:"buy", status:"Closed", cd:"2025-08-08", lat:40.771248, lon:-73.949446, m:{"Closed":"Aug 2025"}, L:"https://streeteasy.com/building/east-river-house/2c", p:860000, img:"assets/deals/east-river-house-2c.jpg"},
+    {a:"170 East 77th Street", u:"#6G", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2025-08-20", lat:40.773101, lon:-73.959122, m:{"Closed":"Aug 2025"}, L:"https://streeteasy.com/building/the-diamond-house/6g", p:1680000, img:"assets/deals/the-diamond-house-6g.jpg"},
+    {a:"161 West 61st Street", u:"#5C", n:"Lincoln Square", side:"buy", status:"Closed", cd:"2025-09-10", lat:40.771541, lon:-73.985875, m:{"Closed":"Sep 2025"}, L:"https://streeteasy.com/building/the-alfred/5c", p:1150000, img:"assets/deals/the-alfred-5c.jpg"},
+    {a:"8 East 96th Street", u:"#4C", n:"Carnegie Hill", side:"buy", status:"Closed", cd:"2025-09-24", lat:40.787379, lon:-73.955179, m:{"Closed":"Sep 2025"}, L:"https://streeteasy.com/building/8-east-96-street-new_york/4c", p:1999500, img:"assets/deals/8-east-96-street-new_york-4c.jpg"},
+    {a:"228 13th Street", u:"#206", n:"Park Slope, Brooklyn", side:"buy", status:"Closed", cd:"2025-09-24", lat:40.66728, lon:-73.98994, m:{"Closed":"Sep 2025"}, L:"https://streeteasy.com/building/the-ainsley/206", p:1583378, img:"assets/deals/the-ainsley-206.jpg"},
+    {a:"149 East 18th Street", u:"#2", n:"Gramercy Park", side:"buy", status:"Closed", cd:"2025-12-15", lat:40.736238, lon:-73.985948, m:{"Closed":"Dec 2025"}, L:"https://streeteasy.com/building/149-east-18-street-new_york/2", p:4650000, img:"assets/deals/149-east-18-street-new_york-2.jpg"},
+    {a:"16 East 98th Street", u:"#1A", n:"Carnegie Hill", side:"buy", status:"Closed", cd:"2026-01-06", lat:40.788595, lon:-73.953886, m:{"Closed":"Jan 2026"}, L:"https://streeteasy.com/building/16-east-98-street-new_york/1a", p:775000, img:"assets/deals/16-east-98-street-new_york-1a.jpg"},
+    {a:"301 East 69th Street", u:"#14L", n:"Lenox Hill", side:"sell", status:"Closed", cd:"2026-03-12", lat:40.766951, lon:-73.95925, m:{"Closed":"Mar 2026"}, L:"https://streeteasy.com/building/the-mayfair-301-east-69-street-new_york/14l", p:570000, img:"assets/deals/the-mayfair-301-east-69-street-new_york-14l.jpg"},
+    {a:"100 United Nations Plaza", u:"#3D", n:"Turtle Bay", side:"buy", status:"Closed", cd:"2026-04-03", lat:40.753199, lon:-73.967788, m:{"Closed":"Apr 2026"}, L:"https://streeteasy.com/building/100-united-nations-plaza-new_york/3d", p:840000, img:"assets/deals/100-united-nations-plaza-new_york-3d.jpg"},
+    {a:"215 West 91st Street", u:"#111", n:"Upper West Side", side:"buy", status:"Closed", cd:"2026-04-15", lat:40.791461, lon:-73.97353, m:{"Closed":"Apr 2026"}, L:"https://streeteasy.com/building/215-west-91-street-new_york/111", p:1280000, img:"assets/deals/215-west-91-street-new_york-111.jpg"},
+    {a:"301 East 48th Street", u:"#2G", n:"Turtle Bay", side:"buy", status:"Closed", cd:"2026-06-01", lat:40.753751, lon:-73.968934, m:{"Closed":"Jun 2026"}, L:"https://streeteasy.com/building/marlo-towers/2g", p:740000, img:"assets/deals/marlo-towers-2g.jpg"},
+    {a:"49 West 12th Street", u:"#8H", n:"Greenwich Village", side:"buy", status:"Closed", cd:"2026-07-14", lat:40.735669, lon:-73.996458, m:{"Closed":"Jul 2026"}, L:"https://streeteasy.com/building/49-west-12-street-new_york/8h", p:715000, img:"assets/deals/49-west-12-street-new_york-8h.jpg"},
+    {a:"77 Bleecker Street", u:"#421E", n:"Greenwich Village", side:"buy", status:"Closed", cd:"2026-08-27", lat:40.727017, lon:-73.99604, m:{"Closed":"Aug 2026"}, L:"https://streeteasy.com/building/bleecker-court/421e", p:750000, img:"assets/deals/bleecker-court-421e.jpg"},
+    {a:"450 West 17th Street", u:"#2208", n:"West Chelsea", side:"buy", status:"Closed", cd:"2026-09-08", lat:40.74348, lon:-74.006405, m:{"Closed":"Sep 2026"}, L:"https://streeteasy.com/building/the-caledonia/2208", p:3415000, img:"assets/deals/the-caledonia-2208.jpg"},
+    {a:"609 2nd Avenue", u:"#901", n:"Kips Bay", side:"buy", status:"Closed", cd:"2026-09-28", lat:40.744524, lon:-73.976426, m:{"Closed":"Sep 2026"}, L:"https://streeteasy.com/building/nolen/901", p:1490000, img:"assets/deals/nolen-901.jpg"},
+    {a:"802 Dean Street", u:"#401", n:"Crown Heights, Brooklyn", side:"buy", status:"Closed", cd:"2026-12-08", lat:40.679057, lon:-73.963367, m:{"Closed":"Dec 2026"}, L:"https://streeteasy.com/building/collection-apartments-802-dean-street-brooklyn/401", p:1095000, img:"assets/deals/collection-apartments-802-dean-street-brooklyn-401.jpg"}
   ];
   var PIPE = { buy:["Accepted Offer","In Contract","Closed"], sell:["Listed","In Contract","Closed"] };
   var PCLS = {"For Sale":"forsale","Accepted Offer":"accepted","In Contract":"contract","Closed":"closed"};
@@ -923,7 +945,18 @@
     });
     return '<div class="dtrack">'+h+'</div>';
   }
+  function money(p){ return "$"+String(p).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
   function card(d,i){
+    if(d.img) return '<div class="dcard dcard--photo" data-i="'+i+'">'
+      +'<div class="dpic"><img src="'+esc(d.img)+'" alt="'+esc(d.a+" "+d.u)+'" loading="lazy" decoding="async">'
+      +'<span class="dside '+d.side+'">'+(d.side==="buy"?"Buy side":"Sell side")+'</span>'
+      +'<span class="dpill '+(PCLS[d.status]||"contract")+'">'+esc(d.status)+(d.m&&d.m[d.status]?' &middot; '+esc(d.m[d.status]):'')+'</span>'
+      +(d.p?'<span class="dprice"><small>'+(d.status==="Closed"?"Sold":"Price")+'</small>'+money(d.p)+'</span>':'')
+      +'</div><div class="dbody">'
+      +'<div class="daddr">'+esc(d.a)+' <span class="u">'+esc(d.u)+'</span></div>'
+      +'<div class="dfoot"><span class="dhood">'+esc(d.n)+'</span>'
+      +(d.L?'<a class="dlink" href="'+esc(d.L)+'" target="_blank" rel="noopener">StreetEasy <span aria-hidden="true">&#8599;</span></a>':'')
+      +'</div>'+(d.status==="Closed"?'':stepper(d))+'</div></div>';
     return '<div class="dcard" data-i="'+i+'"><div class="dcard__top"><div>'
       +'<span class="dside '+d.side+'">'+(d.side==="buy"?"Buy side":"Sell side")+'</span>'
       +'<div class="daddr">'+esc(d.a)+' <span class="u">'+esc(d.u)+'</span></div><div class="dhood">'+esc(d.n)+'</div>'
