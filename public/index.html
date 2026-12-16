@@ -429,8 +429,7 @@
   .hero__mono { font:400 clamp(96px,16vw,180px)/1 var(--serif); letter-spacing:.02em; text-shadow:0 2px 14px rgba(0,0,0,.35); }
   .ph-fill { display:block; width:100%; }
   .meet__photo.ph, .story__photo.ph { aspect-ratio:4/3; }
-  .meet__photo--ae { aspect-ratio:4/5; object-position:96% 40%; }
-  @media (max-width:900px){ .meet__photo--ae { aspect-ratio:4/3; object-position:100% 35%; } }
+
   .early__photo.ph { aspect-ratio:1145/1374; }
   .val__bg.ph { background:linear-gradient(135deg,#6c6a65,#3b3a37); }
   .fill { color:var(--muted); font-style:italic; }
@@ -509,6 +508,26 @@
     .dmapwrap { border-left:0; border-top:1px solid var(--sky-line); }
   }
 </style>
+<style>
+  /* Meet Ashley: wide photo + bio, balanced heights */
+  .meet.meet--ae { grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:0 72px; align-items:center; max-width:1360px; padding:112px var(--gutter) 40px; }
+  .meet__frame { margin:0; }
+  .meet--ae .meet__photo { width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
+  .meet--ae .meet__text { max-width:500px; padding-top:0; }
+  .meet__eyebrow { display:flex; align-items:center; gap:14px; font:600 12px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--ox,#5e1621); margin-bottom:18px; }
+  .meet__eyebrow::after { content:""; width:56px; height:1px; background:currentColor; opacity:.5; }
+  .meet--ae .h2 { font-size:56px; line-height:1; }
+  .meet--ae .bio { margin:26px 0 30px; }
+  .meet--ae .bio p { font-size:17.5px; line-height:1.8; color:#2b2a28; }
+  .meet--ae .bio p::first-line { font-family:var(--serif); font-size:21px; letter-spacing:.01em; }
+  .meet__contact { display:flex; flex-wrap:wrap; gap:10px 28px; padding-top:22px; border-top:1px solid #e3ddd8; font:600 13px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; }
+  .meet__contact a { display:inline-flex; align-items:center; gap:9px; color:var(--ox,#5e1621); }
+  .meet__contact a:hover { opacity:.7; }
+  .meet__contact svg { width:15px; height:15px; flex:none; }
+  @media (max-width:1200px) { .meet.meet--ae { grid-template-columns:1fr 1fr; gap:0 56px; padding-top:88px; } .meet--ae .h2 { font-size:44px; } .meet--ae .bio p { font-size:16.5px; } .meet--ae .bio p::first-line { font-size:19px; } }
+  @media (max-width:900px) { .meet.meet--ae { grid-template-columns:1fr; gap:44px; max-width:680px; padding-top:64px; } .meet--ae .meet__text { max-width:none; } }
+  @media (max-width:768px) { .meet--ae .h2 { font-size:36px; } }
+</style>
 </head>
 <body>
 
@@ -570,12 +589,17 @@
 </section>
 
 <!-- MEET -->
-<section class="meet" id="about">
-  <img class="meet__photo meet__photo--ae reveal" src="assets/ashley-bio-sm.jpg" srcset="assets/ashley-bio-sm.jpg 1100w, assets/ashley-bio.jpg 2000w" sizes="(max-width:900px) 100vw, 650px" width="2000" height="1125" alt="Ashley Epstein in a Manhattan apartment with city views" loading="lazy" decoding="async">
+<section class="meet meet--ae" id="about">
+  <figure class="meet__frame reveal"><img class="meet__photo" src="assets/ashley-bio-sm.jpg" srcset="assets/ashley-bio-sm.jpg 1100w, assets/ashley-bio.jpg 2000w" sizes="(max-width:900px) 100vw, 60vw" width="2000" height="1125" alt="Ashley Epstein in a Manhattan apartment with city views" loading="lazy" decoding="async"></figure>
   <div class="meet__text reveal">
+    <p class="meet__eyebrow">About</p>
     <h2 class="h2">Meet Ashley</h2>
     <div class="bio">
       <p>Ashley is a passionate and dedicated real estate agent serving her clients in the dynamic and ever-evolving NYC market. As a lifelong resident of this incredible city, Ashley has an intimate knowledge of its diverse neighborhoods, hidden gems, and the endless possibilities it offers for finding the perfect home or investment property for her clients. Whether you are a first-time homebuyer, a seasoned investor, or someone looking to relocate within the city, Ashley&rsquo;s expertise and market insights will guide you every step of the way.</p>
+    </div>
+    <div class="meet__contact">
+      <a href="tel:+15165785996"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(516) 578-5996</a>
+      <a href="mailto:a.epstein@casa-blanca.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email Ashley</a>
     </div>
   </div>
 
