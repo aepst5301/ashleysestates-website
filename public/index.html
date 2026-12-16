@@ -528,6 +528,56 @@
   @media (max-width:900px) { .meet.meet--ae { grid-template-columns:1fr; gap:44px; max-width:680px; padding-top:64px; } .meet--ae .meet__text { max-width:none; } }
   @media (max-width:768px) { .meet--ae .h2 { font-size:36px; } }
 </style>
+<style>
+  /* In the Media (cloned from gongrealty.com, restyled) */
+  .media { max-width:1440px; margin:0 auto; padding:120px var(--gutter) 40px; --ox:#5e1621; --ox-dk:#3f0d15; --sky-lt:#eaf3f9; --sky-line:#cbdcea; --line:#e6e0db; --dim:#5d5853; --dim2:#8a847e; }
+  .media__head { display:flex; align-items:flex-end; gap:24px; margin-bottom:28px; }
+  .media__eyebrow { display:flex; align-items:center; gap:14px; font:600 12px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--ox); margin-bottom:18px; }
+  .media__eyebrow::after { content:""; width:56px; height:1px; background:currentColor; opacity:.5; }
+  .media__head .h2 { line-height:1; }
+  .media__count { margin-left:auto; font:600 12px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--ox); padding-bottom:6px; }
+  .press { display:grid; grid-template-columns:minmax(0,1fr) 300px; border:1px solid var(--line); background:#fff; box-shadow:0 24px 50px -40px rgba(40,20,20,.5); }
+  .press-main { padding:clamp(24px,3.4vw,48px); }
+  .press-top { display:flex; align-items:center; gap:12px; }
+  .press-top img { width:30px; height:30px; border-radius:6px; }
+  .press-pub { font:700 13px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; }
+  .press-date { margin-left:auto; font-size:13px; color:var(--dim2); white-space:nowrap; }
+  .press-hl { margin-top:26px; font:400 clamp(26px,2.6vw,38px)/1.18 var(--serif); color:#1d1b19; text-wrap:balance; }
+  .press-hl mark { background:linear-gradient(transparent 62%, var(--sky-lt) 62%); color:inherit; padding:0 .06em; }
+  .press-by { margin-top:14px; font:600 11px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--ox); }
+  .press-body { margin-top:20px; max-width:68ch; font-size:16px; line-height:1.75; color:var(--dim); }
+  .press-body strong { color:#1d1b19; font-weight:600; }
+  .press-q { margin:26px 0 0; padding:4px 0 4px 22px; border-left:2px solid var(--ox); font:italic 400 21px/1.45 var(--serif); color:#1d1b19; max-width:60ch; }
+  .press-q cite { display:block; margin-top:10px; font:600 11px/1 var(--sans); font-style:normal; letter-spacing:.16em; text-transform:uppercase; color:var(--dim2); }
+  .press-side { border-left:1px solid var(--line); background:#faf8f6; padding:clamp(24px,3vw,40px) 26px; display:flex; flex-direction:column; gap:10px; }
+  .press-lbl { font:600 11px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--dim2); margin-bottom:6px; }
+  .press-a { display:flex; align-items:center; gap:11px; padding:13px 15px; border:1px solid var(--line); background:#fff; font-weight:600; font-size:14px; transition:border-color .2s, transform .3s, box-shadow .3s; }
+  .press-a img { width:20px; height:20px; border-radius:4px; }
+  .ar { margin-left:auto; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; color:var(--dim2); transition:color .2s, transform .3s; }
+  .press-a:hover { border-color:var(--ox); transform:translateY(-1px); box-shadow:0 10px 20px -16px rgba(94,22,33,.5); }
+  .press-a:hover .ar, .mention:hover .ar { color:var(--ox); transform:translate(2px,-2px); }
+  .press-more { grid-column:1/-1; border-top:1px solid var(--line); padding:clamp(22px,3vw,40px) clamp(24px,3.4vw,48px) clamp(26px,3.4vw,48px); }
+  .pm-h { display:flex; align-items:center; gap:10px; }
+  .pm-h2 { margin-top:30px; }
+  .pm-dot { width:8px; height:8px; background:var(--ox); transform:rotate(45deg); flex:none; }
+  .pm-t { font:700 11px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; }
+  .pm-n { margin-left:auto; font-size:12px; color:var(--dim2); }
+  .mentions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:16px; }
+  .mention { display:flex; flex-direction:column; gap:14px; padding:20px 22px 22px; background:linear-gradient(180deg,var(--sky-lt),#fff 75%); border:1px solid var(--sky-line); box-shadow:inset 0 3px 0 var(--ox); transition:border-color .2s, transform .3s, box-shadow .3s; }
+  .mention:hover { border-color:var(--ox); transform:translateY(-2px); box-shadow:inset 0 3px 0 var(--ox), 0 14px 24px -18px rgba(94,22,33,.5); }
+  .m-top { display:flex; align-items:center; gap:9px; }
+  .m-top img { width:22px; height:22px; border-radius:5px; }
+  .m-name { font-weight:700; font-size:14px; }
+  .m-q { margin:0; font:italic 400 19px/1.45 var(--serif); color:#1d1b19; text-wrap:pretty; }
+  .m-q b { font-weight:400; background:linear-gradient(transparent 60%, rgba(94,22,33,.13) 60%); }
+  .syn { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .syn a { display:inline-flex; align-items:center; gap:8px; padding:7px 14px 7px 8px; border:1px solid var(--line); border-radius:99px; background:#fff; font-size:13px; font-weight:600; white-space:nowrap; transition:border-color .2s, background .2s; }
+  .syn a:hover { border-color:var(--ox); background:#faf8f6; }
+  .syn img { width:18px; height:18px; border-radius:4px; }
+  @media (max-width:900px) { .press { grid-template-columns:1fr; } .press-side { border-left:0; border-top:1px solid var(--line); } .mentions { grid-template-columns:1fr; } }
+  @media (max-width:768px) { .media { padding-top:80px; } .media__head { flex-wrap:wrap; } .media__count { margin-left:0; width:100%; } .press-q { font-size:19px; } }
+  @media (prefers-reduced-motion:reduce) { .press-a, .mention, .ar { transition:none; } }
+</style>
 </head>
 <body>
 
@@ -603,6 +653,46 @@
     </div>
   </div>
 
+</section>
+
+<!-- IN THE MEDIA -->
+<section class="media" id="media" aria-labelledby="media-h">
+  <div class="media__head reveal">
+    <div><p class="media__eyebrow">Press</p><h2 class="h2" id="media-h">In the Media</h2></div>
+    <span class="media__count">12 outlets</span>
+  </div>
+  <article class="press reveal">
+    <div class="press-main">
+      <div class="press-top"><img src="assets/press/icon-bi.png" alt="" width="30" height="30" loading="lazy"><span class="press-pub">Business Insider</span><time class="press-date" datetime="2026-12-13">December 13, 2026</time></div>
+      <h3 class="press-hl">&ldquo;Ashley Epstein quit her job in insurance to work as a real estate agent in New York. <mark>She now makes more than double her old salary.</mark>&rdquo;</h3>
+      <p class="press-by">By James Rodriguez</p>
+      <p class="press-body"><strong>Ashley Epstein</strong> was featured in Business Insider&rsquo;s look at the new generation of real estate agents. The article follows her move from a remote insurance job to Casa Blanca, the boutique Manhattan brokerage she chose for its hands-on mentorship, and reports that by her third year in the business she was earning in the low six figures, more than double her old insurance salary.</p>
+      <blockquote class="press-q">&ldquo;Every sale is different, but once you do it once or twice, you kind of get the hang of it.&rdquo;<cite>Ashley Epstein, in Business Insider</cite></blockquote>
+    </div>
+    <div class="press-side">
+      <span class="press-lbl">Read the article</span>
+      <a class="press-a" href="https://www.businessinsider.com/gen-z-real-estate-agents-realtors-job-market-career-homebuyer-2026-12?gift-id=SbKOKKPtHAjWnvdteDSXhw" target="_blank" rel="noopener"><img src="assets/press/icon-bi.png" alt="" width="20" height="20" loading="lazy">Business Insider<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <a class="press-a" href="https://www.msn.com/en-us/money/real-estate/gen-z-real-estate-agents-are-crashing-into-a-harsh-reality/ar-AA2jruMS" target="_blank" rel="noopener"><img src="assets/press/icon-msn.png" alt="" width="20" height="20" loading="lazy">MSN<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <a class="press-a" href="https://finance.yahoo.com/real-estate/articles/gen-z-real-estate-agents-102301226.html" target="_blank" rel="noopener"><img src="assets/press/icon-yahoo-finance.jpg" alt="" width="20" height="20" loading="lazy">Yahoo Finance<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <a class="press-a" href="https://www.aol.com/articles/gen-z-real-estate-agents-102301000.html" target="_blank" rel="noopener"><img src="assets/press/aol.png" alt="" width="20" height="20" loading="lazy">AOL<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    </div>
+    <div class="press-more">
+      <div class="pm-h"><span class="pm-dot" aria-hidden="true"></span><span class="pm-t">Coverage that mentions Ashley</span><span class="pm-n">2 outlets</span></div>
+      <div class="mentions">
+        <a class="mention" href="https://rews.cc/a/gen-z-is-getting-real-estate-licenses-and-the-typical-new-ag-7f6e37" target="_blank" rel="noopener"><span class="m-top"><img src="assets/press/rews.png" alt="" width="22" height="22" loading="lazy"><span class="m-name">Rews</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span><blockquote class="m-q">&ldquo;For some people it does pay off. Ashley Epstein, 27&hellip; Last year, her third, <b>she earned in the low six figures before taxes and expenses, more than twice her insurance pay.</b>&rdquo;</blockquote></a>
+        <a class="mention" href="https://www.traderknows.com/en/news/e563e98d59f146069b86158c5c414ed6" target="_blank" rel="noopener"><span class="m-top"><img src="assets/press/traderknows.png" alt="" width="22" height="22" loading="lazy"><span class="m-name">TraderKnows</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span><blockquote class="m-q">&ldquo;Ashley Epstein, 27, also works at Casa Blanca&hellip; She moved into real estate at her partner&rsquo;s suggestion and <b>chose the firm partly because of its mentorship program.</b>&rdquo;</blockquote></a>
+      </div>
+      <div class="pm-h pm-h2"><span class="pm-t">Also republished by</span><span class="pm-n">6 outlets</span></div>
+      <div class="syn">
+        <a href="https://cncbnews.com/article/2026/12/gen-z-real-estate-agents-are-crashing-into-a-harsh-reality" target="_blank" rel="noopener"><img src="assets/press/cncb.png" alt="" width="18" height="18" loading="lazy">CNCB News</a>
+        <a href="https://politicalriskwire.com/generation-rejected-becomes-generation-realtor/" target="_blank" rel="noopener"><img src="assets/press/prw.png" alt="" width="18" height="18" loading="lazy">Political Risk Wire</a>
+        <a href="https://stox.news/article/gen-z-real-estate-agents-are-crashing-into-a-harsh-reality/" target="_blank" rel="noopener"><img src="assets/press/stox.png" alt="" width="18" height="18" loading="lazy">Stox News</a>
+        <a href="https://gage.news/art/gen-z-real-estate-agents-realtors-job-market-career-homebuyer-2026-12/" target="_blank" rel="noopener"><img src="assets/press/gage.png" alt="" width="18" height="18" loading="lazy">Gage News</a>
+        <a href="https://hotpaths.com/gen-zers-turn-to-real-estate-to-escape-brutal-job-market-are-failing/" target="_blank" rel="noopener"><img src="assets/press/hotpaths.jpg" alt="" width="18" height="18" loading="lazy">Hot Paths</a>
+        <a href="https://parlournews.com/gen-zers-turn-to-real-estate-to-escape-brutal-job-market-are-failing/" target="_blank" rel="noopener"><img src="assets/press/parlour.png" alt="" width="18" height="18" loading="lazy">Parlour News</a>
+      </div>
+    </div>
+  </article>
 </section>
 
 <!-- FEATURED PROPERTIES -->
