@@ -429,6 +429,8 @@
   .hero__mono { font:400 clamp(96px,16vw,180px)/1 var(--serif); letter-spacing:.02em; text-shadow:0 2px 14px rgba(0,0,0,.35); }
   .ph-fill { display:block; width:100%; }
   .meet__photo.ph, .story__photo.ph { aspect-ratio:4/3; }
+  .meet__photo--ae { aspect-ratio:4/5; object-position:96% 40%; }
+  @media (max-width:900px){ .meet__photo--ae { aspect-ratio:4/3; object-position:100% 35%; } }
   .early__photo.ph { aspect-ratio:1145/1374; }
   .val__bg.ph { background:linear-gradient(135deg,#6c6a65,#3b3a37); }
   .fill { color:var(--muted); font-style:italic; }
@@ -569,7 +571,7 @@
 
 <!-- MEET -->
 <section class="meet" id="about">
-  <div class="meet__photo ph reveal" data-label="Headshot"></div>
+  <img class="meet__photo meet__photo--ae reveal" src="assets/ashley-bio-sm.jpg" srcset="assets/ashley-bio-sm.jpg 1100w, assets/ashley-bio.jpg 2000w" sizes="(max-width:900px) 100vw, 650px" width="2000" height="1125" alt="Ashley Epstein in a Manhattan apartment with city views" loading="lazy" decoding="async">
   <div class="meet__text reveal">
     <h2 class="h2">Meet Ashley</h2>
     <div class="bio">
