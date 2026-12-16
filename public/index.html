@@ -433,6 +433,7 @@
   .val__bg.ph { background:linear-gradient(135deg,#6c6a65,#3b3a37); }
   .fill { color:var(--muted); font-style:italic; }
 </style>
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
 <style>
   /* ---------- Deal History (list + map), modeled on gongrealty.com/deals ---------- */
   .deals { padding:96px var(--gutter) 40px; max-width:1440px; margin:0 auto; }
@@ -827,6 +828,8 @@
     map=new maplibregl.Map({container:"dmap", style:"https://tiles.openfreemap.org/styles/positron", center:[-73.97,40.75], zoom:11.2, attributionControl:{compact:true}, cooperativeGestures:true});
     map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
     map.on("load",function(){
+      // hide map text labels for a clean canvas, like gongrealty.com/deals
+      (map.getStyle().layers||[]).forEach(function(l){ if(l.type==="symbol"){ try{ map.setLayoutProperty(l.id,"visibility","none"); }catch(e){} } });
       DEALS.forEach(function(d,i){
         var el=document.createElement("div"); el.className="ddot "+(PCLS[d.status]||"contract");
         el.onmouseenter=function(){ hot(i,true); }; el.onmouseleave=function(){ hot(i,false); };
