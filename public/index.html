@@ -466,6 +466,8 @@
   .dcard__top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
   .dside { display:inline-block; margin:0 0 8px -16px; padding:4px 10px 4px 16px; background:var(--ox); color:#fff; font:600 9.5px/1.2 var(--sans); letter-spacing:.14em; text-transform:uppercase; }
   .dside.sell { background:var(--sky); color:var(--ox-dk); }
+  .dside.rent { background:#2d3a45; color:#fff; }
+  .dprice small.mo { display:inline; margin-left:2px; font-size:.6em; }
   .daddr { font:400 21px/1.1 var(--serif); color:var(--ox-dk); }
   .daddr .u { font:600 12px/1 var(--sans); color:var(--ox); letter-spacing:.04em; }
   .dhood { font:600 10px/1.3 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
@@ -615,7 +617,7 @@
   <div class="nav__in">
     <a class="nav__logo" href="#top" aria-label="Ashley's Estates, home"><img src="/assets/ashleys-estates-logo.png" alt="Ashley's Estates" width="1370" height="639"></a>
     <ul>
-      <li><a href="#properties">Featured Properties</a></li>
+      <li><a href="#deals">Deal History</a></li>
       <li><a href="/coop">Co-op Checklist</a></li>
       <li><a href="#connect">Let's Connect</a></li>
       <li><a href="tel:+15165785996">(516) 578-5996</a></li>
@@ -627,7 +629,7 @@
 </nav>
 <div class="menu" id="menu" aria-hidden="true">
   <button class="menu__close" id="menuClose" aria-label="Close menu">&times;</button>
-  <a href="#properties">Featured Properties</a>
+  <a href="#deals">Deal History</a>
   <a href="/coop">Co-op Checklist</a>
   <a href="#connect">Let's Connect</a>
   <a href="tel:+15165785996">(516) 578-5996</a>
@@ -640,7 +642,7 @@
     <h1 class="hero__logo"><span class="hero__mono" aria-label="Ashley Epstein">AE</span></h1>
     <p class="hero__sub">Ashley Epstein</p>
     <div class="hero__btns">
-      <a class="btn btn--light" href="#properties">Looking to buy?</a>
+      <a class="btn btn--light" href="#connect">Looking to buy?</a>
       <a class="btn btn--solid-white" href="#valuation">Looking to sell?</a>
     </div>
   </div>
@@ -655,7 +657,7 @@
     <div class="dstats" id="dstats"></div>
   </div>
   <div class="dseg" id="dseg" role="group" aria-label="Filter deals">
-    <button type="button" class="on" data-f="all">All</button><button type="button" data-f="buy">Buy side</button><button type="button" data-f="sell">Sell side</button>
+    <button type="button" class="on" data-f="all">All</button><button type="button" data-f="buy">Buy side</button><button type="button" data-f="sell">Sell side</button><button type="button" data-f="rent">Rentals</button>
   </div>
   <div class="dapp">
     <div class="dlist" id="dlist"></div>
@@ -722,48 +724,6 @@
       </div>
     </div>
   </article>
-</section>
-
-<!-- FEATURED PROPERTIES -->
-<section class="props" id="properties">
-  <div class="props__head"><h2 class="h2 reveal">Featured Properties</h2></div>
-
-  <article class="pmain pmain--blank reveal" id="pmain">
-    <div class="pmain__pic pitem__pic"><span class="pmain__ph">Featured listing photo</span></div>
-    <div class="pmain__info">
-      <div>
-        <p class="eyebrow-s">Featured listing</p>
-        <h3 class="street">Street address</h3>
-        <p class="loc">Neighborhood, City, ST 00000</p>
-      </div>
-      <div class="pmain__mid">
-        <p class="price">Coming soon</p>
-        <p class="facts">0 BR · 0 BA</p>
-      </div>
-      <a class="pill pill--lg" href="#connect" data-listing="">Inquire</a>
-    </div>
-  </article>
-
-  <div class="props__subhead">
-    <p class="eyebrow-s">Available now</p>
-    <div class="arrows">
-      <span class="props__count" id="pcount" aria-live="polite"></span>
-      <button class="arrow" data-p="-1" aria-label="Previous properties"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.5"><path d="M10 2 4 8l6 6"/></svg></button>
-      <button class="arrow" data-p="1" aria-label="Next properties"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.5"><path d="m6 2 6 6-6 6"/></svg></button>
-    </div>
-  </div>
-  <div class="pslides" id="ptrack" tabindex="0" aria-label="Featured properties">
-    <article class="pitem"><div class="pitem__pic ph" data-label="Listing photo"></div><div class="pitem__info"><div class="pitem__head"><h3 class="street">Street address</h3><a class="pill" href="#connect" data-listing="">Inquire</a></div><p class="loc">Neighborhood, City, ST 00000</p><p class="price">$0,000<small> / mo</small></p><p class="facts">0 BR · 0 BA · 000 SF</p><p class="avail">Available date</p></div></article>
-    <article class="pitem"><div class="pitem__pic ph" data-label="Listing photo"></div><div class="pitem__info"><div class="pitem__head"><h3 class="street">Street address</h3><a class="pill" href="#connect" data-listing="">Inquire</a></div><p class="loc">Neighborhood, City, ST 00000</p><p class="price">$0,000<small> / mo</small></p><p class="facts">0 BR · 0 BA · 000 SF</p><p class="avail">Available date</p></div></article>
-    <article class="pitem"><div class="pitem__pic ph" data-label="Listing photo"></div><div class="pitem__info"><div class="pitem__head"><h3 class="street">Street address</h3><a class="pill" href="#connect" data-listing="">Inquire</a></div><p class="loc">Neighborhood, City, ST 00000</p><p class="price">$0,000<small> / mo</small></p><p class="facts">0 BR · 0 BA · 000 SF</p><p class="avail">Available date</p></div></article>
-    <article class="pitem"><div class="pitem__pic ph" data-label="Listing photo"></div><div class="pitem__info"><div class="pitem__head"><h3 class="street">Street address</h3><a class="pill" href="#connect" data-listing="">Inquire</a></div><p class="loc">Neighborhood, City, ST 00000</p><p class="price">$0,000<small> / mo</small></p><p class="facts">0 BR · 0 BA · 000 SF</p><p class="avail">Available date</p></div></article>
-    <article class="pitem"><div class="pitem__pic ph" data-label="Listing photo"></div><div class="pitem__info"><div class="pitem__head"><h3 class="street">Street address</h3><a class="pill" href="#connect" data-listing="">Inquire</a></div><p class="loc">Neighborhood, City, ST 00000</p><p class="price">$0,000<small> / mo</small></p><p class="facts">0 BR · 0 BA · 000 SF</p><p class="avail">Available date</p></div></article>
-    <article class="pitem"><div class="pitem__pic ph" data-label="Listing photo"></div><div class="pitem__info"><div class="pitem__head"><h3 class="street">Street address</h3><a class="pill" href="#connect" data-listing="">Inquire</a></div><p class="loc">Neighborhood, City, ST 00000</p><p class="price">$0,000<small> / mo</small></p><p class="facts">0 BR · 0 BA · 000 SF</p><p class="avail">Available date</p></div></article>
-  </div>
-  <a class="props__inquire" href="#connect">
-    <span>See something you like?</span>
-    <span class="props__inquire-cta">Inquire for details <span aria-hidden="true">&rarr;</span></span>
-  </a>
 </section>
 
 <!-- HOME VALUATION -->
@@ -862,16 +822,6 @@
     addEventListener('scroll', () => requestAnimationFrame(para), { passive: true }); para();
   }
 
-  // Listings carousel: arrows move one card set at a time
-  const track = document.getElementById('ptrack'), pcount = document.getElementById('pcount');
-  const cards = () => [...track.children];
-  const perView = () => Math.max(1, Math.round(track.clientWidth / (cards()[0].getBoundingClientRect().width || 1)));
-  const pages = () => Math.ceil(cards().length / perView());
-  const pageNow = () => Math.round(track.scrollLeft / track.clientWidth);
-  const upd = () => { const n = pages(); pcount.textContent = String(Math.min(pageNow() + 1, n)).padStart(2, '0') + ' / ' + String(n).padStart(2, '0'); };
-  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const n = pages(), next = (pageNow() + +b.dataset.p + n) % n; track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' }); });
-  track.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-
   // Forms open the visitor's email app, addressed to Ashley (no server needed)
   const mail = (subject, body) => { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); };
   document.getElementById('valForm').onsubmit = (e) => {
@@ -897,10 +847,19 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous" defer></script>
 <script>
-/* Deal History. Edit DEALS only. side: buy|sell. status: For Sale | Accepted Offer | In Contract | Closed.
+/* Deal History. Edit DEALS only. side: buy|sell|rent (rent: p = monthly rent). status: For Sale | Accepted Offer | In Contract | Closed.
    m = milestone month for each step ("Mon YYYY"). cd = closing date (actual, or expected while active). */
 (function(){
   var DEALS = [
+    {a:"518 East 87th Street", u:"Townhouse", n:"Yorkville", side:"buy", status:"Closed", cd:"2024-08-07", lat:40.776035, lon:-73.945816, m:{"Closed":"Aug 2024"}, L:"https://streeteasy.com/building/518-east-87-street-new_york/house", p:3325000, img:"assets/deals/518-east-87-street-new_york-house.jpg"},
+    {a:"304 East 73rd Street", u:"#1C", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-06-24", lat:40.769062, lon:-73.95745, m:{"Closed":"Jun 2024"}, L:"https://streeteasy.com/building/304-east-73-street-new_york/1c", p:375000, img:"assets/deals/304-east-73-street-new_york-1c.jpg"},
+    {a:"49 East 96th Street", u:"#1D", n:"Carnegie Hill", side:"buy", status:"Closed", cd:"2024-05-25", lat:40.787346, lon:-73.95371, m:{"Closed":"May 2024"}, L:"https://streeteasy.com/building/49-east-96-street-new_york/1d", p:0, img:"assets/deals/49-east-96-street-new_york-1d.jpg"},
+    {a:"215 West 105th Street", u:"#2D", n:"Manhattan Valley", side:"buy", status:"Closed", cd:"2025-03-28", lat:40.800232, lon:-73.966736, m:{"Closed":"Mar 2025"}, L:"https://streeteasy.com/building/215-west-105-street-new_york/2d", p:500000, img:"assets/deals/215-west-105-street-new_york-2d.jpg"},
+    {a:"211-10 18th Avenue", u:"#2J", n:"Bay Terrace, Queens", side:"buy", status:"Closed", cd:"2026-04-28", lat:40.7814, lon:-73.7802, m:{"Closed":"Apr 2026"}, L:"https://streeteasy.com/building/211_10-18-avenue-bayside/2j", p:290000, img:"assets/deals/211-10-18-avenue-bayside-2j.jpg"},
+    // Rentals: p = monthly rent
+    {a:"140 East 46th Street", u:"#6O", n:"Turtle Bay", side:"rent", status:"Closed", cd:"2024-06-28", lat:40.753654, lon:-73.973976, m:{"Closed":"Jun 2024"}, L:"https://streeteasy.com/rental/4428955", p:3700, img:"assets/deals/140-east-46-street-new_york-6o.jpg"},
+    {a:"1827 2nd Avenue", u:"#3S", n:"Yorkville", side:"rent", status:"Closed", cd:"2025-06-13", lat:40.783463, lon:-73.94803, m:{"Closed":"Jun 2025"}, L:"https://streeteasy.com/rental/4752900", p:3000, img:"assets/deals/1827-2-avenue-new_york-3s.jpg"},
+    {a:"85 8th Avenue", u:"#2P", n:"Chelsea", side:"rent", status:"Closed", cd:"2026-01-21", lat:40.7403, lon:-74.0026, m:{"Closed":"Jan 2026"}, L:"https://streeteasy.com/building/the-thomas-eddy/2p", p:4500, img:"assets/deals/the-thomas-eddy-2p.jpg"},
     // Closed deals: recorded closings from StreetEasy; coordinates verified with NYC GeoSearch
     {a:"385 East 18th Street", u:"#6J", n:"Ditmas Park, Brooklyn", side:"buy", status:"Closed", cd:"2024-03-19", lat:40.641858, lon:-73.961361, m:{"Closed":"Mar 2024"}, L:"https://streeteasy.com/building/385-east-18-street-brooklyn/6j", p:539000, img:"assets/deals/385-east-18-street-brooklyn-6j.jpg"},
     {a:"340 East 74th Street", u:"#1G", n:"Lenox Hill", side:"buy", status:"Closed", cd:"2024-05-22", lat:40.769256, lon:-73.955872, m:{"Closed":"May 2024"}, L:"https://streeteasy.com/building/340-east-74-street-new_york/1g", p:615000, img:"assets/deals/340-east-74-street-new_york-1g.jpg"},
@@ -934,7 +893,9 @@
     {a:"609 2nd Avenue", u:"#901", n:"Kips Bay", side:"buy", status:"Closed", cd:"2026-09-28", lat:40.744524, lon:-73.976426, m:{"Closed":"Sep 2026"}, L:"https://streeteasy.com/building/nolen/901", p:1490000, img:"assets/deals/nolen-901.jpg"},
     {a:"802 Dean Street", u:"#401", n:"Crown Heights, Brooklyn", side:"buy", status:"Closed", cd:"2026-12-08", lat:40.679057, lon:-73.963367, m:{"Closed":"Dec 2026"}, L:"https://streeteasy.com/building/collection-apartments-802-dean-street-brooklyn/401", p:1095000, img:"assets/deals/collection-apartments-802-dean-street-brooklyn-401.jpg"}
   ];
-  var PIPE = { buy:["Accepted Offer","In Contract","Closed"], sell:["Listed","In Contract","Closed"] };
+  var PIPE = { buy:["Accepted Offer","In Contract","Closed"], sell:["Listed","In Contract","Closed"], rent:["Closed"] };
+  var SIDE = { buy:"Buy side", sell:"Sell side", rent:"Rental" };
+  function stat(d){ return d.side==="rent" && d.status==="Closed" ? "Rented" : d.status; }
   var PCLS = {"For Sale":"forsale","Accepted Offer":"accepted","In Contract":"contract","Closed":"closed"};
   var MONF = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var filter = "all", map = null, markers = [], cards = [], active = -1;
@@ -956,16 +917,16 @@
   function card(d,i){
     if(d.img) return '<div class="dcard dcard--photo" data-i="'+i+'">'
       +'<div class="dpic"><img src="'+esc(d.img)+'" alt="'+esc(d.a+" "+d.u)+'" loading="lazy" decoding="async">'
-      +'<span class="dside '+d.side+'">'+(d.side==="buy"?"Buy side":"Sell side")+'</span>'
-      +'<span class="dpill '+(PCLS[d.status]||"contract")+'">'+esc(d.status)+(d.m&&d.m[d.status]?' &middot; '+esc(d.m[d.status]):'')+'</span>'
-      +(d.p?'<span class="dprice"><small>'+(d.status==="Closed"?"Sold":"Price")+'</small>'+money(d.p)+'</span>':'')
+      +'<span class="dside '+d.side+'">'+SIDE[d.side]+'</span>'
+      +'<span class="dpill '+(PCLS[d.status]||"contract")+'">'+esc(stat(d))+(d.m&&d.m[d.status]?' &middot; '+esc(d.m[d.status]):'')+'</span>'
+      +'<span class="dprice"><small>'+(d.side==="rent"?"Rent":d.status==="Closed"?"Sold":"Price")+'</small>'+(d.p?money(d.p)+(d.side==="rent"?'<small class="mo">/mo</small>':''):'--')+'</span>'
       +'</div><div class="dbody">'
       +'<div class="daddr">'+esc(d.a)+' <span class="u">'+esc(d.u)+'</span></div>'
       +'<div class="dfoot"><span class="dhood">'+esc(d.n)+'</span>'
       +(d.L?'<a class="dlink" href="'+esc(d.L)+'" target="_blank" rel="noopener">StreetEasy <span aria-hidden="true">&#8599;</span></a>':'')
       +'</div>'+(d.status==="Closed"?'':stepper(d))+'</div></div>';
     return '<div class="dcard" data-i="'+i+'"><div class="dcard__top"><div>'
-      +'<span class="dside '+d.side+'">'+(d.side==="buy"?"Buy side":"Sell side")+'</span>'
+      +'<span class="dside '+d.side+'">'+SIDE[d.side]+'</span>'
       +'<div class="daddr">'+esc(d.a)+' <span class="u">'+esc(d.u)+'</span></div><div class="dhood">'+esc(d.n)+'</div>'
       +(d.L?'<a class="dlink" href="'+esc(d.L)+'" target="_blank" rel="noopener">StreetEasy <span aria-hidden="true">&#8599;</span></a>':"")+'</div><span class="dpill '+(PCLS[d.status]||"contract")+'">'+esc(d.status)+'</span></div>'+stepper(d)+'</div>';
   }

@@ -10,7 +10,7 @@
     ['', '/#connect', "Let's Connect"],
   ];
   // top bar + phone menu (footer still lists every tool)
-  const NAV = [['', '/#properties', 'Featured Properties'], LINKS[2], LINKS[3]];
+  const NAV = [['', '/#deals', 'Deal History'], LINKS[2], LINKS[3]];
   const page = document.body.dataset.page || '';
   const cur = (k) => (k && k === page ? ' aria-current="page"' : '');
   const items = NAV.map(([k, h, t]) => `<li><a href="${h}"${cur(k)}>${t}</a></li>`).join('') + `<li><a href="${TEL}">${PHONE}</a></li>`;
