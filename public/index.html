@@ -692,7 +692,6 @@
 <section class="deals" id="deals">
   <div class="deals__head">
     <div><p class="deals__eyebrow">Track record</p><h2 class="h2 reveal">Deal History</h2></div>
-    <div class="dstats" id="dstats"></div>
   </div>
   <div class="dseg" id="dseg" role="group" aria-label="Filter deals">
     <button type="button" class="on" data-f="all">All</button><button type="button" data-f="buy">Buy side</button><button type="button" data-f="sell">Sell side</button><button type="button" data-f="rent">Rentals</button>
@@ -969,8 +968,6 @@
   function render(){
     var set=DEALS.map(function(d,i){ return [d,i]; }).filter(function(x){ return shown(x[0]); });
     var act=set.filter(function(x){ return x[0].status!=="Closed"; }), cl=set.filter(function(x){ return x[0].status==="Closed"; });
-    var inc=set.filter(function(x){ return x[0].status==="In Contract"; }).length;
-    document.getElementById("dstats").innerHTML='<span class="s"><b>'+set.length+'</b>Deals</span><span class="s"><b>'+act.length+'</b>Active</span><span class="s"><b>'+inc+'</b>In contract</span><span class="s"><b>'+cl.length+'</b>Closed</span>';
     cl.sort(function(a,b){ return a[0].cd<b[0].cd?1:-1; });
     var h="";
     if(act.length) h+='<div class="dgroup">Active <span class="n">'+act.length+'</span></div>'+act.map(function(x){ return card(x[0],x[1]); }).join("");
