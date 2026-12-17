@@ -269,7 +269,7 @@ input.has-err{border-color:var(--err)!important;outline:2px solid var(--err);out
       <div class="viewbar" id="viewbar" hidden></div>
       <div class="sharebox">
         <button class="sharebtn" type="button" data-share="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span>Share with Ashley</span></button>
-        <p class="sharenote" data-sharenote="1">Emails Ashley a PDF and an Excel copy, plus a private link that expires after 30 days. Share again anytime to send your latest version.</p>
+        <p class="sharenote" data-sharenote="1">Emails Ashley a PDF and an Excel copy. Share again anytime to send your latest version.</p>
       </div>
     </div>
     <!-- sections are built by script -->
@@ -1090,8 +1090,8 @@ async function shareWithAshley(){
     sent=true;
     btns.forEach(b=>{ b.classList.add("sent"); b.querySelector("span").textContent= j.updated ? "Update sent to Ashley" : "Shared with Ashley"; });
     paintShare(j.updated
-      ? (j.attached ? "Sent. Ashley has your latest version: a fresh PDF and Excel file by email, at the same private link as before." : "Sent. Ashley has your latest version, at the same private link as before.")
-      : (j.attached ? `Sent. Ashley got an email with your statement as a PDF and an Excel file${j.saved?", plus a private link":""}.` : "Sent. Ashley got an email with a private link to your statement."),"ok");
+      ? (j.attached ? "Sent. Ashley has your latest version: a fresh PDF and Excel file by email." : "Sent. Ashley has your latest version.")
+      : (j.attached ? `Sent. Ashley got an email with your statement as a PDF and an Excel file${j.saved?", plus a private link":""}.` : "Sent. Ashley got an email about your statement."),"ok");
     toast(j.updated?"Your latest version was sent":"Shared with Ashley");
     setTimeout(()=>btns.forEach(b=>{ b.classList.remove("sent"); b.querySelector("span").textContent="Share with Ashley"; }),4000);
   }catch(err){
