@@ -12,168 +12,158 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tools.css">
+<link rel="stylesheet" href="/assets/guide.css">
 <style>
-  .se { display:flex; border:1px solid #000; background:#fff; }
-  .se input { flex:1; min-width:0; height:58px; border:0; padding:0 18px; font-size:16px; outline:none; background:transparent; }
-  .se .btn { border:0; border-left:1px solid #000; min-height:58px; flex:none; }
-  .se-status { min-height:22px; margin-top:10px; font-size:13px; color:var(--muted); }
-  .se-status.ok { color:var(--good); } .se-status.bad { color:#a3261b; }
-  .addr { margin:30px 0 4px; font:600 12px/1.4 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
-  .addr:empty { display:none; }
-  .mp { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:56px; align-items:start; margin-top:30px; }
-  .mp__form { display:flex; flex-direction:column; gap:20px; }
-  .down { display:grid; grid-template-columns:1fr 100px; gap:10px; } .down .input:last-child { text-align:center; }
-  .rate-src { font-size:11px; letter-spacing:0; text-transform:none; font-weight:400; color:var(--muted); }
-  .sum { padding-bottom:22px; border-bottom:1px solid #000; margin-bottom:8px; }
-  .sum .big { margin-top:8px; }
+  /* Same parts as Closing Costs (guide.css), with a black accent */
+  .gd.mp-page { --ox:#1d1b19; --ox-dk:#000; }
+  .gd-page .mp-page .btn--wine-solid { background:#1d1b19; border-color:#1d1b19; } .gd-page .mp-page .btn--wine-solid:hover { background:#000; border-color:#000; }
+  .mp__grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px 20px; align-items:end; }
+  .mp__grid .seg2 { display:grid; width:100%; min-width:0; }
+  .mp__grid .seg2 button { padding:0 4px; letter-spacing:.06em; }
+  .down { display:grid; grid-template-columns:minmax(0,1fr) 92px; gap:8px; }
+  .cc__lab small { font-weight:600; letter-spacing:.06em; text-transform:none; color:var(--dim2); }
+  .rate-src { margin-top:6px; font-size:12px; color:var(--dim2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cc__sum.mp4 { grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)); }
+  .cc__sum .total .v { color:var(--ox); }
+  .mp-side .cc__r { grid-template-columns:minmax(0,1fr) auto; }
+  .mp-side .cc__r .l small { display:block; font-size:12px; color:var(--dim2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mp-side .cc__r.tot { border-top:1px solid var(--ink2); border-bottom:0; margin-top:6px; padding-top:12px; font-weight:700; }
 
   /* Rate strategies */
-  .strat { margin-top:96px; }
-  .strat__head { max-width:760px; }
-  .strat__head h2 { font-size:44px; text-transform:uppercase; margin-top:12px; }
-  .strat__head p { margin-top:14px; color:var(--text); }
-  .tabs { display:flex; gap:0; margin-top:36px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; }
-  .tabs button { flex:none; background:none; border:0; padding:14px 18px; font:600 13px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; transition:color .2s, border-color .2s; }
-  .tabs button[aria-selected="true"] { color:#000; border-color:#000; }
-  .tabpanel { padding-top:32px; }
+  .strat { margin-top:72px; }
+  .strat .gd__head { margin-bottom:22px; }
+  .strat-tabs { --n:4; width:100%; max-width:760px; }
+  .tabpanel { padding-top:24px; }
   .tabpanel[hidden] { display:none; }
   .yrs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
-  .yr { border:1px solid var(--line); padding:20px 20px 18px; background:#fff; }
-  .yr.full { background:#000; color:#fff; border-color:#000; }
-  .yr .eyebrow { color:inherit; opacity:.7; }
-  .yr .r { font:400 40px/1 var(--serif); margin-top:12px; font-variant-numeric:tabular-nums; }
-  .yr .p { font-weight:600; margin-top:10px; font-variant-numeric:tabular-nums; }
-  .yr .s { font-size:13px; margin-top:4px; color:var(--good); }
-  .yr.full .s { color:#cfcfcf; }
+  .yr { border:1px solid var(--line); padding:18px 20px; background:#fff; box-shadow:0 24px 50px -44px rgba(40,20,20,.5); }
+  .yr.full { background:var(--ink2); color:#fff; border-color:var(--ink2); }
+  .yr .k, .kpi .k { font:700 10px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--dim); }
+  .yr.full .k { color:rgba(255,255,255,.7); }
+  .yr .r { margin-top:10px; font:600 30px/1 var(--sans); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .yr .p { margin-top:10px; font-weight:600; font-size:14px; font-variant-numeric:tabular-nums; }
+  .yr .s { margin-top:4px; font-size:12.5px; color:#2f6b4f; }
+  .yr.full .s { color:rgba(255,255,255,.7); }
   .kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:14px; }
-  .kpi { background:var(--soft); padding:22px 20px; }
-  .kpi .v { font:400 34px/1.05 var(--serif); margin-top:8px; font-variant-numeric:tabular-nums; }
-  .kpi p { font-size:13px; color:var(--text); margin-top:6px; }
-  .explain { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 56px; margin-top:32px; }
-  .explain h4 { font:600 14px/1.3 var(--sans); margin-bottom:6px; }
-  .explain p { font-size:14px; color:var(--text); }
-  .pts { display:flex; align-items:center; gap:18px; margin-bottom:24px; flex-wrap:wrap; }
-  .pts input[type=range] { flex:1; min-width:200px; accent-color:#000; }
-  .pts output { font-weight:600; min-width:140px; }
-  .cmp { width:100%; border-collapse:collapse; font-size:15px; }
-  .cmp th, .cmp td { padding:13px 14px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  .kpi { background:var(--cream); border:1px solid var(--line2); padding:18px 20px; }
+  .kpi .v { margin-top:8px; font:600 26px/1 var(--sans); letter-spacing:-.02em; color:var(--ink2); font-variant-numeric:tabular-nums; }
+  .kpi p { margin-top:8px; font-size:13px; line-height:1.5; color:var(--dim); }
+  .pts { display:flex; align-items:center; gap:18px; margin-bottom:16px; flex-wrap:wrap; }
+  .pts input[type=range] { flex:1; min-width:200px; accent-color:var(--ink2); }
+  .pts output { font-weight:600; min-width:150px; color:var(--ink2); }
+  .cmp-wrap { overflow-x:auto; border:1px solid var(--line); background:#fff; }
+  .cmp { width:100%; border-collapse:collapse; font-size:14px; }
+  .cmp th, .cmp td { padding:12px 14px; border-bottom:1px solid var(--line2); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink2); }
   .cmp th:first-child, .cmp td:first-child { text-align:left; }
-  .cmp thead th { font:600 12px/1.2 var(--sans); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid #000; }
-  .cmp tr.hl td { font-weight:600; background:var(--soft); }
-  .cmp-wrap { overflow-x:auto; }
-  .cta { margin-top:72px; display:flex; justify-content:space-between; align-items:center; gap:24px; padding:36px 40px; background:var(--stone); }
-  .cta h2 { font-size:30px; text-transform:uppercase; }
-  .cta p { margin-top:6px; color:var(--text); }
-  @media (max-width:960px) { .mp { grid-template-columns:1fr; gap:32px; } .yrs { grid-template-columns:repeat(2,minmax(0,1fr)); } .explain { grid-template-columns:1fr; } }
-  @media (max-width:768px) {
-    .se { flex-direction:column; } .se .btn { border-left:0; border-top:1px solid #000; width:100%; }
-    .strat { margin-top:64px; } .strat__head h2 { font-size:30px; }
-    .kpis { grid-template-columns:1fr; } .yr .r { font-size:32px; }
-    .cta { flex-direction:column; align-items:stretch; padding:26px 20px; } .cta .btn { width:100%; }
-    .cmp { font-size:13px; } .cmp th, .cmp td { padding:11px 8px; }
+  .cmp thead th { font:700 10px/1.2 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--dim); background:var(--cream); border-bottom:1px solid var(--line); }
+  .cmp tr.hl td { font-weight:700; }
+  .cmp-note { margin-top:12px; font-size:13px; color:var(--dim); }
+  @media (max-width:1100px) { .mp__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .cc__sum.mp4 { grid-template-columns:repeat(3,minmax(0,1fr)); } .cc__sum.mp4 .prop { grid-column:1 / -1; border-bottom:1px solid var(--line); } .cc__sum.mp4 .prop + div { border-left:0; } .yrs { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:640px) {
+    .mp__grid { grid-template-columns:1fr; }
+    .cc__sum.mp4 { grid-template-columns:repeat(2,minmax(0,1fr)); } .cc__sum.mp4 .price { display:none; }
+    .strat-tabs { --n:2; } .strat-tabs::before { display:none; }
+    .strat-tabs button { padding:0 4px; font-size:11px; letter-spacing:.04em; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+    .strat-tabs button[aria-selected="true"] { background:var(--ox); color:#fff; }
+    .kpis { grid-template-columns:1fr; } .yr .r { font-size:24px; }
+    .cmp { font-size:12.5px; } .cmp th, .cmp td { padding:10px 8px; }
   }
 </style>
 </head>
-<body data-page="payment">
+<body data-page="payment" class="gd-page">
 
-<header class="tool-hero">
-  <p class="eyebrow">Buyer tools</p>
-  <h1>Monthly payment calculator</h1>
-  <p class="lede">See the full monthly cost of an apartment: mortgage, common charges or maintenance, and taxes. Paste a StreetEasy link and the numbers fill in for you.</p>
-</header>
-
-<main class="tool">
-  <form class="se" id="seForm" onsubmit="return false" aria-label="Load a StreetEasy listing">
-    <input id="seUrl" type="url" inputmode="url" placeholder="Paste a StreetEasy listing link" aria-label="StreetEasy listing link" autocomplete="off">
-    <button class="btn btn--fill" id="seBtn" type="submit">Fill in</button>
-  </form>
-  <p class="se-status" id="seStatus" role="status"></p>
-  <p class="addr" id="addr"></p>
-
-  <div class="mp">
-    <form class="mp__form" onsubmit="return false" aria-label="Payment details">
-      <div class="field">
-        <span>Property type</span>
-        <div class="seg" role="group" aria-label="Property type">
-          <button type="button" data-type="condo" aria-pressed="true">Condo</button>
-          <button type="button" data-type="coop" aria-pressed="false">Co-op</button>
+<main>
+<section class="gd mp-page" aria-labelledby="mp-h">
+  <div class="gd__head reveal">
+    <div><p class="gd__eyebrow">Buyer tools</p><h1 class="h2" id="mp-h">Monthly Payment Calculator</h1><p class="gd__sub">Paste a StreetEasy link or type a price to see the full monthly cost: mortgage, common charges or maintenance, and taxes</p></div>
+    <span class="gd__count">NYC rates</span>
+  </div>
+  <div class="cc reveal">
+    <div class="cc__in">
+      <label class="cc__lab" for="seUrl">StreetEasy link</label>
+      <form class="cc__se" id="seForm" autocomplete="off" onsubmit="return false">
+        <div class="f"><img src="assets/icon-streeteasy.png" alt="" width="18" height="18"><input class="inp" id="seUrl" type="url" inputmode="url" placeholder="https://streeteasy.com/building/…"></div>
+        <button class="cc__btn" id="seBtn" type="submit">Fill from StreetEasy</button>
+      </form>
+      <p class="cc__st" id="seStatus" role="status" aria-live="polite"></p>
+      <div class="cc__or">No link handy? Tell us about the home</div>
+      <div class="mp__grid">
+        <div><span class="cc__lab" id="typeLab">Home type</span>
+          <div class="seg2" id="mpType" role="group" aria-labelledby="typeLab" style="--n:2"><button type="button" data-type="condo" aria-pressed="true">Condo</button><button type="button" data-type="coop" aria-pressed="false">Co-op</button></div></div>
+        <div><label class="cc__lab" for="price">Price</label><input class="inp num" id="price" inputmode="numeric" autocomplete="off"></div>
+        <div><label class="cc__lab" for="down">Down payment <small id="minDown"></small></label>
+          <div class="down"><input class="inp num" id="down" inputmode="numeric" autocomplete="off" aria-label="Down payment in dollars"><input class="inp num" id="downPct" inputmode="decimal" autocomplete="off" aria-label="Down payment percent"></div></div>
+        <div><span class="cc__lab" id="termLab">Loan term</span>
+          <div class="seg2" id="mpTerm" role="group" aria-labelledby="termLab" style="--n:2"><button type="button" data-term="30" aria-pressed="true">30 years</button><button type="button" data-term="15" aria-pressed="false">15 years</button></div>
+          <input type="hidden" id="term" value="30"></div>
+        <div><label class="cc__lab" for="rate">Interest rate</label><input class="inp num" id="rate" inputmode="decimal" autocomplete="off"><p class="rate-src" id="rateSrc">Editable estimate</p></div>
+        <div><label class="cc__lab" for="charges" id="chargesLabel">Common charges <small>monthly</small></label><input class="inp num" id="charges" inputmode="numeric" autocomplete="off"><p class="rate-src">&nbsp;</p></div>
+        <div id="taxField"><label class="cc__lab" for="taxes">Real estate taxes <small>monthly</small></label><input class="inp num" id="taxes" inputmode="numeric" autocomplete="off"><p class="rate-src">&nbsp;</p></div>
+      </div>
+    </div>
+    <div class="cc__sum mp4" aria-label="Summary">
+      <div class="prop"><div class="k">Property</div><div class="addr" id="addr">--</div><div class="s" id="sumType">Condo</div></div>
+      <div class="price"><div class="k">Price</div><div class="v num" id="sumPrice">--</div><div class="s" id="sumDown">--</div></div>
+      <div><div class="k">Mortgage</div><div class="v num" id="oLoan">--</div><div class="s" id="sumRate">--</div></div>
+      <div class="total"><div class="k">Monthly payment</div><div class="v num" id="total">--</div><div class="s">Mortgage, charges and taxes</div></div>
+    </div>
+    <div class="cc__sides">
+      <div class="cc__side buyer mp-side">
+        <div class="cc__hd"><div><span class="cc__who">Every month</span><h3>Monthly breakdown</h3></div><div class="cc__tot"><b class="num" id="oTotal">--</b><span>per month</span></div></div>
+        <div class="cc__stack" id="mpStack" aria-hidden="true"></div><div class="cc__leg" id="mpLeg"></div>
+        <div class="cc__grp">
+          <div class="cc__r"><span class="l">Mortgage payment<small>Principal and interest</small></span><span class="a num" id="oPI">--</span></div>
+          <div class="cc__r"><span class="l" id="oChargesLabel">Common charges<small>Building operations and shared upkeep</small></span><span class="a num" id="oCharges">--</span></div>
+          <div class="cc__r" id="oTaxRow"><span class="l">Real estate taxes<small>NYC property tax for the unit</small></span><span class="a num" id="oTax">--</span></div>
         </div>
       </div>
-      <label class="field"><span>Home price</span><input class="input" id="price" inputmode="numeric" autocomplete="off"></label>
-      <div class="field">
-        <span>Down payment <small id="minDown"></small></span>
-        <div class="down">
-          <input class="input" id="down" inputmode="numeric" autocomplete="off" aria-label="Down payment in dollars">
-          <input class="input" id="downPct" inputmode="decimal" autocomplete="off" aria-label="Down payment percent">
+      <div class="cc__side mp-side">
+        <div class="cc__hd"><div><span class="cc__who">Over the loan</span><h3>Your mortgage</h3></div><div class="cc__tot"><b class="num" id="lInt">--</b><span>total interest</span></div></div>
+        <div class="cc__key"><span>Cash down</span><b class="num" id="lDown">--</b></div>
+        <div class="cc__grp">
+          <div class="cc__r"><span class="l">Loan amount</span><span class="a num" id="lLoan">--</span></div>
+          <div class="cc__r"><span class="l">Rate and term</span><span class="a num" id="lRate">--</span></div>
+          <div class="cc__r"><span class="l">Total of mortgage payments</span><span class="a num" id="lPaid">--</span></div>
+          <div class="cc__r"><span class="l">Paid off</span><span class="a num" id="lEnd">--</span></div>
         </div>
       </div>
-      <div class="row2">
-        <label class="field"><span>Loan term</span>
-          <select class="input" id="term"><option value="30">30 years</option><option value="15">15 years</option></select></label>
-        <label class="field"><span>Interest rate</span><input class="input" id="rate" inputmode="decimal" autocomplete="off"></label>
-      </div>
-      <p class="rate-src" id="rateSrc" style="margin-top:-10px">Editable estimate</p>
-      <label class="field"><span id="chargesLabel">Common charges <small>· monthly</small></span><input class="input" id="charges" inputmode="numeric" autocomplete="off"></label>
-      <label class="field" id="taxField"><span>Real estate taxes <small>· monthly</small></span><input class="input" id="taxes" inputmode="numeric" autocomplete="off"></label>
-    </form>
-
-    <section class="panel" aria-live="polite" aria-label="Estimated monthly payment">
-      <div class="sum"><p class="eyebrow">Estimated monthly payment</p><div class="big" id="total">$0</div></div>
-      <ul class="lines">
-        <li><span>Mortgage amount</span><b id="oLoan">--</b></li>
-        <li><span>Mortgage payment<small>Principal and interest</small></span><b id="oPI">--</b></li>
-        <li><span id="oChargesLabel">Common charges<small>Building operations and shared upkeep</small></span><b id="oCharges">--</b></li>
-        <li id="oTaxRow"><span>Real estate taxes<small>NYC property tax for the unit</small></span><b id="oTax">--</b></li>
-        <li class="total"><span>Total monthly</span><b id="oTotal">--</b></li>
-      </ul>
-      <p class="note" style="margin-top:18px">Estimates only. Homeowner's insurance and any mortgage insurance aren't included. Rates, terms and approval depend on your lender and credit; confirm with your lender.</p>
-    </section>
+    </div>
+    <div class="cc__fine">
+      <p><b>These are estimates.</b> Homeowner&rsquo;s insurance and any mortgage insurance aren&rsquo;t included. Rates, terms and approval depend on your lender and credit, so confirm with your lender.</p>
+      <a class="btn btn--wine-solid" href="tel:+15165785996">Talk it through with Ashley</a>
+    </div>
   </div>
 
   <!-- Rate strategies: all numbers below follow the inputs above -->
   <section class="strat" id="strategies">
-    <div class="strat__head reveal">
-      <p class="eyebrow">Today's rate isn't the whole story</p>
-      <h2>Ways to bring the rate down</h2>
-      <p>A high headline rate doesn't mean you're stuck with that payment. Buyers can negotiate a lower rate, or buy one down, and it often does more for the monthly payment than a price cut. These numbers update with the apartment above.</p>
+    <div class="gd__head reveal">
+      <div><p class="gd__eyebrow">Today&rsquo;s rate isn&rsquo;t the whole story</p><h2 class="h2">Ways to bring the rate down</h2><p class="gd__sub">Buyers can negotiate a lower rate, or buy one down, and it often does more for the monthly payment than a price cut. These numbers update with the apartment above</p></div>
     </div>
-
-    <div class="tabs" role="tablist" aria-label="Rate strategies">
-      <button role="tab" id="t-321" aria-controls="p-321" aria-selected="true">3-2-1 buydown</button>
-      <button role="tab" id="t-21" aria-controls="p-21" aria-selected="false" tabindex="-1">2-1 buydown</button>
-      <button role="tab" id="t-perm" aria-controls="p-perm" aria-selected="false" tabindex="-1">Permanent buydown</button>
-      <button role="tab" id="t-cmp" aria-controls="p-cmp" aria-selected="false" tabindex="-1">Credit vs. price cut</button>
+    <div class="seg2 strat-tabs" role="tablist" aria-label="Rate strategies">
+      <button role="tab" id="t-321" aria-controls="p-321" aria-selected="true" aria-pressed="true">3-2-1 buydown</button>
+      <button role="tab" id="t-21" aria-controls="p-21" aria-selected="false" aria-pressed="false" tabindex="-1">2-1 buydown</button>
+      <button role="tab" id="t-perm" aria-controls="p-perm" aria-selected="false" aria-pressed="false" tabindex="-1">Permanent</button>
+      <button role="tab" id="t-cmp" aria-controls="p-cmp" aria-selected="false" aria-pressed="false" tabindex="-1">Credit vs. price cut</button>
     </div>
-
-    <div class="tabpanel" role="tabpanel" id="p-321" aria-labelledby="t-321">
-      <div class="yrs" id="y321"></div>
-      <div class="kpis" id="k321"></div>
-    </div>
-    <div class="tabpanel" role="tabpanel" id="p-21" aria-labelledby="t-21" hidden>
-      <div class="yrs" id="y21"></div>
-      <div class="kpis" id="k21"></div>
-    </div>
+    <div class="tabpanel" role="tabpanel" id="p-321" aria-labelledby="t-321"><div class="yrs" id="y321"></div><div class="kpis" id="k321"></div></div>
+    <div class="tabpanel" role="tabpanel" id="p-21" aria-labelledby="t-21" hidden><div class="yrs" id="y21"></div><div class="kpis" id="k21"></div></div>
     <div class="tabpanel" role="tabpanel" id="p-perm" aria-labelledby="t-perm" hidden>
-      <div class="pts"><label class="label" for="points">Points paid</label><input type="range" id="points" min="0" max="4" step="1" value="2" aria-describedby="ptsOut"><output id="ptsOut"></output></div>
+      <div class="pts"><label class="cc__lab" for="points" style="margin:0">Points paid</label><input type="range" id="points" min="0" max="4" step="1" value="2" aria-describedby="ptsOut"><output id="ptsOut"></output></div>
       <div class="kpis" id="kPerm"></div>
     </div>
     <div class="tabpanel" role="tabpanel" id="p-cmp" aria-labelledby="t-cmp" hidden>
       <div class="cmp-wrap"><table class="cmp" id="cmp"></table></div>
-      <p class="note" style="margin-top:14px" id="cmpNote"></p>
-    </div>
-
-    <div class="explain">
-      <div class="reveal"><h4>What's a temporary buydown?</h4><p>The rate starts lower for the first one to three years, then steps up to the full note rate. In a 3-2-1, year one is 3 points lower, year two 2 points, year three 1 point. A 2-1 starts 2 points lower. The cost is paid up front, usually by the seller as a credit, and roughly equals the payments it saves.</p></div>
-      <div class="reveal"><h4>What's a permanent buydown?</h4><p>You pay "points" at closing to lower the rate for the life of the loan. As a rule of thumb, one point (1% of the loan) lowers the rate about 0.25%. It pays off if you keep the loan past the break-even point.</p></div>
-      <div class="reveal"><h4>Who pays for it?</h4><p>Often the seller. Instead of cutting the price, a seller can offer a credit toward a buydown, which keeps the contract price up and lowers your payment more. Lenders cap seller credits: typically 3% of the price with under 10% down, 6% with 10–25% down, and 9% with more than 25% down.</p></div>
-      <div class="reveal"><h4>What to keep in mind</h4><p>With a temporary buydown you're qualified at the full rate, and the step-ups are disclosed up front, so there are no surprises. Co-op boards review the full payment too. Availability depends on the lender and loan program, so ask early.</p></div>
+      <p class="cmp-note" id="cmpNote"></p>
     </div>
   </section>
 
-  <div class="cta reveal">
-    <div><h2>Run your real numbers</h2><p>Ashley works with lenders who offer buydowns and can help structure a seller credit into your offer.</p></div>
-    <a class="btn btn--fill" href="mailto:a.epstein@casa-blanca.com?subject=Monthly%20payment%20and%20buydown%20question">Email Ashley</a>
-  </div>
+  <section class="faq gd-faq">
+    <div class="reveal"><h3>What&rsquo;s a temporary buydown?</h3><p>The rate starts lower for the first one to three years, then steps up to the full note rate. In a 3-2-1, year one is 3 points lower, year two 2 points, year three 1 point. A 2-1 starts 2 points lower. The cost is paid up front, usually by the seller as a credit, and roughly equals the payments it saves.</p></div>
+    <div class="reveal"><h3>What&rsquo;s a permanent buydown?</h3><p>You pay "points" at closing to lower the rate for the life of the loan. As a rule of thumb, one point (1% of the loan) lowers the rate about 0.25%. It pays off if you keep the loan past the break-even point.</p></div>
+    <div class="reveal"><h3>Who pays for it?</h3><p>Often the seller. Instead of cutting the price, a seller can offer a credit toward a buydown, which keeps the contract price up and lowers your payment more. Lenders cap seller credits: typically 3% of the price with under 10% down, 6% with 10&ndash;25% down, and 9% with more than 25% down.</p></div>
+    <div class="reveal"><h3>What to keep in mind</h3><p>With a temporary buydown you&rsquo;re qualified at the full rate, and the step-ups are disclosed up front, so there are no surprises. Co-op boards review the full payment too. Availability depends on the lender and loan program, so ask early.</p></div>
+  </section>
+</section>
 </main>
 
 <script src="/assets/chrome.js" defer></script>
@@ -181,9 +171,12 @@
 addEventListener('DOMContentLoaded', () => {
   const $ = (id) => document.getElementById(id);
   const { money, num, pmt } = window.zs;
-  const API = '/api/listing';
+  const API = 'https://portal.gongrealty.com/api/coop-listing'; // same lookup Closing Costs uses
   let type = 'condo', rateTouched = false, benchmark = { 30: 6.5, 15: 5.75 };
 
+  // segmented switch: slide the filled block to the pressed button
+  const seg = (box, val) => [...box.querySelectorAll('button')].forEach((x, i) => { const on = (x.dataset.type || x.dataset.term) === val; x.setAttribute('aria-pressed', String(on)); if (on) box.style.setProperty('--i', i); });
+  const wk = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : d; };
   const setMoney = (el, v) => { el.value = v ? '$' + Math.round(v).toLocaleString('en-US') : ''; };
   const setPct = (p) => { $('downPct').value = (Math.round(p * 100) / 100) + '%'; };
   const vals = () => {
@@ -196,7 +189,9 @@ addEventListener('DOMContentLoaded', () => {
     type = t;
     document.querySelectorAll('[data-type]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.type === t)));
     const coop = t === 'coop';
-    $('chargesLabel').innerHTML = (coop ? 'Maintenance' : 'Common charges') + ' <small>· monthly</small>';
+    seg($('mpType'), t);
+    $('sumType').textContent = coop ? 'Co-op' : 'Condo';
+    $('chargesLabel').innerHTML = (coop ? 'Maintenance' : 'Common charges') + ' <small>monthly</small>';
     $('oChargesLabel').innerHTML = coop ? 'Maintenance<small>Includes the building\'s property taxes</small>' : 'Common charges<small>Building operations and shared upkeep</small>';
     $('taxField').style.display = coop ? 'none' : ''; $('oTaxRow').style.display = coop ? 'none' : '';
     recalc();
@@ -211,6 +206,16 @@ addEventListener('DOMContentLoaded', () => {
     $('oTax').textContent = money(v.taxes, v.taxes % 1 ? 2 : 0);
     const total = pi + v.charges + v.taxes;
     $('oTotal').textContent = money(total); $('total').textContent = money(total);
+    $('sumPrice').textContent = v.price ? money(v.price) : '--';
+    $('sumDown').textContent = v.price ? Math.round(v.down / v.price * 100) + '% down · ' + money(v.down) : '--';
+    $('sumRate').textContent = v.rate ? (+v.rate.toFixed(3)) + '% · ' + v.years + ' years' : '--';
+    $('lDown').textContent = money(v.down); $('lLoan').textContent = money(v.loan);
+    $('lRate').textContent = v.rate ? (+v.rate.toFixed(3)) + '% · ' + v.years + ' yrs' : '--';
+    const paid = pi * v.years * 12; $('lPaid').textContent = money(paid); $('lInt').textContent = money(Math.max(0, paid - v.loan));
+    $('lEnd').textContent = String(new Date().getFullYear() + v.years);
+    const parts = [['Mortgage', pi, '#1d1b19'], [type === 'coop' ? 'Maintenance' : 'Common charges', v.charges, '#9a8f86'], ['Taxes', v.taxes, '#d6cec7']].filter((x) => x[1] > 0);
+    $('mpStack').innerHTML = parts.map((x) => `<i style="flex-grow:${x[1]};background:${x[2]}"></i>`).join('');
+    $('mpLeg').innerHTML = parts.map((x) => `<span style="--c:${x[2]}">${x[0]} ${total ? Math.round(x[1] / total * 100) : 0}%</span>`).join('');
     strategies(v, pi);
   }
 
@@ -225,13 +230,13 @@ addEventListener('DOMContentLoaded', () => {
   }
   function renderTemp(id, kid, v, steps) {
     const b = tempBuydown(v, steps);
-    const cards = b.yrs.map((y, i) => `<div class="yr"><p class="eyebrow">Year ${i + 1}</p><div class="r">${pctTxt(y.rate)}</div><p class="p">${money(y.p)} / mo</p><p class="s">Saves ${money(y.save)} / mo</p></div>`).join('');
-    $(id).innerHTML = cards + `<div class="yr full"><p class="eyebrow">Years ${steps.length + 1}–${v.years}</p><div class="r">${pctTxt(v.rate)}</div><p class="p">${money(b.full)} / mo</p><p class="s">Full payment</p></div>`;
+    const cards = b.yrs.map((y, i) => `<div class="yr"><p class="k">Year ${i + 1}</p><div class="r">${pctTxt(y.rate)}</div><p class="p">${money(y.p)} / mo</p><p class="s">Saves ${money(y.save)} / mo</p></div>`).join('');
+    $(id).innerHTML = cards + `<div class="yr full"><p class="k">Years ${steps.length + 1}–${v.years}</p><div class="r">${pctTxt(v.rate)}</div><p class="p">${money(b.full)} / mo</p><p class="s">Full payment</p></div>`;
     const cut = b.cost, cutSave = pmt(v.loan, v.rate, v.years) - pmt(Math.max(0, v.loan - cut * (v.loan / Math.max(v.price, 1))), v.rate, v.years);
     $(kid).innerHTML = `
-      <div class="kpi"><p class="eyebrow">Buyer saves, ${steps.length} years</p><div class="v">${money(b.cost)}</div><p>Across ${steps.length * 12} lower payments</p></div>
-      <div class="kpi"><p class="eyebrow">Typical cost</p><div class="v">${money(b.cost)}</div><p>About ${v.loan ? ((b.cost / v.loan) * 100).toFixed(2) : '0'}% of the loan, usually a seller credit</p></div>
-      <div class="kpi"><p class="eyebrow">Same money as a price cut</p><div class="v">${money(cutSave * steps.length * 12)}</div><p>What a ${money(cut)} price reduction would save you over the same ${steps.length} years</p></div>`;
+      <div class="kpi"><p class="k">Buyer saves, ${steps.length} years</p><div class="v">${money(b.cost)}</div><p>Across ${steps.length * 12} lower payments</p></div>
+      <div class="kpi"><p class="k">Typical cost</p><div class="v">${money(b.cost)}</div><p>About ${v.loan ? ((b.cost / v.loan) * 100).toFixed(2) : '0'}% of the loan, usually a seller credit</p></div>
+      <div class="kpi"><p class="k">Same money as a price cut</p><div class="v">${money(cutSave * steps.length * 12)}</div><p>What a ${money(cut)} price reduction would save you over the same ${steps.length} years</p></div>`;
   }
   function renderPerm(v) {
     const pts = +$('points').value, cut = pts * .25, rate = r2(v.rate - cut);
@@ -239,9 +244,9 @@ addEventListener('DOMContentLoaded', () => {
     const be = save > 0 ? Math.ceil(cost / save) : 0;
     $('ptsOut').textContent = pts ? `${pts} point${pts > 1 ? 's' : ''} · ${pctTxt(rate)} rate` : 'No points';
     $('kPerm').innerHTML = `
-      <div class="kpi"><p class="eyebrow">New payment</p><div class="v">${money(p)}</div><p>${pts ? `Saves ${money(save)} a month for the life of the loan` : 'Same as the full-rate payment'}</p></div>
-      <div class="kpi"><p class="eyebrow">Cost at closing</p><div class="v">${money(cost)}</div><p>${pts}% of the loan amount, paid by you or as a seller credit</p></div>
-      <div class="kpi"><p class="eyebrow">Break-even</p><div class="v">${be ? (be >= 12 ? (be / 12).toFixed(1) + ' yrs' : be + ' mo') : '--'}</div><p>${be ? `After ${be} months, every payment is money saved` : 'Add points to see the break-even'}</p></div>`;
+      <div class="kpi"><p class="k">New payment</p><div class="v">${money(p)}</div><p>${pts ? `Saves ${money(save)} a month for the life of the loan` : 'Same as the full-rate payment'}</p></div>
+      <div class="kpi"><p class="k">Cost at closing</p><div class="v">${money(cost)}</div><p>${pts}% of the loan amount, paid by you or as a seller credit</p></div>
+      <div class="kpi"><p class="k">Break-even</p><div class="v">${be ? (be >= 12 ? (be / 12).toFixed(1) + ' yrs' : be + ' mo') : '--'}</div><p>${be ? `After ${be} months, every payment is money saved` : 'Add points to see the break-even'}</p></div>`;
   }
   function renderCmp(v) {
     // Credit equal to a 2-1 buydown's cost, used three ways
@@ -278,7 +283,7 @@ addEventListener('DOMContentLoaded', () => {
     renderPerm(v); renderCmp(v);
   }
   const tabs = [...document.querySelectorAll('[role=tab]')];
-  const selectTab = (t) => tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; });
+  const selectTab = (t) => tabs.forEach((x, i) => { const on = x === t; x.setAttribute('aria-selected', on); x.setAttribute('aria-pressed', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; if (on) x.parentElement.style.setProperty('--i', i); });
   tabs.forEach((t, i) => {
     t.onclick = () => selectTab(t);
     t.onkeydown = (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; selectTab(n); n.focus(); } };
@@ -292,16 +297,16 @@ addEventListener('DOMContentLoaded', () => {
   $('downPct').addEventListener('blur', () => setPct(num($('downPct').value)));
   $('rate').addEventListener('input', () => { rateTouched = true; recalc(); });
   $('rate').addEventListener('blur', () => { const r = num($('rate').value); $('rate').value = r ? r + '%' : ''; recalc(); });
-  $('term').addEventListener('change', () => { if (!rateTouched) $('rate').value = benchmark[$('term').value] + '%'; recalc(); });
+  document.querySelectorAll('[data-term]').forEach((b) => b.onclick = () => { $('term').value = b.dataset.term; seg($('mpTerm'), b.dataset.term); if (!rateTouched) $('rate').value = benchmark[$('term').value] + '%'; recalc(); });
   ['charges', 'taxes'].forEach((id) => $(id).addEventListener('input', () => { setMoney($(id), num($(id).value)); recalc(); }));
   document.querySelectorAll('[data-type]').forEach((b) => b.onclick = () => setType(b.dataset.type));
 
   // ---------- StreetEasy autofill ----------
-  const status = (msg, cls) => { $('seStatus').textContent = msg; $('seStatus').className = 'se-status' + (cls ? ' ' + cls : ''); };
+  const status = (msg, cls) => { $('seStatus').textContent = msg; $('seStatus').className = 'cc__st' + (cls ? ' ' + (cls === 'bad' ? 'err' : cls) : ''); };
   async function loadListing() {
     const url = $('seUrl').value.trim();
     if (!/streeteasy\.com\//i.test(url)) { status('Paste a StreetEasy listing link, like streeteasy.com/building/…', 'bad'); $('seUrl').focus(); return; }
-    $('seBtn').disabled = true; status('Reading the listing…');
+    $('seBtn').disabled = true; $('seBtn').textContent = 'Looking it up…'; status('Reading the listing on StreetEasy…');
     try {
       const r = await fetch(`${API}?url=${encodeURIComponent(url)}`);
       const d = await r.json();
@@ -317,13 +322,13 @@ addEventListener('DOMContentLoaded', () => {
       setMoney($('charges'), charges || 0); $('charges').value = charges ? money(charges, charges % 1 ? 2 : 0) : '';
       $('taxes').value = !coop && d.taxes ? money(d.taxes, d.taxes % 1 ? 2 : 0) : '';
       if (d.rate30) { benchmark[30] = d.rate30; if (d.rate15) benchmark[15] = d.rate15; }
-      if (d.rate30 && !rateTouched) { $('rate').value = benchmark[$('term').value] + '%'; $('rateSrc').textContent = `${d.rateSource || 'Market average'}${d.rateAsOf ? ', week of ' + d.rateAsOf : ''} · editable`; }
-      $('addr').textContent = [d.address, d.neighborhood].filter(Boolean).join(' · ');
+      if (d.rate30 && !rateTouched) { $('rate').value = benchmark[$('term').value] + '%'; $('rateSrc').textContent = `${d.rateSource || 'Market average'}${d.rateAsOf ? ', week of ' + wk(d.rateAsOf) : ''} · editable`; }
+      $('addr').textContent = [d.address, d.neighborhood].filter(Boolean).join(' · ') || '--';
       const missing = [!d.price && 'price', !charges && (coop ? 'maintenance' : 'common charges'), !coop && !d.taxes && 'taxes'].filter(Boolean);
       status(missing.length ? `Loaded. StreetEasy didn't list the ${missing.join(' or ')}; add ${missing.length > 1 ? 'them' : 'it'} below.` : 'Loaded from StreetEasy. Every number is still editable.', 'ok');
       recalc();
     } catch (e) { status(e.message || 'Something went wrong. Try again, or fill in the numbers yourself.', 'bad'); }
-    finally { $('seBtn').disabled = false; }
+    finally { $('seBtn').disabled = false; $('seBtn').textContent = 'Fill from StreetEasy'; }
   }
   $('seForm').addEventListener('submit', loadListing);
 
@@ -336,7 +341,7 @@ addEventListener('DOMContentLoaded', () => {
     if (!d.rate30) return;
     benchmark[30] = d.rate30; if (d.rate15) benchmark[15] = d.rate15;
     if (!rateTouched && $('term').value === '30') { $('rate').value = d.rate30 + '%'; recalc(); }
-    $('rateSrc').textContent = `${d.rateSource}, week of ${d.rateAsOf} · editable`;
+    $('rateSrc').textContent = `${d.rateSource}, week of ${wk(d.rateAsOf)} · editable`;
   }).catch(() => {});
 });
 </script>
