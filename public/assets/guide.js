@@ -77,7 +77,7 @@
   /* ================= BUYING REQUIREMENTS ================= */
   var REQ = {
     coop: {
-      t: "NYC Co-op", cap: "8 East 96th Street, sold by Ashley",
+      t: "NYC Co-op", cap: "77 Bleecker Street, closed by Ashley",
       lede: "In a co-op you buy shares in the building, so the board reviews every buyer's finances before it approves the sale. Here's what goes into a strong package",
       facts: [["20%+", "Down payment", "Set by each building, some ask 25% or more"], ["25–30%", "Debt to income", "The most many boards will accept"], ["1–2 yrs", "Liquidity", "Carrying costs left in the bank after closing"]],
       list: [
@@ -90,7 +90,7 @@
       go: "Start a co-op offer with Ashley", href: "/coop"
     },
     condo: {
-      t: "NYC Condo", cap: "The Benson, sold by Ashley",
+      t: "NYC Condo", cap: "The Caledonia, closed by Ashley",
       lede: "With a condo you own real property, so approval is simpler. There's no board interview, and the building's review is mostly a formality",
       facts: [["10%+", "Down payment", "Many buildings allow up to 90% financing"], ["None", "Board interview", "The board only holds a right of first refusal"], ["2–4 wks", "Approval", "Typical time for the building application"]],
       list: [
