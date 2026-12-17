@@ -620,6 +620,32 @@
   .dcard--photo .dsteps { margin-top:4px; }
   @media (max-width:768px) { .dprice { font-size:23px; } }
 </style>
+<style>
+  /* ===== Deal History on phones: swipe cards, map under ===== */
+  .dcount { display:none; }
+  @media (max-width:640px) {
+    /* shared: tabs + stats on one line */
+    html[data-m] .dseg { display:flex; width:100%; }
+    html[data-m] .dseg button { flex:1; padding:11px 4px; font-size:10.5px; letter-spacing:.08em; white-space:nowrap; }
+    html[data-m] .dstats .s { padding:10px 8px; font-size:8.5px; letter-spacing:.08em; white-space:nowrap; }
+    html[data-m] .dstats b { font-size:24px; }
+    html[data-m] .dapp { display:flex; flex-direction:column; height:auto; border:0; background:none; box-shadow:none; }
+    html[data-m] .dlist { overflow:visible; padding:0; background:none; }
+    html[data-m] .dmapwrap { border:1px solid var(--sky-line); }
+    html[data-m] .dlegend { gap:10px; padding:6px 9px; font-size:9.5px; }
+    html[data-m] .dcard.hot, html[data-m] .dcard:hover { transform:none; }
+
+    /* swipe row of cards */
+    html[data-m] .dlist { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -16px; padding:4px 16px 6px; scrollbar-width:none; }
+    html[data-m] .dlist::-webkit-scrollbar { display:none; }
+    html[data-m] .dgroup { display:none; }
+    html[data-m] .dcard { flex:none; width:84%; scroll-snap-align:center; }
+    html[data-m] .dcount { display:block; margin:10px 0 0; text-align:center; font:600 11px/1 var(--sans); letter-spacing:.14em; color:var(--sky-mid); }
+    html[data-m] .dmapwrap { height:300px; margin-top:20px; }
+
+  }
+</style>
+<script>document.documentElement.dataset.m="a";</script>
 </head>
 <body>
 
@@ -956,6 +982,7 @@
     fit();
   }
   function hot(i,on){ if(cards[i]) cards[i].classList.toggle("hot",on); if(markers[i]) markers[i].getElement().classList.toggle("hot",on); }
+  window.__dealFocus=function(i){ focus(i,true); };
   function focus(i,fromCard){
     if(active>=0){ if(cards[active]) cards[active].classList.remove("active"); if(markers[active]) markers[active].getElement().classList.remove("active"); }
     active=i; if(cards[i]) cards[i].classList.add("active"); if(markers[i]) markers[i].getElement().classList.add("active");
@@ -992,6 +1019,22 @@
   var started=false, io=new IntersectionObserver(function(es){ if(es[0].isIntersecting && !started){ started=true; io.disconnect();
     (function boot(){ if(window.maplibregl) initMap(); else setTimeout(boot,120); })(); } },{rootMargin:"400px"});
   io.observe(document.getElementById("deals"));
+})();
+</script>
+<script>
+/* Deal History on phones: card counter + map follows the swiped card */
+(function(){
+  var phone=matchMedia("(max-width:640px)"), L=document.getElementById("dlist"), app=L.parentNode;
+  var count=document.createElement("div"); count.className="dcount"; app.insertBefore(count, L.nextSibling);
+  function cardsNow(){ return [].slice.call(L.querySelectorAll(".dcard")); }
+  var t; function upd(){
+    var cs=cardsNow(); if(!cs.length) return; var mid=L.scrollLeft+L.clientWidth/2, best=0, bd=1e9;
+    cs.forEach(function(c,k){ var d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid); if(d<bd){bd=d;best=k;} });
+    count.textContent=String(best+1).padStart(2,"0")+" / "+String(cs.length).padStart(2,"0");
+    clearTimeout(t); t=setTimeout(function(){ if(phone.matches && window.__dealFocus) window.__dealFocus(+cs[best].dataset.i); },180);
+  }
+  L.addEventListener("scroll",upd,{passive:true});
+  new MutationObserver(function(){ L.scrollLeft=0; upd(); }).observe(L,{childList:true}); upd();
 })();
 </script>
 </body>
