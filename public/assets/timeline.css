@@ -46,6 +46,9 @@
 .tp-row { display:grid; grid-template-columns:var(--lab) minmax(0,1fr); align-items:center; width:100%; min-height:44px; padding:0; border:0; background:none; text-align:left; cursor:pointer; position:relative; border-radius:12px; transition:background .2s; }
 .tp-row:hover { background:rgba(40,24,20,.035); }
 .tp-row[aria-pressed="true"] { background:rgba(94,22,33,.06); }
+.tp-row.is-buddy { background:rgba(94,22,33,.035); }
+.tp-row.is-buddy .tp-bar { box-shadow:0 0 0 2px #fff, 0 0 0 3.5px rgba(29,27,25,.35); }
+.tp-row.is-buddy .tp-n { transform:scale(1.12); }
 .tp-row.is-skip { cursor:default; opacity:.55; }
 .tp-row.is-skip:hover { background:none; }
 .tp-lab { display:flex; align-items:center; gap:10px; min-width:0; padding:0 12px 0 8px; }
@@ -82,6 +85,8 @@
 .tp-det__chips { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .tp-chip { display:inline-flex; align-items:center; gap:7px; height:26px; padding:0 10px; border-radius:999px; background:#f3efea; font:500 12px/1 var(--sans); color:var(--dim); white-space:nowrap; }
 .tp-chip i { width:8px; height:8px; border-radius:50%; background:var(--c); }
+.tp-chip--bud { border:1px dashed rgba(40,24,20,.25); background:#fff; color:var(--ink2); cursor:pointer; font-family:var(--sans); transition:background .2s; }
+.tp-chip--bud:hover { background:var(--wash); }
 .tp-chip--date { background:rgba(94,22,33,.07); color:var(--ox); font-weight:600; }
 .tp-det h3 { margin-top:12px; font:400 clamp(24px,2.4vw,32px)/1.15 var(--serif); color:var(--ink2); text-wrap:balance; }
 .tp-det p { margin-top:10px; font-size:15.5px; line-height:1.7; color:var(--dim); max-width:64ch; }

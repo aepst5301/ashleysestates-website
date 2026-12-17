@@ -16,9 +16,9 @@
     { lane:"seq", c:"#a9673b", t:"#fff",    r:[7,14,21],  s:"Contract", link:{ href:"/partners#attorneys", t:"Meet Ashley's attorneys" },        n:"Sign the contract", d:"1 to 3 weeks",
       x:"Your attorney reviews the building's financials and negotiates the contract. You sign and send the deposit, usually 10% of the price" },
     { lane:"fin", c:"#4b6b8c", t:"#fff",    r:[21,31,42], s:"Mortgage", link:{ href:"/partners#lenders", t:"Meet Ashley's lenders" },      n:"Mortgage application and commitment letter", d:"3 to 6 weeks",
-      x:"The lender orders the appraisal, verifies your income and assets, and issues the commitment letter. This runs at the same time as the building approval" },
+      x:"The lender orders the appraisal, verifies your income and assets, and issues the commitment letter. This starts the same day as the building application, and the board needs the commitment letter before it reviews your package" },
     { lane:"bld", c:"#9cb385", t:"#1e2a14", r:[14,21,28], s:"Application",    n:"Co-op or condo application", d:"2 to 4 weeks",
-      x:"Assemble the building's application: financial statement, tax returns, bank statements and reference letters. Ashley checks every page before it goes in" },
+      x:"Assemble the building's application: financial statement, tax returns, bank statements and reference letters. It starts the same day as the mortgage application, and Ashley checks every page before it goes in" },
     { lane:"bld", c:"#738f5a", t:"#fff",    r:[7,17,28],  s:"Board review", coop:true, n:"Board package review (co-op only)", d:"1 to 4 weeks",
       x:"The managing agent and the board read your package, then invite you to a short interview. Condos skip this and only need a waiver of the right of first refusal" },
     { lane:"bld", c:"#4e5a3f", t:"#fff",    r:[1,4,7],    s:"Approval",                n:"Board approval granted", d:"1 day to 1 week", dn:"after the board interview",
@@ -53,13 +53,14 @@
     var t = 0;
     for (var i = 0; i < 4; i++) { s[i] = t; e[i] = t = t + d[i]; }
     var signed = t;
+    // mortgage (05) and building application (06) start together; the board (07) gets the package once both are done
     s[4] = signed; e[4] = signed + d[4];
     s[5] = signed; e[5] = signed + d[5];
+    var both = Math.max(e[4], e[5]);
     skip[6] = S.type === "condo";
-    if (skip[6]) { s[6] = e[5]; e[6] = e[5] + d[6]; s[7] = e[5]; }
-    else { s[6] = e[5]; e[6] = e[5] + d[6]; s[7] = e[6]; }
-    e[7] = s[7] + d[7];
-    s[8] = Math.max(e[4], e[7]); e[8] = s[8] + d[8];
+    s[6] = both; e[6] = both + d[6];
+    s[7] = skip[6] ? both : e[6]; e[7] = s[7] + d[7];
+    s[8] = e[7]; e[8] = s[8] + d[8];
     var start = S.start || today(), off = 0;
     if (S.here >= 0) { off = s[S.here]; start = add(today(), -off); }
     return { s:s, e:e, skip:skip, start:start, total:e[8], off:off };
@@ -131,12 +132,15 @@
   function detail(){
     var i = S.sel, st = STAGES[i], det = $("tpDet"), skip = !!P.skip[i];
     var done = S.here >= 0 && i !== S.here && P.e[i] <= P.s[S.here] && !skip;
-    rows.forEach(function(r, k){ r.setAttribute("aria-pressed", String(k === i)); });
+    var bud = [];
+    if (!skip) for (var k = 0; k < 9; k++) if (k !== i && !P.skip[k] && P.s[k] < P.e[i] && P.s[i] < P.e[k]) bud.push(k);
+    rows.forEach(function(r, k){ r.setAttribute("aria-pressed", String(k === i)); r.classList.toggle("is-buddy", bud.indexOf(k) >= 0); });
     det.style.setProperty("--c", st.c);
     $("tpBig").textContent = String(i + 1).padStart(2, "0");
-    var where = st.lane === "seq" ? "Step " + (i + 1) + " of 9" : st.lane === "fin" ? "Financing, runs alongside" : st.lane === "bld" ? "Building approval" : "The finish line";
+    var where = st.lane === "seq" ? "Step " + (i + 1) + " of 9" : st.lane === "fin" ? "Financing" : st.lane === "bld" ? "Building approval" : "The finish line";
     var when = skip ? "Skipped for condos" : done ? "Done" : md(add(P.start, P.s[i])) + " – " + md(add(P.start, P.e[i]));
-    $("tpChips").innerHTML = '<span class="tp-chip"><i></i>' + esc(where) + '</span><span class="tp-chip tp-chip--date">' + esc(when) + '</span><span class="tp-chip">Usually ' + esc(st.d + (st.dn ? " " + st.dn : "")) + '</span>';
+    $("tpChips").innerHTML = '<span class="tp-chip"><i></i>' + esc(where) + '</span><span class="tp-chip tp-chip--date">' + esc(when) + '</span><span class="tp-chip">Usually ' + esc(st.d + (st.dn ? " " + st.dn : "")) + '</span>' +
+      bud.map(function(k){ return '<button type="button" class="tp-chip tp-chip--bud" data-go="' + k + '" style="--c:' + STAGES[k].c + '"><i></i>Same time as ' + String(k + 1).padStart(2, "0") + ' ' + esc(STAGES[k].s) + '</button>'; }).join("");
     $("tpName").textContent = st.n;
     $("tpDesc").textContent = st.x;
     $("tpPrev").disabled = i === 0; $("tpNext").disabled = i === 8;
@@ -158,6 +162,7 @@
   $("tpPace").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; S.pace = +b.dataset.v; render(true); });
   $("tpStart").addEventListener("change", function(){ if (!this.value) return; S.start = new Date(this.value + "T00:00:00"); S.here = -1; render(true); });
   $("tpReset").addEventListener("click", function(){ S = { type:"coop", pace:1, start:null, here:-1, sel:S.sel }; render(true); });
+  $("tpChips").addEventListener("click", function(e){ var b = e.target.closest("[data-go]"); if (!b) return; stop(); S.sel = +b.dataset.go; detail(); });
   $("tpPrev").addEventListener("click", function(){ stop(); S.sel = Math.max(0, S.sel - 1); detail(); });
   $("tpNext").addEventListener("click", function(){ stop(); S.sel = Math.min(8, S.sel + 1); detail(); });
   $("tpHere").addEventListener("click", function(){ stop(); S.here = S.here === S.sel ? -1 : S.sel; if (S.here >= 0) S.start = null; render(true); });
