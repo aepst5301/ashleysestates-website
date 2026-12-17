@@ -87,5 +87,6 @@ ${address ? row('Apartment', esc(address)) : ''}${okEmail ? row('Email', `<a hre
     console.error('share email failed', e.message);
     return res.status(502).json({ ok: false, error: 'send_failed' });
   }
+  await require('./_db.js').logLead(req, condo ? 'condo_offer_form' : 'rebny_statement'); // counted on admin.ashleysestates.com (type only)
   return res.status(200).json({ ok: true, id: '', key: '', updated: false, sharedAt: now.toISOString(), expiresAt: null, emailed: true, attached: files.length > 0, saved: false });
 };

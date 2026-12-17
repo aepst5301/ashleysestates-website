@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Admin · Ashley’s Estates</title>
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<style>
+  /* Calm, airy analytics look: soft white cards on a cool gray page, one navy-blue accent,
+     Lucide line icons, Cormorant numerals for the headline figures */
+  :root{
+    --bg:#f2f5f8; --card:#fff; --ink:#14222c; --ink-2:#445564; --muted:#6c7f8d; --faint:#9aabb7;
+    --line:rgba(5,54,89,.10); --line-2:rgba(5,54,89,.06); --hover:#f5f8fb;
+    --accent:#1f5f99; --accent-2:#2f7fc0; --accent-soft:#e8f0f8;
+    --good:#1c8559; --good-soft:#e3f3eb; --warn:#a8701f; --warn-soft:#f8eedd; --bad:#bf4038; --bad-soft:#f8e4e2;
+    --dev-phone:#1f5f99; --dev-tablet:#7fb0da; --dev-desk:#24384a;
+    --shadow:0 1px 2px rgba(16,42,66,.05),0 8px 24px rgba(16,42,66,.06);
+    --shadow-lift:0 2px 4px rgba(16,42,66,.06),0 14px 34px rgba(16,42,66,.09);
+    --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-size:14px;line-height:1.45;background:var(--bg);color:var(--ink);
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"kern","liga","calt"}
+  button{font:inherit;color:inherit}
+  .ico{display:inline-block;flex:none;vertical-align:-3px}
+  :focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;border-radius:6px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+  /* ---------- login ---------- */
+  .login{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:radial-gradient(900px 500px at 20% 0%,#e3edf7 0%,transparent 60%),var(--bg)}
+  .login .box{background:var(--card);padding:40px 34px 34px;border-radius:20px;width:min(380px,100%);box-shadow:var(--shadow-lift);text-align:center}
+  .login .logo{display:inline-flex;margin-bottom:16px}
+  .login h1{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:-.01em;margin-bottom:4px}
+  .login .sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+  .login input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fbfcfd;transition:border-color .2s,box-shadow .2s}
+  .login input:focus{outline:0;border-color:var(--accent-2);box-shadow:0 0 0 4px var(--accent-soft)}
+  .login button{width:100%;cursor:pointer;border:0;background:var(--ink);color:#fff;padding:13px;border-radius:12px;font-size:14px;font-weight:600;transition:background .2s,transform .1s}
+  .login button:hover{background:#22384a}
+  .login button:active{transform:translateY(1px)}
+  .login .err{color:var(--bad);font-size:13px;min-height:18px;margin-bottom:8px}
+
+  /* ---------- shell ---------- */
+  .dash{display:none}
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(242,245,248,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line-2)}
+  .topbar-in{max-width:1360px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand svg{display:block}
+  .brand .title{font-weight:700;font-size:16px;letter-spacing:-.01em}
+  .brand .sub{font-size:12px;color:var(--muted)}
+  .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .updated{font-size:12px;color:var(--muted);margin-right:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .chip{position:relative;display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;white-space:nowrap;
+    font-size:12.5px;font-weight:500;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;
+    transition:background .2s,color .2s,border-color .2s}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip:hover{border-color:rgba(5,54,89,.2)}
+  .chip:has(input:checked){background:var(--accent-soft);color:var(--accent);border-color:transparent}
+  .chip:has(input:focus-visible){outline:2px solid var(--accent-2);outline-offset:2px}
+  .chip .tick{width:14px;height:14px;border-radius:4px;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;opacity:.55}
+  .chip:has(input:checked) .tick{background:var(--accent);border-color:var(--accent);opacity:1}
+  .chip:has(input:checked) .tick::after{content:'';width:6px;height:3px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+  .btn{display:inline-flex;align-items:center;gap:7px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;transition:background .2s,border-color .2s,transform .1s}
+  .btn:hover{background:var(--hover);border-color:rgba(5,54,89,.2)}
+  .btn:active{transform:translateY(1px)}
+  .btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.dark:hover{background:#22384a}
+  .btn[disabled]{opacity:.55;cursor:default}
+  .btn.icon-only{padding:7px 9px}
+  .spin .ico{animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  main{max-width:1360px;margin:0 auto;padding:22px 24px 90px}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:20px 22px;min-width:0}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .card-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .card-title .badge-ic{width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center}
+  .card-sub{font-size:12.5px;color:var(--muted);font-weight:500}
+  .intro{font-size:13px;color:var(--muted);line-height:1.55;margin:-6px 0 16px;max-width:72ch;text-wrap:pretty}
+  .intro b{color:var(--ink);font-weight:600}
+  .grid{display:grid;gap:18px;margin-bottom:18px}
+  .g-kpi{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .g-main{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);align-items:stretch}
+  .g-pages{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch}
+  .stack{display:flex;flex-direction:column;gap:18px;margin-bottom:18px}
+
+  /* ---------- KPI tiles ---------- */
+  .kpi{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:18px 20px 16px}
+  .kpi-top{display:flex;align-items:center;gap:9px;color:var(--ink-2);font-size:13px;font-weight:600}
+  .kpi-top .badge-ic{width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center}
+  .kpi.lead .badge-ic{background:var(--good-soft);color:var(--good)}
+  .kpi-n{font-family:var(--serif);font-weight:600;font-size:42px;line-height:.95;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums}
+  .kpi.lead .kpi-n{color:var(--good)}
+  .kpi-foot{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;min-height:18px}
+  .delta{display:inline-flex;align-items:center;gap:4px;font-weight:600;padding:1px 7px 1px 5px;border-radius:999px}
+  .delta.up{color:var(--good);background:var(--good-soft)}
+  .delta.down{color:var(--bad);background:var(--bad-soft)}
+  .delta.flat{color:var(--ink-2);background:var(--hover)}
+  .spark{position:absolute;right:16px;top:18px;width:46%;max-width:150px;height:40px;opacity:.95}
+  .note{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--muted);margin:-4px 2px 18px;line-height:1.5}
+  .note:empty{display:none}
+  .note b{color:var(--ink);font-weight:600}
+
+  /* ---------- segmented controls ---------- */
+  .seg{display:inline-flex;gap:2px;background:#eaf0f5;border-radius:999px;padding:3px}
+  .seg button{border:0;background:none;cursor:pointer;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+  .seg button:hover{color:var(--ink)}
+  .seg button.active{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(16,42,66,.12)}
+  .range-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .range-step{display:inline-flex;align-items:center;gap:2px;background:#eaf0f5;border-radius:999px;padding:3px}
+  .range-step[hidden]{display:none}
+  .range-step .step-btn{border:0;background:var(--card);width:26px;height:26px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(16,42,66,.12);transition:transform .1s}
+  .range-step .step-btn:active{transform:scale(.94)}
+  .range-step .step-btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+  .range-step .step-val{font-size:12.5px;font-weight:600;min-width:70px;text-align:center}
+  .page-filter{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 5px 4px 12px;margin-bottom:12px}
+  .page-filter[hidden]{display:none}
+  .page-filter b{font-weight:700}
+  .page-filter button{border:0;background:var(--card);width:22px;height:22px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+
+  /* ---------- traffic chart ---------- */
+  #traffic svg{display:block;overflow:visible}
+  #traffic .pt{opacity:0;transition:opacity .15s}
+  #traffic .hit:hover + .pt,#traffic .pt.last{opacity:1}
+  .traffic-card{display:flex;flex-direction:column}
+  .traffic-card #traffic{flex:1;display:flex;align-items:center}
+  .traffic-card #traffic > *{width:100%}
+
+  /* ---------- devices ---------- */
+  .dev-hero{display:flex;align-items:baseline;gap:8px;margin:2px 0 14px}
+  .dev-hero .n{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+  .dev-hero .t{font-size:13px;color:var(--ink-2);font-weight:500}
+  .dev-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#eaf0f5;gap:2px;margin-bottom:18px}
+  .dev-seg{height:100%;transition:flex-basis .5s cubic-bezier(.2,.8,.2,1)}
+  .dev-rows{display:flex;flex-direction:column;gap:6px}
+  .dev-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;transition:background .2s}
+  .dev-row:hover{background:var(--hover)}
+  .dev-ic{width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+  .dev-name{font-weight:600;font-size:13.5px}
+  .dev-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .dev-pct{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1;font-variant-numeric:lining-nums tabular-nums;text-align:right}
+  .dev-foot{font-size:11.5px;color:var(--faint);margin-top:12px;line-height:1.5}
+  .devchip{display:inline-flex;align-items:center;gap:5px;color:var(--ink-2);font-size:12px;white-space:nowrap}
+  .devchip .ico{color:var(--muted)}
+
+  /* ---------- site map tree ---------- */
+  .map-cols{display:grid;grid-template-columns:minmax(0,1fr) 64px 46px 50px;gap:8px;font-size:11px;font-weight:600;color:var(--muted);padding:0 10px 8px;border-bottom:1px solid var(--line-2)}
+  .map-cols span:not(:first-child){text-align:right}
+  .tree ul{margin:0;padding:0}
+  .tree li{list-style:none}
+  .tree ul ul{margin-left:13px;padding-left:9px;border-left:1px solid var(--line)}
+  .node{display:grid;grid-template-columns:minmax(0,1fr) 64px 46px 50px;gap:8px;align-items:center;width:100%;min-height:32px;padding:4px 10px;border:0;border-radius:9px;background:transparent;text-align:left;color:var(--ink);cursor:pointer;transition:background .15s}
+  .node:hover{background:var(--hover)}
+  .node.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+  .node .nt{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+  .node .np{font-family:var(--mono);font-size:10.5px;color:var(--faint);font-weight:400;overflow:hidden;text-overflow:ellipsis}
+  .node .nv,.node .nu{font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
+  .node .nv{font-weight:600}
+  .node .nu{color:var(--muted)}
+  .node .zero{color:#c3cfd8;font-weight:400}
+  .node .nbar{height:6px;border-radius:999px;background:#edf2f6;overflow:hidden}
+  .node .nbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px}
+  .node .ic{color:var(--faint);display:inline-flex}
+  .node .nb{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--warn-soft);color:var(--warn)}
+  .node.root .nt{font-weight:700}
+  .node.ext,.node.group{cursor:default}
+  .node.ext:hover,.node.group:hover{background:transparent}
+  .node.ext .nt{color:var(--muted)}
+  .node.group .nt{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+  .node.dup .nt{color:var(--muted);font-style:italic;font-weight:400}
+  .zone-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 0 4px;padding:0 10px}
+  .zone-h b{font-size:12px;font-weight:700;color:var(--ink-2)}
+  .zone-h span{font-size:11.5px;color:var(--muted);text-align:right}
+
+  /* ---------- tables ---------- */
+  .scroll{overflow-x:auto;margin:0 -6px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-size:11.5px;font-weight:600;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+  th.sortable{cursor:pointer;user-select:none;transition:color .15s}
+  th.sortable:hover,th.sortable.sorted{color:var(--ink)}
+  th .arrow{color:var(--accent);margin-left:2px;display:inline-flex}
+  td{padding:10px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+  tbody tr{transition:background .15s}
+  tbody tr:hover td{background:#fafcfd}
+  tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums}
+  td .sub{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:1px}
+  #pagesTable tr.click{cursor:pointer}
+  #pagesTable tr.sel td{background:var(--accent-soft)}
+  .ip{font-family:var(--mono);font-size:12px}
+  .flag{display:inline-block;width:20px;height:15px;vertical-align:-3px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08);margin:0 3px 0 6px;object-fit:cover}
+  .geoloc{color:var(--muted);font-size:12px;white-space:nowrap}
+  .muted{color:var(--muted)}
+  .empty{color:var(--muted);font-size:13px;padding:14px 4px}
+  .tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#edf2f6;color:var(--ink-2);white-space:nowrap}
+  .tag.ok{background:var(--good-soft);color:var(--good)}
+  .tag.fail{background:var(--bad-soft);color:var(--bad)}
+  .tag.bot{background:#edf2f6;color:var(--muted)}
+  .tag.own{background:var(--accent-soft);color:var(--accent)}
+  .pills{display:flex;flex-wrap:wrap;gap:5px}
+  .pill{font-size:11px;background:#f1f5f8;border-radius:999px;padding:2px 9px;color:var(--ink-2)}
+  .pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;font-size:12.5px}
+  .pager button{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:600;transition:background .2s}
+  .pager button:hover:not(:disabled){background:var(--hover)}
+  .pager button:disabled{opacity:.4;cursor:default}
+  .pager .pg-info{color:var(--muted);font-variant-numeric:tabular-nums;padding:0 4px}
+
+  /* ---------- crawlers ---------- */
+  .crawl-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .crawl-h{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+  .crawl-row{display:flex;align-items:center;gap:11px;padding:10px 2px;border-bottom:1px solid var(--line-2);font-size:13.5px}
+  .crawl-row:last-child{border-bottom:0}
+  .crawl-dot{width:8px;height:8px;border-radius:50%;background:#d3dde5;flex:none}
+  .crawl-dot.on{background:var(--good);box-shadow:0 0 0 4px var(--good-soft)}
+  .crawl-name{flex:1;font-weight:500}
+  .crawl-row:not(.seen) .crawl-name{color:var(--muted);font-weight:400}
+  .crawl-when{font-size:12px;color:var(--good);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+  .crawl-when.wait{color:var(--faint)}
+  .crawl-foot{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.55}
+
+  /* ---------- SEO audit ---------- */
+  .seo-tools{display:flex;align-items:center;gap:12px}
+  .seo-avg{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .seo-avg b{font-size:15px;color:var(--ink)}
+  .seo-hint{font-size:13px;color:var(--muted)}
+  .seo-hint.err{color:var(--bad)}
+  .seo-results{display:flex;flex-direction:column;gap:8px}
+  .seo-row{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--card);transition:border-color .2s}
+  .seo-row:hover{border-color:var(--line)}
+  .seo-sum{display:flex;align-items:center;gap:13px;padding:10px 14px;cursor:pointer;list-style:none}
+  .seo-sum::-webkit-details-marker{display:none}
+  .seo-badge{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+  .seo-badge.g{background:var(--good-soft);color:var(--good)}.seo-badge.a{background:var(--warn-soft);color:var(--warn)}.seo-badge.r{background:var(--bad-soft);color:var(--bad)}
+  .seo-meta{flex:1;min-width:0}
+  .seo-name{font-weight:600;font-size:14px}
+  .seo-path{font-size:11.5px;color:var(--faint);font-family:var(--mono);margin-top:1px}
+  .seo-tally{font-size:12px;white-space:nowrap;display:flex;gap:10px;font-weight:500}
+  .seo-tally .p{color:var(--good)}.seo-tally .w{color:var(--warn)}.seo-tally .f{color:var(--bad)}
+  .seo-chev{flex:none;color:var(--muted);transition:transform .2s;display:inline-flex}
+  details[open] .seo-chev{transform:rotate(180deg)}
+  .seo-checks{padding:4px 14px 14px;border-top:1px solid var(--line-2)}
+  .seo-check{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-2);font-size:13px}
+  .seo-check:last-child{border-bottom:0}
+  .seo-dot{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px}
+  .seo-dot.pass{background:var(--good)}.seo-dot.warn{background:#d0952f}.seo-dot.fail{background:var(--bad)}
+  .seo-ck-label{font-weight:600;flex:none;width:168px}
+  .seo-ck-detail{color:var(--muted);flex:1;min-width:0;word-break:break-word}
+  .seo-link{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none}
+  .seo-link:hover{text-decoration:underline}
+  .seo-foot{font-size:12px;color:var(--muted);margin-top:14px}
+
+  /* ---------- map ---------- */
+  #visitorMap{height:440px;border-radius:12px;overflow:hidden;background:#e9eef2}
+  #visitorMap .leaflet-container{font:inherit}
+  .leaflet-popup-content{font-size:13px;font-family:var(--sans)}
+  .leaflet-popup-content-wrapper{border-radius:12px;box-shadow:var(--shadow-lift)}
+  .map-empty{color:var(--muted);font-size:13px;padding:20px 0}
+
+  /* ---------- collapsible cards ---------- */
+  details.fold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px -6px;padding:4px 6px;border-radius:10px}
+  details.fold > summary::-webkit-details-marker{display:none}
+  details.fold > summary:hover .chev{background:var(--hover);color:var(--ink)}
+  details.fold .chev{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);transition:transform .25s,background .2s,color .2s}
+  details.fold[open] .chev{transform:rotate(180deg)}
+  details.fold[open] > summary{margin-bottom:12px}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:1100px){ .g-kpi{grid-template-columns:repeat(2,minmax(0,1fr))} .g-main,.g-pages{grid-template-columns:1fr} }
+  @media(max-width:760px){
+    .topbar{position:static} .topbar-in{padding:10px 14px} main{padding:16px 14px 70px}
+    .crawl-cols{grid-template-columns:1fr;gap:10px}
+    .seo-ck-label{width:auto} .seo-check{flex-wrap:wrap} .seo-tally{display:none}
+    .card{padding:16px} .kpi-n{font-size:36px} .spark{display:none}
+    .updated{display:none}
+    .chip .lbl-long{display:none}
+  }
+  @media(max-width:420px){ .g-kpi{gap:10px} .kpi{padding:14px} .kpi-n{font-size:32px} .btn .lbl{display:none} }
+</style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div class="login" id="login">
+    <div class="box">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" width="46" height="46"><circle cx="32" cy="32" r="30" fill="#6b1322"/><text x="32" y="41.5" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="27" font-weight="600" letter-spacing="1" fill="#fff">AE</text></svg></span>
+      <h1>Site admin</h1>
+      <p class="sub">ashleysestates.com visits</p>
+      <form id="pwForm">
+        <div class="err" id="pwErr" role="alert"></div>
+        <input id="pwInput" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" autofocus />
+        <button type="submit">Enter</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dash" id="dash">
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brand">
+          <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#6b1322"/><text x="32" y="41.5" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="27" font-weight="600" letter-spacing="1" fill="#fff">AE</text></svg>
+          <div>
+            <div class="title">Site activity</div>
+            <div class="sub">ashleysestates.com · Ashley Epstein</div>
+          </div>
+        </div>
+        <div class="tools">
+          <span class="updated" id="updated"></span>
+          <label class="chip"><input type="checkbox" id="hideBots" checked><span class="tick"></span><i data-i="bot"></i>Hide bots<span class="lbl-long">&nbsp;&amp; crawlers</span></label>
+          <label class="chip"><input type="checkbox" id="hideSelf" checked><span class="tick"></span><i data-i="user-x"></i>Hide my visits</label>
+          <button class="btn icon-only" id="refresh" type="button" aria-label="Refresh" title="Refresh"><i data-i="refresh-cw"></i></button>
+          <button class="btn" id="logout" type="button"><i data-i="log-out"></i><span class="lbl">Log out</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid g-kpi" aria-label="Summary">
+        <div class="card kpi">
+          <div class="kpi-top"><span class="badge-ic"><i data-i="users"></i></span>Visitors</div>
+          <div class="kpi-n" id="s-ips">0</div>
+          <div class="kpi-foot">unique IP addresses</div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-top"><span class="badge-ic"><i data-i="eye"></i></span>Page views</div>
+          <svg class="spark" id="spark" viewBox="0 0 150 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="kpi-n" id="s-views">0</div>
+          <div class="kpi-foot" id="s-views-foot">&nbsp;</div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-top"><span class="badge-ic"><i data-i="mouse-pointer-click"></i></span>Interactions</div>
+          <div class="kpi-n" id="s-events">0</div>
+          <div class="kpi-foot">views, scrolls and clicks</div>
+        </div>
+        <div class="card kpi lead">
+          <div class="kpi-top"><span class="badge-ic"><i data-i="inbox"></i></span>Leads</div>
+          <div class="kpi-n" id="s-leads">0</div>
+          <div class="kpi-foot">forms sent from the site</div>
+        </div>
+      </section>
+      <div class="note" id="botNote"></div>
+
+      <section class="grid g-main">
+        <div class="card traffic-card">
+          <div class="card-head">
+            <div class="card-title"><span class="badge-ic"><i data-i="chart-spline"></i></span>Traffic over time</div>
+            <div class="range-ctl">
+              <div class="seg" id="trafficPills" role="group" aria-label="Time range">
+                <button type="button" data-range="today">Today</button>
+                <button type="button" data-range="week" class="active">Week</button>
+                <button type="button" data-range="month">Month</button>
+                <button type="button" data-range="year">Year</button>
+              </div>
+              <div class="range-step" id="trafficStep" hidden>
+                <button class="step-btn" data-step="-1" type="button" aria-label="Shorter range"><i data-i="minus" data-s="14"></i></button>
+                <span class="step-val" id="trafficStepVal">1 week</span>
+                <button class="step-btn" data-step="1" type="button" aria-label="Longer range"><i data-i="plus" data-s="14"></i></button>
+              </div>
+            </div>
+          </div>
+          <div><div class="page-filter" id="pageFilter" hidden>Only <b id="pageFilterName"></b> <button type="button" id="pageFilterClear" aria-label="Show all pages"><i data-i="x" data-s="13"></i></button></div></div>
+          <div id="traffic"></div>
+        </div>
+
+        <div class="card dev-card">
+          <div class="card-head">
+            <div class="card-title"><span class="badge-ic"><i data-i="smartphone"></i></span>Phone vs computer</div>
+            <div class="seg" id="devPills" role="group" aria-label="Count by">
+              <button type="button" data-dev="people" class="active">People</button>
+              <button type="button" data-dev="views">Views</button>
+            </div>
+          </div>
+          <div class="dev-hero" id="devHero"></div>
+          <div class="dev-bar" id="devBar"></div>
+          <div class="dev-rows" id="devRows"></div>
+          <p class="dev-foot">Newer iPads identify as Macs, so a few iPad visits count as computer</p>
+        </div>
+      </section>
+
+      <section class="grid g-pages">
+        <div class="card" id="sitemapPanel">
+          <div class="card-head" style="margin-bottom:10px">
+            <div class="card-title"><span class="badge-ic"><i data-i="network"></i></span>Site map</div>
+            <span class="card-sub">every page and its traffic</span>
+          </div>
+          <p class="intro">Indents show which page links to which. <b>Click a row</b> to chart just that page</p>
+          <div class="map-cols"><span>Page</span><span></span><span>Views</span><span>People</span></div>
+          <div class="zone-h"><b>Linked from the homepage</b></div>
+          <div class="tree" id="treeMain"></div>
+          <div class="zone-h"><b>Standalone</b><span>reached by a link you send, Google, or typing it</span></div>
+          <div class="tree" id="treeStand"></div>
+          <div id="treeOther"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="badge-ic"><i data-i="clock"></i></span>Top pages</div>
+            <span class="card-sub">views and time on page</span>
+          </div>
+          <div class="scroll">
+            <table id="pagesTable">
+              <thead><tr><th>Page</th><th>Views</th><th>Avg time</th><th>Last viewed</th></tr></thead>
+              <tbody id="pagesBody"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="pagesPager"></div>
+        </div>
+      </section>
+
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="badge-ic"><i data-i="radar"></i></span>Search and AI engine visibility</div>
+            <span class="card-sub" id="crawlCount"></span>
+          </div>
+          <p class="intro" id="crawlIntro"></p>
+          <div class="crawl-cols">
+            <div><div class="crawl-h"><i data-i="sparkles" data-s="15"></i>AI answer engines</div><div id="crawlAI"></div></div>
+            <div><div class="crawl-h"><i data-i="search" data-s="15"></i>Search engines</div><div id="crawlSearch"></div></div>
+          </div>
+          <p class="crawl-foot">Each engine lights up the first time its crawler visits. New pages are usually found within days to weeks, faster the more they are linked and shared</p>
+        </section>
+
+        <section class="card" id="seoPanel">
+          <div class="card-head">
+            <div class="card-title"><span class="badge-ic"><i data-i="scan-search"></i></span>On-page SEO audit</div>
+            <span class="seo-tools"><span class="seo-avg" id="seoAvg"></span><button type="button" class="btn dark" id="seoRun"><i data-i="scan-search" data-s="14"></i><span class="lbl-run">Run audit</span></button></span>
+          </div>
+          <p class="intro">Checks each public page's basics live from the site: title, meta description, canonical, mobile viewport, social preview, structured data, headings and image alt text. Free, nothing stored</p>
+          <div class="seo-results" id="seoResults"><p class="seo-hint">Click <b>Run audit</b> to score every page</p></div>
+          <p class="seo-foot" id="seoFoot" hidden></p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="badge-ic"><i data-i="map-pin"></i></span>Where visitors are</div>
+            <span class="card-sub">heat map of activity</span>
+          </div>
+          <div id="visitorMap"></div>
+          <div class="map-empty" id="mapEmpty" hidden>No located visitors yet</div>
+        </section>
+
+        <details class="card fold">
+          <summary><span class="card-title"><span class="badge-ic"><i data-i="list"></i></span>Recent activity</span><span class="chev"><i data-i="chevron-down"></i></span></summary>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Time</th><th>Visitor</th><th>Device</th><th>Page</th><th>Event</th><th>Section</th></tr></thead>
+              <tbody id="recent"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="recentPager"></div>
+        </details>
+
+        <details class="card fold">
+          <summary><span class="card-title"><span class="badge-ic"><i data-i="globe"></i></span>Visitors by IP</span><span class="chev"><i data-i="chevron-down"></i></span></summary>
+          <div class="scroll">
+            <table id="visitorsTable">
+              <thead><tr>
+                <th class="sortable" data-sort="ip">IP address</th>
+                <th>Device</th>
+                <th class="sortable" data-sort="events">Events</th>
+                <th>Sections viewed</th>
+                <th class="sortable" data-sort="first">First seen</th>
+                <th class="sortable" data-sort="last">Last seen</th>
+              </tr></thead>
+              <tbody id="visitors"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="visitorsPager"></div>
+        </details>
+
+        <details class="card fold">
+          <summary><span class="card-title"><span class="badge-ic"><i data-i="shield-check"></i></span>Admin sign-ins</span><span class="chev"><i data-i="chevron-down"></i></span></summary>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Time</th><th>Result</th><th>IP address</th><th>Device</th></tr></thead>
+              <tbody id="adminAccess"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="adminAccessPager"></div>
+        </details>
+      </div>
+    </main>
+  </div>
+
+<script>
+  // ---- Lucide icons (lucide.dev, ISC), inlined so nothing extra loads ----
+  var ICONS = {"smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>",
+    "tablet":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\"/><line x1=\"12\" x2=\"12.01\" y1=\"18\" y2=\"18\"/>",
+    "monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>",
+    "users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>",
+    "eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+    "activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>",
+    "inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>",
+    "refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>",
+    "log-out":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><polyline points=\"16 17 21 12 16 7\"/><line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\"/>",
+    "bot":"<path d=\"M12 8V4H8\"/><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"/><path d=\"M2 14h2\"/><path d=\"M20 14h2\"/><path d=\"M15 13v2\"/><path d=\"M9 13v2\"/>",
+    "user-x":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\"/><line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\"/>",
+    "chart-spline":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\"/>",
+    "map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>",
+    "search":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>",
+    "sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/>",
+    "shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>",
+    "list":"<path d=\"M3 12h.01\"/><path d=\"M3 18h.01\"/><path d=\"M3 6h.01\"/><path d=\"M8 12h13\"/><path d=\"M8 18h13\"/><path d=\"M8 6h13\"/>",
+    "network":"<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/><path d=\"M12 12V8\"/>",
+    "clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>",
+    "chevron-down":"<path d=\"m6 9 6 6 6-6\"/>",
+    "chevron-left":"<path d=\"m15 18-6-6 6-6\"/>",
+    "chevron-right":"<path d=\"m9 18 6-6-6-6\"/>",
+    "x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
+    "external-link":"<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>",
+    "trending-up":"<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"/><polyline points=\"16 7 22 7 22 13\"/>",
+    "trending-down":"<polyline points=\"22 17 13.5 8.5 8.5 13.5 2 7\"/><polyline points=\"16 17 22 17 22 11\"/>",
+    "undo-2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>",
+    "lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>",
+    "scan-search":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m16 16-1.9-1.9\"/>",
+    "minus":"<path d=\"M5 12h14\"/>",
+    "plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>",
+    "globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>",
+    "radar":"<path d=\"M19.07 4.93A10 10 0 0 0 6.99 3.34\"/><path d=\"M4 6h.01\"/><path d=\"M2.29 9.62A10 10 0 1 0 21.31 8.35\"/><path d=\"M16.24 7.76A6 6 0 1 0 8.23 16.67\"/><path d=\"M12 18h.01\"/><path d=\"M17.99 11.66A6 6 0 0 1 15.77 16.67\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"m13.41 10.59 5.66-5.66\"/>",
+    "mouse-pointer-click":"<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>"};
+  function ic(n, s){
+    s = s || 16;
+    return '<svg class="ico" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('i[data-i]'), function(el){
+    el.outerHTML = ic(el.getAttribute('data-i'), +el.getAttribute('data-s') || 16);
+  });
+
+  var login = document.getElementById('login'), dash = document.getElementById('dash');
+
+  function fmt(ts){
+    try{
+      var d = new Date(ts), opts = { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' };
+      if(d.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+      return d.toLocaleString([], opts);
+    }catch(e){ return ts; }
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // ---- device from the browser's user-agent (same rules as the server) ----
+  var DEV_KINDS = [
+    { key:'mobile',  label:'Phone',    icon:'smartphone', color:'var(--dev-phone)',  soft:'#e6eff8' },
+    { key:'tablet',  label:'Tablet',   icon:'tablet',     color:'var(--dev-tablet)', soft:'#edf4fb' },
+    { key:'desktop', label:'Computer', icon:'monitor',    color:'var(--dev-desk)',   soft:'#eaeef2' }
+  ];
+  function deviceOf(ua){
+    ua = ua || '';
+    if(/iPad|Tablet|PlayBook|Silk|Kindle/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
+    if(/Mobi|iPhone|iPod|Android|Windows Phone|BlackBerry|Opera Mini/i.test(ua)) return 'mobile';
+    return 'desktop';
+  }
+  // short human label, e.g. "iPhone · Safari", "Windows · Chrome"
+  function uaLabel(ua){
+    ua = ua || '';
+    if(!ua) return '--';
+    var os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? (/Mobile/.test(ua) ? 'Android phone' : 'Android tablet')
+      : /Windows/.test(ua) ? 'Windows' : /Mac OS X|Macintosh/.test(ua) ? 'Mac' : /CrOS/.test(ua) ? 'Chromebook' : /Linux/.test(ua) ? 'Linux' : '';
+    var br = /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung' : /CriOS|Chrome\//.test(ua) ? 'Chrome'
+      : /FxiOS|Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : '';
+    return [os, br].filter(Boolean).join(' · ') || 'Other';
+  }
+  function devCell(ua){
+    var k = deviceOf(ua), kind = DEV_KINDS.filter(function(x){ return x.key === k; })[0];
+    return '<span class="devchip" title="'+esc(ua||'')+'">'+ic(kind.icon, 14)+esc(uaLabel(ua))+'</span>';
+  }
+
+  // ---- IP geolocation: flag image + city/state, keyed by IP (filled in render) ----
+  // Real flag PNGs (flagcdn.com): Windows has no emoji flags
+  var GEO = {};
+  function flagImg(cc){
+    if(!cc || cc.length !== 2) return '';
+    var c = cc.toLowerCase();
+    return '<img class="flag" src="https://flagcdn.com/24x18/'+c+'.png" '+
+      'srcset="https://flagcdn.com/48x36/'+c+'.png 2x" width="20" height="15" '+
+      'alt="'+esc(cc.toUpperCase())+'" loading="lazy" decoding="async">';
+  }
+  function geoLabel(ip){
+    var g = GEO[ip]; if(!g) return '';
+    var loc = [g.city, g.region].filter(Boolean).join(', ');
+    return flagImg(g.cc) + (loc ? ' <span class="geoloc">'+esc(loc)+'</span>' : '');
+  }
+  function ipCell(ip){ return '<span class="ip">'+esc(ip)+'</span>'+geoLabel(ip); }
+
+  // the homepage's sections, in scroll order
+  var SECTIONS = [
+    { key:'top',          label:'Hero' },
+    { key:'deals',        label:'Closed Transactions' },
+    { key:'about',        label:'Meet Ashley' },
+    { key:'testimonials', label:'Client Testimonials' },
+    { key:'media',        label:'In the News' },
+    { key:'valuation',    label:'Home Valuation' },
+    { key:'connect',      label:'Let’s Connect' },
+    { key:'work',         label:'Work With Ashley' },
+    { key:'footer',       label:'Footer' }
+  ];
+  var SECTION_LABEL = {};
+  SECTIONS.forEach(function(s){ SECTION_LABEL[s.key] = s.label; });
+  function sectionName(key){ return SECTION_LABEL[key] || key; }
+
+  // ---- traffic line chart (SVG) ----
+  function fmtBucket(t,unit){
+    var d=new Date(t);
+    if(unit==='hour'){ var h=d.getHours(); return (h%12||12)+(h>=12?'p':'a'); }
+    if(unit==='month'){ return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]; }
+    return (d.getMonth()+1)+'/'+d.getDate();
+  }
+  function smoothPath(p){
+    if(p.length < 2) return p.length ? 'M'+p[0][0]+','+p[0][1] : '';
+    var d = 'M'+p[0][0].toFixed(1)+','+p[0][1].toFixed(1);
+    for(var i=0;i<p.length-1;i++){
+      var p0 = p[i-1] || p[i], p1 = p[i], p2 = p[i+1], p3 = p[i+2] || p2, t = .18;
+      var c1x = p1[0] + (p2[0]-p0[0])*t, c1y = p1[1] + (p2[1]-p0[1])*t;
+      var c2x = p2[0] - (p3[0]-p1[0])*t, c2y = p2[1] - (p3[1]-p1[1])*t;
+      var lo = Math.max(p1[1], p2[1]), hi = Math.min(p1[1], p2[1]);   // keep curves from overshooting
+      c1y = Math.min(Math.max(c1y, hi), lo); c2y = Math.min(Math.max(c2y, hi), lo);
+      d += ' C'+c1x.toFixed(1)+','+c1y.toFixed(1)+' '+c2x.toFixed(1)+','+c2y.toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1);
+    }
+    return d;
+  }
+  function lineChartSVG(traffic, unit){
+    if(!traffic.length) return '<div class="empty">No traffic recorded yet</div>';
+    var W=1000, H=300, padL=38, padR=16, padT=18, padB=40;
+    var plotH=H-padT-padB, plotW=W-padL-padR, n=traffic.length;
+    var max=Math.max.apply(null,[1].concat(traffic.map(function(d){return d.count;})));
+    var xf=function(i){ return padL + (n===1 ? plotW/2 : (i/(n-1))*plotW); };
+    var yf=function(c){ return padT + plotH - (c/max)*plotH; };
+    var pts=traffic.map(function(d,i){ return [xf(i), yf(d.count)]; });
+    var line = smoothPath(pts), base = (padT+plotH).toFixed(1);
+    var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Page views over time">';
+    s+='<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fc0" stop-opacity=".22"/><stop offset="1" stop-color="#2f7fc0" stop-opacity="0"/></linearGradient></defs>';
+    var ys=[0, Math.round(max/2), max].filter(function(v,i,a){return a.indexOf(v)===i;});
+    ys.forEach(function(v){ var y=yf(v).toFixed(1);
+      s+='<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="rgba(5,54,89,.08)" '+(v?'stroke-dasharray="3 5"':'')+'/>';
+      s+='<text x="'+(padL-10)+'" y="'+(parseFloat(y)+4)+'" text-anchor="end" font-size="13" fill="#9aabb7" font-family="Plus Jakarta Sans,system-ui,sans-serif">'+v+'</text>';
+    });
+    s+='<path d="'+line+' L'+pts[n-1][0].toFixed(1)+','+base+' L'+pts[0][0].toFixed(1)+','+base+' Z" fill="url(#tg)"/>';
+    s+='<path d="'+line+'" fill="none" stroke="#1f5f99" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    var colW = n>1 ? plotW/(n-1) : plotW;
+    traffic.forEach(function(d,i){
+      var x=xf(i), y=yf(d.count);
+      s+='<rect class="hit" x="'+(x-colW/2).toFixed(1)+'" y="'+padT+'" width="'+colW.toFixed(1)+'" height="'+plotH+'" fill="transparent"><title>'+fmtBucket(d.t,unit)+': '+d.count+' view'+(d.count===1?'':'s')+'</title></rect>';
+      s+='<circle class="pt'+(i===n-1?' last':'')+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" fill="#fff" stroke="#1f5f99" stroke-width="2.5" pointer-events="none"/>';
+    });
+    var step=Math.max(1,Math.ceil(n/7));
+    traffic.forEach(function(d,i){ if(i%step===0 || i===n-1){
+      s+='<text x="'+xf(i).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" font-size="13" fill="#9aabb7" font-family="Plus Jakarta Sans,system-ui,sans-serif">'+fmtBucket(d.t,unit)+'</text>';
+    }});
+    return s+'</svg>';
+  }
+
+  // ---- site map: every public page, how it's reached, and what it links to ----
+  // Hand-kept from the site's actual links (update when a page or link is added).
+  // kind: root | group (homepage section, not a page) | ext (other app, not tracked here); priv = password page; dup = shown again elsewhere
+  var SITE_MAIN = { path:'/', title:'Homepage', kind:'root', kids:[
+    { path:'/timeline', title:'Purchasing Timeline', back:true },
+    { path:'/requirements', title:'Buying Requirements', back:true, kids:[
+      { path:'/financial-statement', title:'Co-op: REBNY Financial Statement' },
+      { path:'/buyer-bio', title:'Co-op: Buyer Bio' },
+      { path:'/offer-form', title:'Condo: Submit Offer Form' } ]},
+    { path:'/monthly-payment', title:'Monthly Payment Calculator', back:true },
+    { path:'/closing-costs', title:'Closing Cost Calculator', back:true },
+    { path:'/partners', title:'Referred Partners', back:true }
+  ]};
+  var SITE_STAND = [
+    { path:'/404', title:'Page Not Found (broken links)' }
+  ];
+  var PAGE_DATA = {}, trafficPage = null;
+  var PAGE_TITLES = {}, PAGE_FROM = {};
+  (function index(n, from){
+    if(Array.isArray(n)){ n.forEach(function(x){ index(x, from); }); return; }
+    if(n.kind === 'group'){ (n.kids||[]).forEach(function(k){ index(k, from); }); return; }
+    if(!n.dup) PAGE_TITLES[n.path] = n.title;
+    if(n.kind !== 'ext'){ PAGE_FROM[n.path] = PAGE_FROM[n.path] || []; if(from && PAGE_FROM[n.path].indexOf(from) < 0) PAGE_FROM[n.path].push(from); }
+    (n.kids||[]).forEach(function(k){ index(k, n.title); });
+  })([SITE_MAIN].concat(SITE_STAND), null);
+  function pageTitle(p){ return PAGE_TITLES[p] || p || '--'; }
+  function fmtDur(s){ if(s == null) return '--'; if(s < 60) return s+'s'; var m = Math.floor(s/60); return m < 60 ? m+'m '+(s%60)+'s' : Math.floor(m/60)+'h '+(m%60)+'m'; }
+  var MAP_MAX = 1;
+  function nodeHtml(n){
+    if(n.kind === 'group') return '<div class="node group"><span class="nt">'+esc(n.title)+'</span></div>';
+    var cls = 'node' + (n.kind === 'root' ? ' root' : '') + (n.kind === 'ext' ? ' ext' : '') + (n.dup ? ' dup' : '') + (trafficPage === n.path ? ' sel' : '');
+    var tip = n.path + (n.back ? ' · links back to Homepage' : '') + (n.dup ? ' · also listed above' : '');
+    var h = '<button type="button" class="'+cls+'" title="'+esc(tip)+'"'+(n.kind === 'ext' ? ' disabled' : ' data-page="'+esc(n.path)+'"')+'>' +
+      '<span class="nt"><span>'+esc(n.title)+'</span><span class="np">'+esc(n.path)+'</span>' +
+      (n.back ? '<span class="ic" aria-label="links back to Homepage">'+ic('undo-2',12)+'</span>' : '') + (n.priv ? '<span class="nb">'+ic('lock',10)+'password</span>' : '') + '</span>';
+    if(n.kind === 'ext') return h + '<span></span><span class="nv zero" style="grid-column:span 2">not tracked</span></button>';
+    var d = PAGE_DATA[n.path] || {}, v = d.views || 0, pp = d.visitors || 0;
+    return h + '<span class="nbar"><i style="width:'+(v ? Math.max(4, Math.round(v/MAP_MAX*100)) : 0)+'%"></i></span>' +
+      '<span class="nv'+(v ? '' : ' zero')+'">'+v+'</span><span class="nu'+(pp ? '' : ' zero')+'">'+pp+'</span></button>';
+  }
+  function treeHtml(n){
+    var kids = n.kids || [];
+    return '<li>' + nodeHtml(n) + (kids.length ? '<ul>' + kids.map(treeHtml).join('') + '</ul>' : '') + '</li>';
+  }
+  function renderSiteMap(){
+    MAP_MAX = Math.max.apply(null, [1].concat(Object.keys(PAGE_DATA).map(function(p){ return PAGE_DATA[p].views || 0; })));
+    document.getElementById('treeMain').innerHTML = '<ul>' + treeHtml(SITE_MAIN) + '</ul>';
+    document.getElementById('treeStand').innerHTML = '<ul>' + SITE_STAND.map(treeHtml).join('') + '</ul>';
+    // any address that got traffic but isn't on the map (new page, odd URL)
+    var other = Object.keys(PAGE_DATA).filter(function(p){ return !PAGE_TITLES[p] && p !== '/admin' && PAGE_DATA[p].views; });
+    document.getElementById('treeOther').innerHTML = other.length
+      ? '<div class="zone-h"><b>Other addresses seen</b><span>got traffic but aren&rsquo;t on the map</span></div><div class="tree"><ul>' +
+        other.map(function(p){ return '<li>'+nodeHtml({ path:p, title:p })+'</li>'; }).join('') + '</ul></div>'
+      : '';
+    // top pages: only pages that got views
+    var rows = Object.keys(PAGE_DATA).filter(function(p){ return PAGE_DATA[p].views && p !== '/admin'; }).map(function(p){
+      var d = PAGE_DATA[p];
+      return { path:p, views:d.views||0, avg:d.avgSeconds, last:d.last };
+    }).sort(function(a,b){ return b.views - a.views || (Date.parse(b.last)||0) - (Date.parse(a.last)||0); });
+    paginate('pagesBody', 'pagesPager', rows, function(r){
+      return '<tr class="click'+(trafficPage === r.path ? ' sel' : '')+'" data-page="'+esc(r.path)+'"><td><b>'+esc(pageTitle(r.path))+'</b><div class="sub">'+esc(r.path)+'</div></td>' +
+        '<td class="num"><b>'+r.views+'</b></td><td class="num">'+fmtDur(r.avg)+'</td>' +
+        '<td class="muted">'+(r.last ? fmt(r.last) : 'never')+'</td></tr>';
+    }, 4, 'No page views yet', 16);
+  }
+  function pickPage(p){
+    trafficPage = (trafficPage === p) ? null : p;
+    renderTraffic(); renderSiteMap();
+    if(trafficPage) document.getElementById('traffic').scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('#sitemapPanel [data-page], #pagesTable [data-page]');
+    if(el) pickPage(el.getAttribute('data-page'));
+  });
+  document.getElementById('pageFilterClear').addEventListener('click', function(){ pickPage(trafficPage); });
+
+  var trafficTimes = [];      // raw pageview epoch-ms from the server
+  var trafficRange = 'week';  // default pill
+  var weekCount = 1, monthCount = 1;        // adjustable span
+  var RANGE_MAX = { week: 3, month: 6 };    // knobs: 1-3 weeks, 1-6 months
+  function computeTraffic(times, range, count){
+    count = count || 1;
+    var now = Date.now(), dNow = new Date(now);
+    var midnight = new Date(dNow.getFullYear(), dNow.getMonth(), dNow.getDate()).getTime();
+    var buckets = [], unit;
+    if(range === 'today'){
+      unit = 'hour';
+      for(var t = midnight; t <= now; t += 3600000) buckets.push({ t:t, end:t+3600000, count:0 });
+    } else if(range === 'week' || range === 'month'){
+      unit = 'day';
+      var days = (range === 'week' ? 7 : 30) * count;   // N weeks / N months back
+      for(var d = midnight - (days-1)*86400000; d <= midnight; d += 86400000) buckets.push({ t:d, end:d+86400000, count:0 });
+    } else { // year: last 12 calendar months
+      unit = 'month';
+      for(var i = 11; i >= 0; i--){
+        var st = new Date(dNow.getFullYear(), dNow.getMonth()-i, 1);
+        var en = new Date(dNow.getFullYear(), dNow.getMonth()-i+1, 1);
+        buckets.push({ t:st.getTime(), end:en.getTime(), count:0 });
+      }
+    }
+    if(buckets.length){
+      var lo = buckets[0].t;
+      times.forEach(function(tm){
+        if(tm < lo) return;
+        for(var b=0;b<buckets.length;b++){ if(tm >= buckets[b].t && tm < buckets[b].end){ buckets[b].count++; break; } }
+      });
+    }
+    return { series: buckets.map(function(b){ return { t:b.t, count:b.count }; }), unit: unit };
+  }
+  function trafficCount(){ return trafficRange === 'week' ? weekCount : trafficRange === 'month' ? monthCount : 1; }
+  function updateStepper(){
+    var step = document.getElementById('trafficStep');
+    var adjustable = trafficRange === 'week' || trafficRange === 'month';
+    step.hidden = !adjustable;
+    if(!adjustable) return;
+    var n = trafficCount(), unit = trafficRange, max = RANGE_MAX[unit];
+    document.getElementById('trafficStepVal').textContent = n + ' ' + unit + (n === 1 ? '' : 's');
+    step.querySelector('[data-step="-1"]').disabled = n <= 1;
+    step.querySelector('[data-step="1"]').disabled  = n >= max;
+  }
+  function renderTraffic(){
+    var times = trafficTimes;
+    if(trafficPage){ var pd = PAGE_DATA[trafficPage]; times = (pd && pd.times) || []; }
+    var r = computeTraffic(times, trafficRange, trafficCount());
+    var pf = document.getElementById('pageFilter');
+    pf.hidden = !trafficPage; document.getElementById('pageFilterName').textContent = trafficPage ? pageTitle(trafficPage) : '';
+    document.getElementById('traffic').innerHTML = lineChartSVG(r.series, r.unit);
+    Array.prototype.forEach.call(document.getElementById('trafficPills').children, function(b){ b.classList.toggle('active', b.getAttribute('data-range') === trafficRange); });
+    updateStepper();
+  }
+  document.getElementById('trafficPills').addEventListener('click', function(e){
+    var b = e.target.closest('[data-range]'); if(!b) return;
+    trafficRange = b.getAttribute('data-range'); renderTraffic();
+  });
+  document.getElementById('trafficStep').addEventListener('click', function(e){
+    var b = e.target.closest('[data-step]'); if(!b || b.disabled) return;
+    var delta = parseInt(b.getAttribute('data-step'), 10);
+    if(trafficRange === 'week')       weekCount  = Math.min(RANGE_MAX.week,  Math.max(1, weekCount  + delta));
+    else if(trafficRange === 'month') monthCount = Math.min(RANGE_MAX.month, Math.max(1, monthCount + delta));
+    renderTraffic();
+  });
+
+  // ---- page views tile: 14-day sparkline + this week vs last week ----
+  function renderSpark(times){
+    var s = computeTraffic(times, 'week', 2).series, el = document.getElementById('spark');
+    var max = Math.max.apply(null, [1].concat(s.map(function(d){ return d.count; })));
+    var pts = s.map(function(d,i){ return [i/(s.length-1)*146+2, 36 - d.count/max*32]; });
+    var line = smoothPath(pts);
+    el.innerHTML = '<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fc0" stop-opacity=".2"/><stop offset="1" stop-color="#2f7fc0" stop-opacity="0"/></linearGradient></defs>' +
+      '<path d="'+line+' L148,40 L2,40 Z" fill="url(#sg)"/><path d="'+line+'" fill="none" stroke="#2f7fc0" stroke-width="1.8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+    var prev = 0, cur = 0;
+    s.forEach(function(d,i){ if(i < 7) prev += d.count; else cur += d.count; });
+    var foot = document.getElementById('s-views-foot');
+    if(!prev && !cur){ foot.textContent = 'none in the last 2 weeks'; return; }
+    if(!prev){ foot.innerHTML = '<span class="delta up">'+ic('trending-up',13)+cur+'</span> this week'; return; }
+    var pct = Math.round((cur-prev)/prev*100);
+    var cls = pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
+    foot.innerHTML = '<span class="delta '+cls+'">'+(pct ? ic(pct > 0 ? 'trending-up' : 'trending-down',13) : '')+(pct > 0 ? '+' : '')+pct+'%</span> vs last week';
+  }
+
+  // ---- generic table paginator ----
+  function paginate(bodyId, pagerId, rows, rowHtml, cols, emptyMsg, pageSize){
+    var body = document.getElementById(bodyId), pager = document.getElementById(pagerId);
+    var PAGE = pageSize || 10, page = 0;
+    function draw(){
+      var total = rows.length, pages = Math.max(1, Math.ceil(total/PAGE));
+      if(page > pages-1) page = pages-1;
+      var startI = page*PAGE, slice = rows.slice(startI, startI+PAGE);
+      body.innerHTML = slice.length ? slice.map(rowHtml).join('') : '<tr><td colspan="'+cols+'" class="empty">'+emptyMsg+'</td></tr>';
+      pager.innerHTML = total > PAGE
+        ? '<button type="button" data-pg="prev"'+(page===0?' disabled':'')+' aria-label="Previous page">'+ic('chevron-left',14)+'</button>'
+          + '<span class="pg-info">'+(startI+1)+'&ndash;'+Math.min(startI+PAGE,total)+' of '+total+'</span>'
+          + '<button type="button" data-pg="next"'+(page>=pages-1?' disabled':'')+' aria-label="Next page">'+ic('chevron-right',14)+'</button>'
+        : '';
+    }
+    pager.onclick = function(e){ var b=e.target.closest('[data-pg]'); if(!b||b.disabled) return; page += (b.getAttribute('data-pg')==='next'?1:-1); draw(); };
+    draw();
+  }
+
+  // ---- Visitors by IP: click column headers to sort ----
+  var visitorsData = [];
+  var visitorSort = { key:'events', dir:'desc' };
+  function renderVisitors(){
+    var k = visitorSort.key, dir = (visitorSort.dir === 'asc') ? 1 : -1;
+    var rows = visitorsData.slice().sort(function(a,b){
+      var r = 0;
+      if(k === 'events')     r = (a.visits||0) - (b.visits||0);
+      else if(k === 'ip')    r = String(a.ip||'').localeCompare(String(b.ip||''), undefined, { numeric:true });
+      else if(k === 'first') r = (Date.parse(a.first)||0) - (Date.parse(b.first)||0);
+      else if(k === 'last')  r = (Date.parse(a.last)||0)  - (Date.parse(b.last)||0);
+      return r * dir;
+    });
+    paginate('visitors', 'visitorsPager', rows, function(v){
+      var pills = Object.keys(v.sections||{}).map(function(s){ return '<span class="pill">'+esc(sectionName(s))+' · '+v.sections[s]+'</span>'; }).join('');
+      var tags = (v.own ? ' <span class="tag own">you</span>' : '') + (v.bot ? ' <span class="tag bot">'+ic('bot',11)+'bot</span>' : '');
+      return '<tr><td>'+ipCell(v.ip)+tags+'</td><td>'+devCell(v.ua)+'</td><td class="num"><b>'+v.visits+'</b></td><td><div class="pills">'+(pills||'<span class="muted">--</span>')+
+        '</div></td><td class="muted">'+fmt(v.first)+'</td><td class="muted">'+fmt(v.last)+'</td></tr>';
+    }, 6, 'No visitors recorded yet');
+    Array.prototype.forEach.call(document.querySelectorAll('#visitorsTable th.sortable'), function(th){
+      var isActive = th.getAttribute('data-sort') === visitorSort.key;
+      th.classList.toggle('sorted', isActive);
+      var arrow = th.querySelector('.arrow');
+      if(!arrow){ arrow = document.createElement('span'); arrow.className = 'arrow'; th.appendChild(arrow); }
+      arrow.innerHTML = isActive ? ic('chevron-down', 13).replace('class="ico"', 'class="ico" style="transform:rotate('+(visitorSort.dir === 'asc' ? 180 : 0)+'deg)"') : '';
+    });
+  }
+  document.getElementById('visitorsTable').addEventListener('click', function(e){
+    var th = e.target.closest('th.sortable'); if(!th) return;
+    var key = th.getAttribute('data-sort');
+    if(visitorSort.key === key){ visitorSort.dir = (visitorSort.dir === 'asc') ? 'desc' : 'asc'; }
+    else { visitorSort.key = key; visitorSort.dir = (key === 'ip') ? 'asc' : 'desc'; }
+    renderVisitors();
+  });
+
+  // ---- sign in / out ----
+  document.getElementById('logout').addEventListener('click', function(){
+    fetch('/api/admin', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'logout'})})
+      .then(function(){ location.reload(); }).catch(function(){ location.reload(); });
+  });
+  var pwForm = document.getElementById('pwForm');
+  pwForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = document.getElementById('pwErr'); err.textContent = '';
+    var btn = pwForm.querySelector('button'); btn.disabled = true; btn.textContent = 'Checking';
+    fetch('/api/admin', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ password: document.getElementById('pwInput').value })})
+      .then(function(r){ return r.json().then(function(j){ return {s:r.status, j:j}; }).catch(function(){ return {s:r.status, j:{}}; }); })
+      .then(function(o){
+        if(o.s === 200 && o.j && o.j.ok){ location.reload(); return; }
+        err.textContent = o.s === 503 ? 'Password not set up yet' : o.s === 429 ? 'Too many tries. Wait 15 minutes and try again' : 'Incorrect password';
+        btn.disabled = false; btn.textContent = 'Enter';
+      })
+      .catch(function(){ err.textContent = 'Connection failed. Try again'; btn.disabled = false; btn.textContent = 'Enter'; });
+  });
+
+  function show(){ login.style.display='none'; dash.style.display='block'; }
+
+  var refreshBtn = document.getElementById('refresh');
+  function load(){
+    var params = [];
+    if(!document.getElementById('hideBots').checked) params.push('bots=1');
+    if(!document.getElementById('hideSelf').checked) params.push('self=1');
+    var url = '/api/admin' + (params.length ? '?' + params.join('&') : '');
+    refreshBtn.classList.add('spin');
+    fetch(url, {cache:'no-store'}).then(function(r){
+      if(r.status === 401){ login.style.display='flex'; dash.style.display='none'; return null; }
+      return r.json();
+    }).then(function(d){ if(d && d.ok){ render(d); } })
+      .catch(function(){})
+      .finally(function(){ refreshBtn.classList.remove('spin'); });
+  }
+  refreshBtn.addEventListener('click', load);
+  ['hideBots','hideSelf'].forEach(function(id){ document.getElementById(id).addEventListener('change', load); });
+
+  // ---- visitor heat map (Leaflet + leaflet.heat, Esri light gray English basemap) ----
+  var _map = null, _heat = null, _mapMarkers = [];
+  function renderMap(points){
+    var el = document.getElementById('visitorMap');
+    var empty = document.getElementById('mapEmpty');
+    points = points || [];
+    if(typeof L === 'undefined'){ el.style.display = 'none'; empty.hidden = false; empty.textContent = 'Map could not load'; return; }
+    if(!_map){
+      _map = L.map('visitorMap', { worldCopyJump:true, minZoom:1, scrollWheelZoom:false }).setView([25, 0], 2);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+        { attribution:'Tiles &copy; Esri', maxZoom:16 }).addTo(_map);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+        { maxZoom:16 }).addTo(_map);
+    }
+    if(_heat){ _map.removeLayer(_heat); _heat = null; }
+    _mapMarkers.forEach(function(m){ _map.removeLayer(m); }); _mapMarkers = [];
+
+    if(!points.length){ empty.hidden = false; empty.textContent = 'No located visitors yet'; setTimeout(function(){ _map.invalidateSize(); }, 60); return; }
+    empty.hidden = true;
+
+    var maxE = points.reduce(function(m,p){ return Math.max(m, p.events||1); }, 1);
+    var heatData = points.map(function(p){ return [p.lat, p.lon, (p.events||1)/maxE]; });
+    _heat = L.heatLayer(heatData, { radius:26, blur:20, maxZoom:8, minOpacity:.3,
+      gradient:{0.2:'#7fb0da', 0.45:'#2f7fc0', 0.7:'#e0a23a', 1:'#c4462f'} }).addTo(_map);
+
+    points.forEach(function(p){
+      var m = L.circleMarker([p.lat, p.lon], { radius:4, color:'#fff', weight:1.5, fillColor:'#1f5f99', fillOpacity:.9 }).addTo(_map);
+      var loc = [p.city, p.region].filter(Boolean).join(', ') || 'Unknown';
+      m.bindPopup('<b>'+esc(loc)+'</b><br>'+p.events+' event'+(p.events===1?'':'s'));
+      _mapMarkers.push(m);
+    });
+    try { _map.fitBounds(L.latLngBounds(points.map(function(p){ return [p.lat, p.lon]; })), { padding:[30,30], maxZoom:6 }); } catch(e){}
+    setTimeout(function(){ _map.invalidateSize(); }, 60);
+  }
+
+  // ---- search & AI engine visibility ----
+  function crawlDate(ts){ try{ var d=new Date(ts); return d.toLocaleDateString([], { month:'short', day:'numeric', year:'numeric' }); }catch(e){ return ts; } }
+  function crawlRow(c){
+    var detail = c.seen
+      ? '<span class="crawl-when">since '+crawlDate(c.first)+' &middot; '+c.count.toLocaleString()+' hit'+(c.count===1?'':'s')+'</span>'
+      : '<span class="crawl-when wait">not yet</span>';
+    return '<div class="crawl-row'+(c.seen?' seen':'')+'"><span class="crawl-dot'+(c.seen?' on':'')+'"></span>'+
+      '<span class="crawl-name">'+esc(c.name)+'</span>'+detail+'</div>';
+  }
+  function renderCrawlers(list, sum){
+    document.getElementById('crawlAI').innerHTML     = list.filter(function(c){return c.kind==='ai';}).map(crawlRow).join('');
+    document.getElementById('crawlSearch').innerHTML = list.filter(function(c){return c.kind==='search';}).map(crawlRow).join('');
+    document.getElementById('crawlCount').textContent = (sum.seen||0)+' of '+(sum.total||0)+' engines found the site';
+    var intro = document.getElementById('crawlIntro');
+    intro.innerHTML = (sum.seen||0) === 0
+      ? 'No engines have crawled yet. As Google and the AI answer engines discover the site, they light up below'
+      : '<b>'+sum.seen+'</b> of '+sum.total+' engines have crawled the site, including <b>'+(sum.aiSeen||0)+'</b> of '+(sum.aiTotal||0)+' AI answer engines';
+  }
+
+  // ---- phone vs computer ----
+  var DEVICES = null, devMode = 'people';
+  function renderDevices(){
+    var src = DEVICES && DEVICES[devMode];
+    var bar = document.getElementById('devBar'), rows = document.getElementById('devRows'), hero = document.getElementById('devHero');
+    var total = src ? (src.mobile||0) + (src.tablet||0) + (src.desktop||0) : 0;
+    if(!total){ bar.innerHTML = ''; rows.innerHTML = '<div class="empty">No visits yet</div>'; hero.innerHTML = ''; return; }
+    var unit = devMode === 'people' ? ['person','people'] : ['view','views'];
+    var pct = function(n){ return n/total*100; };
+    var mobileish = (src.mobile||0) + (src.tablet||0);
+    hero.innerHTML = '<span class="n">'+Math.round(pct(mobileish))+'%</span><span class="t">on a phone or tablet</span>';
+    bar.innerHTML = DEV_KINDS.map(function(k){
+      var n = src[k.key]||0;
+      return n ? '<div class="dev-seg" style="flex:0 0 calc('+pct(n).toFixed(2)+'% - 2px);background:'+k.color+'" title="'+k.label+': '+n+'"></div>' : '';
+    }).join('');
+    rows.innerHTML = DEV_KINDS.map(function(k){
+      var n = src[k.key]||0;
+      return '<div class="dev-row"><span class="dev-ic" style="background:'+k.soft+';color:'+k.color+'">'+ic(k.icon, 18)+'</span>' +
+        '<span><div class="dev-name">'+k.label+'</div><div class="dev-count">'+n.toLocaleString()+' '+(n===1?unit[0]:unit[1])+'</div></span>' +
+        '<span class="dev-pct">'+Math.round(pct(n))+'%</span></div>';
+    }).join('');
+  }
+  document.getElementById('devPills').addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-dev]'); if(!b) return;
+    devMode = b.getAttribute('data-dev');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(x){ x.classList.toggle('active', x === b); });
+    renderDevices();
+  });
+
+  function render(d){
+    GEO = d.geo || {};
+    DEVICES = d.devices || null;
+    renderDevices();
+    document.getElementById('s-ips').textContent    = (d.summary.uniqueIps||0).toLocaleString();
+    document.getElementById('s-views').textContent  = (d.summary.pageviews||0).toLocaleString();
+    document.getElementById('s-events').textContent = (d.summary.totalEvents||0).toLocaleString();
+    document.getElementById('s-leads').textContent  = (d.summary.leads||0).toLocaleString();
+    document.getElementById('updated').textContent  = 'Updated ' + new Date().toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+
+    // what's being hidden (bots and/or Ashley's own visits)
+    var bn = document.getElementById('botNote'), bs = d.botStats || {}, ss = d.selfStats || {};
+    var parts = [];
+    if(!d.botsIncluded && (bs.hiddenEvents||0) > 0){
+      parts.push('<b>'+bs.hiddenIps+'</b> bot '+(bs.hiddenIps===1?'source':'sources')+' ('+(bs.hiddenPageviews||0)+' views)');
+    }
+    if(!d.selfIncluded && (ss.hiddenEvents||0) > 0){
+      parts.push('your own visits ('+(ss.hiddenPageviews||0)+' views)');
+    }
+    var noteHtml = parts.length ? 'Not counted: ' + parts.join(' and ') + '. Turn off the filters at the top to include them' : '';
+    if(d.windowed){
+      noteHtml += (noteHtml ? '<br>' : '') + 'Charts and tables cover the most recent <b>' +
+        (d.windowSize||0).toLocaleString() + '</b> events' +
+        (d.lifetime && d.lifetime.events ? ' of <b>' + d.lifetime.events.toLocaleString() + '</b> all time' : '');
+    }
+    bn.innerHTML = noteHtml ? ic('eye', 15) + '<span>' + noteHtml + '</span>' : '';
+
+    trafficTimes = d.pageviewTimes || [];
+    PAGE_DATA = {};
+    (d.pages || []).forEach(function(p){ PAGE_DATA[p.path] = p; });
+    renderSpark(trafficTimes);
+    renderTraffic();
+    renderSiteMap();
+    renderMap(d.geoPoints || []);
+    renderCrawlers(d.crawlers || [], d.crawlerSummary || {});
+
+    paginate('adminAccess', 'adminAccessPager', d.adminAccess || [], function(a){
+      return '<tr><td class="muted">'+fmt(a.ts)+'</td><td><span class="tag '+(a.ok?'ok':'fail')+'">'+(a.ok?'signed in':'failed')+
+        '</span></td><td>'+ipCell(a.ip)+'</td><td>'+devCell(a.ua)+'</td></tr>';
+    }, 4, 'No admin sign-ins recorded yet', 5);
+
+    visitorsData = d.visitors || [];
+    renderVisitors();
+
+    paginate('recent', 'recentPager', d.recent || [], function(e){
+      return '<tr><td class="muted">'+fmt(e.ts)+'</td><td>'+ipCell(e.ip)+'</td><td>'+devCell(e.ua)+'</td><td>'+esc(pageTitle(e.page))+'</td><td>'+esc(e.event)+
+        '</td><td>'+esc(e.section ? sectionName(e.section) : '--')+'</td></tr>';
+    }, 6, 'No activity yet');
+  }
+
+  // Opened straight from disk (file://): no API to reach, so draw made-up sample data to check the layout
+  if(location.protocol === 'file:'){
+    var now = Date.now(), H = 3600e3, times = [];
+    for(var i = 0; i < 140; i++) times.push(now - Math.pow(Math.random(), 1.6) * 30 * 24 * H);
+    var ago = function(h){ return new Date(now - h*H).toISOString(); };
+    var pg = function(path, views, people, avg, h){ return { path:path, views:views, visitors:people, avgSeconds:avg, last:ago(h), times:times.slice(0, views) }; };
+    var UA_IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
+    var UA_WIN = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+    show();
+    render({
+      ok:true, summary:{ uniqueIps:57, pageviews:140, totalEvents:312, leads:1 },
+      botStats:{ hiddenEvents:120, hiddenIps:31, hiddenPageviews:96 }, selfStats:{},
+      devices:{ people:{ mobile:83, tablet:4, desktop:205 }, views:{ mobile:258, tablet:12, desktop:1754 } },
+      sectionCounts:{}, pageviewTimes:times, geo:{}, geoPoints:[],
+      crawlers:[{key:'openai',name:'OpenAI · ChatGPT',kind:'ai',seen:true,count:41,first:ago(900)},{key:'google',name:'Google Search',kind:'search',seen:true,count:212,first:ago(2000)},{key:'perplexity',name:'Perplexity',kind:'ai',seen:false,count:0}],
+      crawlerSummary:{ total:3, seen:2, aiSeen:1, aiTotal:2 },
+      pages:[ pg('/',64,35,52,1), pg('/timeline',14,8,97,3), pg('/requirements',9,6,61,4), pg('/financial-statement',5,4,214,5),
+        pg('/buyer-bio',2,2,180,30), pg('/offer-form',3,3,160,12), pg('/monthly-payment',11,6,73,2), pg('/closing-costs',9,4,88,20),
+        pg('/partners',4,4,33,41), pg('/404',3,3,4,15) ],
+      adminAccess:[{ ts:ago(2), ip:'203.0.113.9', ua:UA_WIN, ok:true }],
+      visitors:[{ ip:'198.51.100.4', visits:12, sections:{valuation:3}, first:ago(80), last:ago(3), ua:UA_IPHONE }],
+      recent:[{ ts:ago(1), ip:'198.51.100.4', ua:UA_IPHONE, page:'/timeline', event:'pageview' }]
+    });
+    document.getElementById('updated').textContent = 'Sample data, not live';
+  } else
+  // already signed in (cookie present): skip straight to the dashboard
+  fetch('/api/admin').then(function(r){ if(r.ok){ show(); return r.json(); } return null; })
+    .then(function(d){ if(d && d.ok){ render(d); } }).catch(function(){});
+
+  // ---- On-page SEO audit (on demand) ----
+  (function(){
+    var btn=document.getElementById('seoRun'), lbl=btn.querySelector('.lbl-run'), box=document.getElementById('seoResults'),
+        avg=document.getElementById('seoAvg'), foot=document.getElementById('seoFoot');
+    function band(sc){ return sc>=85?'g':sc>=60?'a':'r'; }
+    function renderSeo(d){
+      avg.innerHTML = 'Site average <b>'+d.avgScore+'</b>/100';
+      box.innerHTML = d.pages.map(function(p){
+        var checks = p.checks.map(function(c){
+          return '<div class="seo-check"><span class="seo-dot '+c.status+'"></span>'+
+            '<span class="seo-ck-label">'+esc(c.label)+'</span>'+
+            '<span class="seo-ck-detail">'+esc(c.detail)+'</span></div>';
+        }).join('');
+        return '<details class="seo-row"><summary class="seo-sum">'+
+          '<span class="seo-badge '+band(p.score)+'">'+p.score+'</span>'+
+          '<span class="seo-meta"><div class="seo-name">'+esc(p.label)+'</div><div class="seo-path">'+esc(p.path)+'</div></span>'+
+          '<span class="seo-tally"><span class="p">'+p.counts.pass+' ok</span><span class="w">'+p.counts.warn+' warn</span><span class="f">'+p.counts.fail+' fail</span></span>'+
+          '<span class="seo-chev">'+ic('chevron-down',16)+'</span>'+
+          '</summary><div class="seo-checks">'+checks+
+          '<a class="seo-link" href="'+esc(p.url)+'" target="_blank" rel="noopener">Open page '+ic('external-link',13)+'</a>'+
+          '</div></details>';
+      }).join('');
+      foot.hidden=false;
+      foot.textContent='Checked '+d.pages.length+' pages live from '+d.origin+' · '+new Date(d.generatedAt).toLocaleString();
+    }
+    btn.addEventListener('click', function(){
+      btn.disabled=true; btn.classList.add('spin'); lbl.textContent='Checking';
+      box.innerHTML='<p class="seo-hint">Fetching and scoring every page</p>';
+      fetch('/api/admin?view=seo',{cache:'no-store'})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){ if(d && d.ok){ renderSeo(d); } else { box.innerHTML='<p class="seo-hint err">Could not run the audit. Are you still signed in?</p>'; } })
+        .catch(function(){ box.innerHTML='<p class="seo-hint err">Connection failed. Try again</p>'; })
+        .finally(function(){ btn.disabled=false; btn.classList.remove('spin'); lbl.textContent='Run audit'; });
+    });
+  })();
+</script>
+</body>
+</html>

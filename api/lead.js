@@ -61,5 +61,6 @@ ${address ? row('Home', esc(address)) : ''}${listing ? row('Listing', esc(listin
     console.error('lead email failed', e.message);
     return res.status(502).json({ ok: false, error: 'send_failed' });
   }
+  await require('./_db.js').logLead(req, kind === 'valuation' ? 'valuation' : listing ? 'listing_inquiry' : 'contact'); // counted on admin.ashleysestates.com (type only)
   return res.status(200).json({ ok: true });
 };
