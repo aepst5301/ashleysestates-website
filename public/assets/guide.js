@@ -81,25 +81,23 @@
       lede: "In a co-op you buy shares in the building, so the board reviews every buyer's finances before it approves the sale. Here's what goes into a strong package",
       facts: [["20%+", "Down payment", "Set by each building, some ask 25% or more"], ["25–30%", "Debt to income", "The most many boards will accept"], ["1–2 yrs", "Liquidity", "Carrying costs left in the bank after closing"]],
       list: [
-        ["REBNY financial statement", "Assets, liabilities, income and expenses, with your debt to income and post-closing liquidity worked out"],
-        ["Buyer bio for the board", "A short letter on who you are, so the board sees a responsible, easy approval"],
-        ["Pre-approval letter", "From your lender, showing you're cleared to finance", "If financing"],
-        ["Proof of funds", "A recent bank or brokerage statement covering the down payment and closing costs"],
+        ["REBNY financial statement", "Assets, liabilities, income and expenses, with your debt to income and post-closing liquidity worked out", "", ["/financial-statement", "Fill out the financial statement"]],
+        ["Buyer bio for the board", "A short letter on who you are, so the board sees a responsible, easy approval", "", ["/buyer-bio", "See sample bios and write yours"]],
+        ["Pre-approval letter", "From your lender, showing you're cleared to finance", "If financing", ["/partners#lenders", "Meet Ashley's lenders"]],
+        ["Proof of funds", "A recent bank or brokerage statement covering the down payment and closing costs", "", ["mailto:a.epstein@casa-blanca.com?subject=Proof%20of%20funds", "Email it to Ashley as a PDF"]],
         ["Extra documents", "Credit report, recent pay stubs and the last two years of tax returns", "If requested"]
-      ],
-      go: "Start a co-op offer with Ashley", href: "/coop"
+      ]
     },
     condo: {
       t: "NYC Condo", cap: "The Caledonia, closed by Ashley",
       lede: "With a condo you own real property, so approval is simpler. There's no board interview, and the building's review is mostly a formality",
       facts: [["10%+", "Down payment", "Many buildings allow up to 90% financing"], ["None", "Board interview", "The board only holds a right of first refusal"], ["2–4 wks", "Approval", "Typical time for the building application"]],
       list: [
-        ["Submit Offer Form", "Your offer, financing and a one-page financial summary, all in one place"],
-        ["Pre-approval letter", "From your lender, showing you're cleared to finance", "If financing"],
-        ["Proof of funds", "A recent bank or brokerage statement covering the down payment and closing costs"],
+        ["Submit Offer Form", "Your offer, financing and a one-page financial summary, all in one place", "", ["/offer-form", "Fill out the offer form"]],
+        ["Pre-approval letter", "From your lender, showing you're cleared to finance", "If financing", ["/partners#lenders", "Meet Ashley's lenders"]],
+        ["Proof of funds", "A recent bank or brokerage statement covering the down payment and closing costs", "", ["mailto:a.epstein@casa-blanca.com?subject=Proof%20of%20funds", "Email it to Ashley as a PDF"]],
         ["Extra documents", "Credit report, recent pay stubs and the last two years of tax returns", "If requested"]
-      ],
-      go: "Start a condo offer with Ashley", href: "/condo"
+      ]
     }
   };
   var reqBody = $("reqBody");
@@ -109,8 +107,8 @@
       reqBody.innerHTML =
         '<h3 class="req__t">' + R.t + '</h3><p class="req__lede">' + esc(R.lede) + '</p>' +
         '<div class="req__facts">' + R.facts.map(function(f){ return '<div><b class="num">' + f[0] + '</b><span>' + f[1] + '</span><small>' + esc(f[2]) + '</small></div>'; }).join("") + '</div>' +
-        '<ol class="req__list">' + R.list.map(function(l){ return '<li' + (l[2] === "If requested" ? ' class="opt"' : '') + '><b>' + esc(l[0]) + '</b>' + (l[2] ? '<span class="tag">' + l[2] + '</span>' : '<span></span>') + '<p>' + esc(l[1]) + '</p></li>'; }).join("") + '</ol>' +
-        '<div class="req__go"><a class="btn btn--wine-solid" href="' + R.href + '">' + R.go + '</a></div>';
+        '<ol class="req__list">' + R.list.map(function(l){ var L = l[3]; return '<li' + (l[2] === "If requested" ? ' class="opt"' : '') + '><b>' + esc(l[0]) + '</b>' + (l[2] ? '<span class="tag">' + l[2] + '</span>' : '<span></span>') + '<p>' + esc(l[1]) + '</p>' +
+          (L ? '<a class="req__act" href="' + esc(L[0]) + '">' + esc(L[1]) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' : '') + '</li>'; }).join("") + '</ol>';
       $("reqCap").textContent = R.cap;
       [].forEach.call(document.querySelectorAll(".req__pic img"), function(im){ im.classList.toggle("on", im.dataset.v === v); });
     };
@@ -122,7 +120,10 @@
       req.classList.add("swap");
       setTimeout(function(){ paintReq(v); req.classList.remove("swap"); }, 280);
     });
-    paintReq("coop");
+    var startV = /condo/i.test(location.hash) ? "condo" : "coop";
+    if (startV === "condo") { [].forEach.call(seg.querySelectorAll("button"), function(x, i){ var on = x.dataset.v === "condo"; x.setAttribute("aria-pressed", String(on)); if (on) seg.style.setProperty("--i", i); }); }
+    paintReq(startV);
+    window.addEventListener("hashchange", function(){ var b = seg.querySelector('button[data-v="' + (/condo/i.test(location.hash) ? "condo" : "coop") + '"]'); if (b) b.click(); });
   }
 
   /* ================= CLOSING COST CALCULATOR (NYC, Hauseit math) ================= */

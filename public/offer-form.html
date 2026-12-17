@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Submit Offer Form | Condo Checklist | Ashley Epstein</title>
+<title>Submit Offer Form | Buying Requirements | Ashley Epstein</title>
 <meta name="description" content="Fill out the condo Submit Offer Form and financial statement. Live preview, automatic totals, and a print-ready PDF. Everything stays on your device.">
 <link rel="icon" href="/favicon.ico?v=5" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
@@ -231,11 +231,11 @@ a.homebtn svg.ico{color:var(--muted)}
 }
 </style>
 </head>
-<body data-page="condo">
+<body data-page="requirements">
 
 <div class="bar">
-  <a class="homebtn" href="/condo" title="Back to your condo checklist with all the steps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h10M11 12h10M11 18h10"/><path d="M3 6l1.5 1.5 3-3M3 12l1.5 1.5 3-3M3 18l1.5 1.5 3-3"/></svg><span>All steps</span></a>
-  <div class="brand">Step 1 <small>Submit Offer Form</small></div>
+  <a class="homebtn" href="/requirements#condo" title="Back to condo buying requirements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h10M11 12h10M11 18h10"/><path d="M3 6l1.5 1.5 3-3M3 12l1.5 1.5 3-3M3 18l1.5 1.5 3-3"/></svg><span>Requirements</span></a>
+  <div class="brand">Condo <small>Submit Offer Form</small></div>
   <span class="status safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="statusText">Private &middot; saved only on this device</span></span>
   <button class="tbtn" id="btnSave" type="button" title="Download a file you can reopen later">Save a copy</button>
   <button class="tbtn" id="btnOpen" type="button" title="Reopen a saved copy">Open saved</button>
@@ -248,7 +248,7 @@ a.homebtn svg.ico{color:var(--muted)}
   <main class="form">
     <div class="intro">
       <h1>Submit Offer Form &amp; financial statement</h1>
-      <p>Fill in what applies to you. Every total adds itself up, and the preview shows your finished form as you type. Back to the <a href="/condo">checklist</a>.</p>
+      <p>Fill in what applies to you. Every total adds itself up, and the preview shows your finished form as you type. Back to <a href="/requirements#condo">condo requirements</a>.</p>
       <section class="trust" aria-label="Your privacy">
         <div class="trust-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
         <div>
@@ -795,7 +795,7 @@ function fromRows(rows){
   return n?o:null;
 }
 function xlsxBytes(){
-  const aoa=[["Submit Offer Form - saved answers from ashleysestates.com/condo/step-1"],["To keep working, open ashleysestates.com/condo/step-1 and click Open saved. Keep the Field ID column as it is."],[],["Section","Item","Person","Value","Field ID"],...flatRows()];
+  const aoa=[["Submit Offer Form - saved answers from ashleysestates.com/offer-form"],["To keep working, open ashleysestates.com/offer-form and click Open saved. Keep the Field ID column as it is."],[],["Section","Item","Person","Value","Field ID"],...flatRows()];
   const ws=XLSX.utils.aoa_to_sheet(aoa); ws["!cols"]=[{wch:16},{wch:36},{wch:24},{wch:40},{wch:18}];
   const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,"Submit Offer Form");
   return XLSX.write(wb,{bookType:"xlsx",type:"array"});

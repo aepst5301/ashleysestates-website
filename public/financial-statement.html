@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>REBNY Financial Statement | Co-op Checklist | Ashley Epstein</title>
+<title>REBNY Financial Statement | Buying Requirements | Ashley Epstein</title>
 <meta name="description" content="Fill out the REBNY Financial Statement for your co-op or condo board package. Live preview, automatic totals, and a print-ready PDF. Everything stays on your device.">
 <link rel="icon" href="/favicon.ico?v=5" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
@@ -239,12 +239,12 @@ input.has-err{border-color:var(--err)!important;outline:2px solid var(--err);out
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body data-page="coop">
+<body data-page="requirements">
 
 <header class="bar">
   <div class="bar-in">
-    <a class="homebtn" href="/coop" title="Back to your co-op checklist with all the steps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h10M11 12h10M11 18h10"/><path d="M3 6l1.5 1.5 3-3M3 12l1.5 1.5 3-3M3 18l1.5 1.5 3-3"/></svg><span>All steps</span></a>
-    <div class="brand"><b>Step 1</b><span>REBNY Financial Statement</span></div>
+    <a class="homebtn" href="/requirements" title="Back to co-op buying requirements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h10M11 12h10M11 18h10"/><path d="M3 6l1.5 1.5 3-3M3 12l1.5 1.5 3-3M3 18l1.5 1.5 3-3"/></svg><span>Requirements</span></a>
+    <div class="brand"><b>Co-op</b><span>REBNY Financial Statement</span></div>
     <div class="status safe" id="status"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="statusText">Private &middot; saved only on this device</span></div>
     <div class="actions">
       <button class="tbtn" id="btnSave" type="button" title="Download a file you can reopen later">Save a copy</button>
@@ -292,8 +292,8 @@ input.has-err{border-color:var(--err)!important;outline:2px solid var(--err);out
 </button>
 
 <div class="s1-foot">
-  <a class="s1-foot__nav" href="/coop">← Back to your co-op checklist</a>
-  <a class="s1-foot__nav" href="/coop/step-2">Next: Step 2, your buyer bio →</a>
+  <a class="s1-foot__nav" href="/requirements">← Back to co-op requirements</a>
+  <a class="s1-foot__nav" href="/buyer-bio">Next: your buyer bio →</a>
   <span>Form: REBNY Financial Statement, Rev. May/12</span>
   <button class="link" id="btnExample" type="button">Fill with example numbers</button>
   <button class="link" id="btnClear" type="button">Erase everything</button>
@@ -929,7 +929,7 @@ function flatRows(){
   walk(S,""); return rows;
 }
 function xlsxBytes(){
-  const aoa=[["REBNY Financial Statement - saved answers from the ashleysestates.com co-op checklist"],["To keep working, open Step 1 of the ashleysestates.com co-op checklist and click Open saved copy. Keep the Field ID column as it is."],[],["Section","Item","Person","Value","Field ID"],...flatRows()];
+  const aoa=[["REBNY Financial Statement - saved answers from ashleysestates.com/financial-statement"],["To keep working, open ashleysestates.com/financial-statement and click Open saved copy. Keep the Field ID column as it is."],[],["Section","Item","Person","Value","Field ID"],...flatRows()];
   const ws=XLSX.utils.aoa_to_sheet(aoa); ws["!cols"]=[{wch:28},{wch:34},{wch:18},{wch:40},{wch:22}];
   const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,"Financial Statement");
   return XLSX.write(wb,{bookType:"xlsx",type:"array"});

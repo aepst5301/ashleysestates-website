@@ -846,7 +846,7 @@
         <li><a href="/closing-costs">Closing Costs</a></li>
         <li><a href="/partners">Referred Partners</a></li>
         <li><a href="/monthly-payment">Monthly Payment</a></li>
-        <li><a href="/coop">Co-op Checklist</a></li><li><a href="/condo">Condo Checklist</a></li>
+        
         <li><a href="#connect">Let's Connect</a></li>
       </ul>
     </div>
@@ -1021,6 +1021,11 @@
     map.on("load",function(){
       // hide map text labels for a clean canvas, like gongrealty.com/deals
       (map.getStyle().layers||[]).forEach(function(l){ if(l.type==="symbol"){ try{ map.setLayoutProperty(l.id,"visibility","none"); }catch(e){} } });
+      // borough names only, quiet and spaced out
+      var font=["Noto Sans Regular"]; (map.getStyle().layers||[]).some(function(l){ var f=l.layout&&l.layout["text-font"]; if(f&&Array.isArray(f)&&typeof f[0]==="string"){ font=f; return true; } });
+      var B=[["Manhattan",-73.9445,40.8075],["Brooklyn",-73.9442,40.6501],["Queens",-73.8200,40.7180],["The Bronx",-73.8648,40.8448],["Staten Island",-74.1502,40.5795]];
+      map.addSource("boroughs",{type:"geojson",data:{type:"FeatureCollection",features:B.map(function(b){ return {type:"Feature",properties:{name:b[0]},geometry:{type:"Point",coordinates:[b[1],b[2]]}}; })}});
+      map.addLayer({id:"borough-labels",type:"symbol",source:"boroughs",layout:{"text-field":["get","name"],"text-font":font,"text-size":["interpolate",["linear"],["zoom"],9,11,13,15],"text-transform":"uppercase","text-letter-spacing":0.22,"text-allow-overlap":true},paint:{"text-color":"#7a6f66","text-halo-color":"rgba(255,255,255,.9)","text-halo-width":1.6}});
       DEALS.forEach(function(d,i){
         var el=document.createElement("div"); el.className="ddot "+(PCLS[d.status]||"contract"); el.appendChild(document.createElement("i"));
         el.onmouseenter=function(){ hot(i,true); }; el.onmouseleave=function(){ hot(i,false); };

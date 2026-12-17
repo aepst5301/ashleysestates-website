@@ -3,5 +3,32 @@
   "buildCommand": null,
   "installCommand": null,
   "outputDirectory": "public",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/coop",
+      "destination": "/requirements",
+      "permanent": true
+    },
+    {
+      "source": "/coop/step-1",
+      "destination": "/financial-statement",
+      "permanent": true
+    },
+    {
+      "source": "/coop/step-2",
+      "destination": "/buyer-bio",
+      "permanent": true
+    },
+    {
+      "source": "/condo",
+      "destination": "/requirements#condo",
+      "permanent": true
+    },
+    {
+      "source": "/condo/step-1",
+      "destination": "/offer-form",
+      "permanent": true
+    }
+  ]
 }
