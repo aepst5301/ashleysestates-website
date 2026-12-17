@@ -57,7 +57,7 @@
   .nav__in { width:100%; padding:0 var(--gutter); display:flex; align-items:center; justify-content:space-between; gap:24px; }
   .nav__logo img { width:268px; height:auto; filter:brightness(0) invert(1); transition:filter .35s; }
   .nav ul { display:flex; list-style:none; }
-  .nav ul a { display:block; padding:21px 15px; color:#fff; font-size:16px; line-height:18px; text-transform:uppercase; transition:color .35s, opacity .2s; }
+  .nav ul a { display:block; white-space:nowrap; padding:21px 15px; color:#fff; font-size:16px; line-height:18px; text-transform:uppercase; transition:color .35s, opacity .2s; }
   .nav ul a:hover { opacity:.65; }
   .nav__burger { display:none; width:44px; height:44px; border:0; background:none; cursor:pointer; color:#fff; }
   .nav.solid { background:#fff; height:90px; box-shadow:0 1px 0 var(--line); }
@@ -83,7 +83,16 @@
   @keyframes reel { to { transform:translateX(-50%); } }
   /* 7 menu items: keep the logo full size and tighten the links on smaller laptops */
   .nav__logo { flex:none; }
-  @media (min-width:1201px) and (max-width:1480px) { .nav ul a { padding:21px 10px; font-size:14px; } .nav__logo img { width:210px; } }
+  .nav__call { display:flex; flex-direction:column; align-items:flex-end; }
+  .nav ul .nav__call a { padding:6px 0 4px 15px; }
+  .nav ul .nav__call .nav__connect { padding-top:0; font-size:11px; letter-spacing:.14em; opacity:.8; }
+  .nav ul .nav__call .nav__connect:hover { opacity:.5; }
+  .foot__col .foot__connect { margin-top:10px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; text-decoration:underline; text-underline-offset:4px; }
+
+  @media (max-width:1800px) { .nav ul a { padding:21px 9px; font-size:13.5px; } .nav__logo img { width:200px; } }
+  @media (max-width:1560px) { .nav ul a { padding:21px 7px; font-size:12.5px; } .nav__logo img { width:180px; } }
+  @media (max-width:1400px) { .nav ul a { padding:21px 6px; font-size:12px; } .nav ul .nav__call a { padding-left:10px; } .nav__logo img { width:160px; } }
+  @media (max-width:1260px) { .nav ul { display:none; } .nav__burger { display:grid; place-items:center; } }
   .early__reel { position:relative; overflow:hidden; background:#e9e4de; }
   .early__track { display:flex; height:100%; width:max-content; animation:reel 60s linear infinite; }
   .early__track img { height:100%; width:auto; aspect-ratio:1320/792; object-fit:cover; flex:none; margin-right:6px; }
@@ -688,12 +697,14 @@
     <a class="nav__logo" href="#top" aria-label="Casa Blanca, home"><img src="/assets/casa-blanca.png" alt="Casa Blanca" width="1280" height="135"></a>
     <ul>
       <li><a href="#deals">Deal History</a></li>
+      <li><a href="#about">About Ashley</a></li>
+      <li><a href="#media">In the Media</a></li>
       <li><a href="/timeline">Timeline</a></li>
       <li><a href="/requirements">Requirements</a></li>
       <li><a href="/closing-costs">Closing Costs</a></li>
+      <li><a href="/monthly-payment">Monthly Payment</a></li>
       <li><a href="/partners">Partners</a></li>
-      <li><a href="#connect">Let's Connect</a></li>
-      <li><a href="tel:+15165785996">(516) 578-5996</a></li>
+      <li class="nav__call"><a href="tel:+15165785996">(516) 578-5996</a><a class="nav__connect" href="#connect">Let&rsquo;s Connect</a></li>
     </ul>
     <button class="nav__burger" id="burger" aria-label="Open menu">
       <svg width="28" height="18" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1h28M0 9h28M0 17h28"/></svg>
@@ -703,12 +714,15 @@
 <div class="menu" id="menu" aria-hidden="true">
   <button class="menu__close" id="menuClose" aria-label="Close menu">&times;</button>
   <a href="#deals">Deal History</a>
+  <a href="#about">About Ashley</a>
+  <a href="#media">In the Media</a>
   <a href="/timeline">Timeline</a>
   <a href="/requirements">Requirements</a>
   <a href="/closing-costs">Closing Costs</a>
+  <a href="/monthly-payment">Monthly Payment</a>
   <a href="/partners">Partners</a>
-  <a href="#connect">Let's Connect</a>
   <a href="tel:+15165785996">(516) 578-5996</a>
+  <a href="#connect">Let&rsquo;s Connect</a>
 </div>
 
 <!-- HERO -->
@@ -868,6 +882,7 @@
       <h5>ASHLEY EPSTEIN</h5>
       <a href="tel:+15165785996">(516) 578-5996</a>
       <a href="mailto:a.epstein@casa-blanca.com">a.epstein@casa-blanca.com</a>
+      <a class="foot__connect" href="#connect">Let&rsquo;s Connect</a>
     </div>
     <div class="foot__col">
       <h5>ADDRESS</h5>
@@ -876,14 +891,14 @@
     <div>
       <ul class="foot__nav">
         <li><a href="#top">Home</a></li>
+        <li><a href="#deals">Deal History</a></li>
         <li><a href="#about">About Ashley</a></li>
-        <li><a href="/timeline">Purchasing Timeline</a></li>
-        <li><a href="/requirements">Buying Requirements</a></li>
+        <li><a href="#media">In the Media</a></li>
+        <li><a href="/timeline">Timeline</a></li>
+        <li><a href="/requirements">Requirements</a></li>
         <li><a href="/closing-costs">Closing Costs</a></li>
-        <li><a href="/partners">Referred Partners</a></li>
         <li><a href="/monthly-payment">Monthly Payment</a></li>
-        
-        <li><a href="#connect">Let's Connect</a></li>
+        <li><a href="/partners">Partners</a></li>
       </ul>
     </div>
   </div>
