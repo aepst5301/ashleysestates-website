@@ -87,7 +87,7 @@
         ["Proof of funds", "A recent bank or brokerage statement covering the down payment and closing costs"],
         ["Extra documents", "Credit report, recent pay stubs and the last two years of tax returns", "If requested"]
       ],
-      go: "Start a co-op offer with Ashley"
+      go: "Start a co-op offer with Ashley", href: "/coop"
     },
     condo: {
       t: "NYC Condo", cap: "The Benson, sold by Ashley",
@@ -99,7 +99,7 @@
         ["Proof of funds", "A recent bank or brokerage statement covering the down payment and closing costs"],
         ["Extra documents", "Credit report, recent pay stubs and the last two years of tax returns", "If requested"]
       ],
-      go: "Start a condo offer with Ashley"
+      go: "Start a condo offer with Ashley", href: "/condo"
     }
   };
   var reqBody = $("reqBody");
@@ -110,7 +110,7 @@
         '<h3 class="req__t">' + R.t + '</h3><p class="req__lede">' + esc(R.lede) + '</p>' +
         '<div class="req__facts">' + R.facts.map(function(f){ return '<div><b class="num">' + f[0] + '</b><span>' + f[1] + '</span><small>' + esc(f[2]) + '</small></div>'; }).join("") + '</div>' +
         '<ol class="req__list">' + R.list.map(function(l){ return '<li' + (l[2] === "If requested" ? ' class="opt"' : '') + '><b>' + esc(l[0]) + '</b>' + (l[2] ? '<span class="tag">' + l[2] + '</span>' : '<span></span>') + '<p>' + esc(l[1]) + '</p></li>'; }).join("") + '</ol>' +
-        '<div class="req__go"><a class="btn btn--wine-solid" href="/#connect">' + R.go + '</a></div>';
+        '<div class="req__go"><a class="btn btn--wine-solid" href="' + R.href + '">' + R.go + '</a></div>';
       $("reqCap").textContent = R.cap;
       [].forEach.call(document.querySelectorAll(".req__pic img"), function(im){ im.classList.toggle("on", im.dataset.v === v); });
     };
@@ -309,13 +309,13 @@
   // Add people here. The section stays hidden while this list is empty.
   // { cat: "Finance", name: "", company: "", title: "", phone: "212-555-0100", email: "", web: "https://...", photo: "assets/partners/name.jpg" }
   var PARTNERS = [
-    { cat: "Attorneys", name: "Wexler & Kaufman PLLC", title: "Real Estate Attorneys" },
-    { cat: "Attorneys", name: "Weidenbaum & Harari LLP", title: "Real Estate Attorneys" },
-    { cat: "Attorneys", name: "Romer Debbas LLP", title: "Real Estate Attorneys" },
-    { cat: "Lenders", name: "Christopher D. Ruddle", company: "Chase", title: "Sr. Home Lending Advisor II · NMLS #602271", phone: "(917) 721-8571", email: "christopher.d.ruddle@chase.com" },
-    { cat: "Lenders", name: "Brian McNamara", company: "Wells Fargo", title: "Home Mortgage Consultant" },
-    { cat: "Lenders", name: "Brian Scott Cohen", company: "Origin Point", title: "SVP of Mortgage Lending · NMLS #410025", phone: "(646) 584-8009" },
-    { cat: "Lenders", name: "Ron Riemer", company: "Citibank", title: "AVP, Sr. Home Lending Officer · NMLS #33210", phone: "(212) 300-3739", email: "ron.riemer@citi.com" }
+    { cat:"Attorneys", name:"Wexler & Kaufman PLLC", title:"Real Estate Attorneys · Marc Kaufman", phone:"(516) 242-2404", email:"info@wlklegal.com", web:"https://wlklegal.com" },
+    { cat:"Attorneys", name:"Weidenbaum & Harari LLP", title:"Real Estate Attorneys · Barry Weidenbaum", phone:"(212) 832-7400" },
+    { cat:"Attorneys", name:"Romer Debbas LLP", title:"Real Estate Attorneys" },
+    { cat:"Lenders", name:"Christopher D. Ruddle", company:"Chase", title:"Sr. Home Lending Advisor II · NMLS #602271", phone:"(917) 682-4878", email:"christopher.d.ruddle@chase.com" },
+    { cat:"Lenders", name:"Brian McNamara", company:"Wells Fargo", title:"Home Mortgage Consultant", phone:"(646) 306-3037", email:"brian.p.mcnamara@wellsfargo.com" },
+    { cat:"Lenders", name:"Brian Scott Cohen", company:"Origin Point", title:"SVP of Mortgage Lending · NMLS #410025", phone:"(646) 584-8009", email:"brianscottcohen@grarate.com" },
+    { cat:"Lenders", name:"Ron Riemer", company:"Citibank", title:"AVP, Sr. Home Lending Officer · NMLS #33210", phone:"(212) 300-3739", email:"ron.riemer@citi.com" }
   ];
   var CAT_ORDER = ["Attorneys", "Lenders", "Finance", "Legal", "Title", "Inspections", "Insurance", "Design", "Home Improvement", "Moving", "Marketing"];
   var band = $("partnersBand");

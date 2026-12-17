@@ -10,10 +10,11 @@
     ['partners', `${BASE}/partners`, 'Partners'],
     ['payment', `${BASE}/monthly-payment`, 'Monthly Payment'],
     ['coop', `${BASE}/coop`, 'Co-op Checklist'],
+    ['condo', `${BASE}/condo`, 'Condo Checklist'],
     ['', '/#connect', "Let's Connect"],
   ];
   // top bar + phone menu (footer still lists every tool)
-  const NAV = [['', '/#deals', 'Deal History'], LINKS[0], LINKS[1], LINKS[2], LINKS[3], LINKS[6]];
+  const NAV = [['', '/#deals', 'Deal History'], LINKS[0], LINKS[1], LINKS[2], LINKS[3], LINKS[7]];
   const page = document.body.dataset.page || '';
   const cur = (k) => (k && k === page ? ' aria-current="page"' : '');
   const items = NAV.map(([k, h, t]) => `<li><a href="${h}"${cur(k)}>${t}</a></li>`).join('') + `<li><a href="${TEL}">${PHONE}</a></li>`;
