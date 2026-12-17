@@ -1092,13 +1092,26 @@
   };
   // Both forms send to Ashley from this page (api/lead.js), no email app needed
   const CALL = '<a href="tel:+15165785996">(516) 578-5996</a>';
+  // Phone: US 10 digits with area code, shown as (555) 555-5555 while typing
+  const phoneDigits = (x) => { return String(x || '').replace(/\D/g, '').replace(/^1/, '').slice(0, 10); }; // US area codes never start with 1, so a typed leading 1 is the country code
+  const fmtPhone = (d) => d.length < 4 ? (d.length ? '(' + d : '') : d.length < 7 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+  const validPhone = (x) => { const d = phoneDigits(x); return d.length === 10 && /^[2-9]\d{2}[2-9]\d{6}$/.test(d) && !/^(\d)\1{9}$/.test(d); };
+  ['valPhone', 'inqPhone'].forEach((id) => {
+    const el = document.getElementById(id); if (!el) return;
+    el.setAttribute('inputmode', 'tel'); el.setAttribute('maxlength', '16');
+    el.addEventListener('input', (e) => {
+      const d = phoneDigits(el.value);
+      if (e.inputType === 'deleteContentBackward' && el.value.replace(/\D/g, '').length === d.length && /[)\s-]$/.test(el.value)) return; // let backspace through a ) or -
+      el.value = fmtPhone(d);
+    });
+  });
   const checkContact = (ids) => {
     const v = id => (document.getElementById(id).value || '').trim(), err = (id, t) => { document.getElementById(id).textContent = t; };
     const n = v(ids.name), em = v(ids.email), ph = v(ids.phone), ok = document.getElementById(ids.consent).checked;
-    const good = { n: !!n, em: /^\S+@\S+\.\S+$/.test(em), ph: ph.replace(/\D/g, '').length >= 10 };
+    const good = { n: !!n, em: /^\S+@\S+\.\S+$/.test(em), ph: validPhone(ph) };
     err(ids.eName, good.n ? '' : 'Please enter your name'); document.getElementById(ids.name).classList.toggle('bad', !good.n);
     err(ids.eEmail, good.em ? '' : 'Please enter a valid email'); document.getElementById(ids.email).classList.toggle('bad', !good.em);
-    err(ids.ePhone, good.ph ? '' : 'Please enter a valid phone number'); document.getElementById(ids.phone).classList.toggle('bad', !good.ph);
+    err(ids.ePhone, good.ph ? '' : 'Please enter a 10-digit phone number with area code'); document.getElementById(ids.phone).classList.toggle('bad', !good.ph);
     const rs = v(ids.reason), hd = v(ids.heard), ms = v(ids.msg);
     err(ids.eReason, rs ? '' : 'Please choose a reason'); document.getElementById(ids.reason).classList.toggle('bad', !rs);
     err(ids.eHeard, hd ? '' : 'Please tell us how you heard about Ashley'); document.getElementById(ids.heard).classList.toggle('bad', !hd);

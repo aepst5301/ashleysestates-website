@@ -25,11 +25,14 @@ module.exports = async function handler(req, res) {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
   if (b.hp) return res.status(200).json({ ok: true }); // bot trap
   const kind = b.kind === 'valuation' ? 'valuation' : 'early';
-  const name = clean(b.name, 100), email = clean(b.email, 200).toLowerCase(), phone = clean(b.phone, 40);
+  const name = clean(b.name, 100), email = clean(b.email, 200).toLowerCase();
+  let pd = String(b.phone == null ? '' : b.phone).replace(/\D/g, ''); if (pd.length === 11 && pd[0] === '1') pd = pd.slice(1);
+  const phoneOk = /^[2-9]\d{2}[2-9]\d{6}$/.test(pd) && !/^(\d)\1{9}$/.test(pd); // US 10 digits with area code
+  const phone = phoneOk ? `(${pd.slice(0, 3)}) ${pd.slice(3, 6)}-${pd.slice(6)}` : '';
   const address = clean(b.address, 200), listing = clean(b.listing, 200);
   const reason = clean(b.reason, 80), heard = clean(b.heard, 80);
   const message = String(b.message == null ? '' : b.message).replace(/\r\n?/g, '\n').trim().slice(0, 2000);
-  if (!name || !EMAIL_RE.test(email) || phone.replace(/\D/g, '').length < 10) return res.status(400).json({ ok: false, error: 'invalid' });
+  if (!name || !EMAIL_RE.test(email) || !phoneOk) return res.status(400).json({ ok: false, error: 'invalid' });
   if (kind === 'valuation' && !address) return res.status(400).json({ ok: false, error: 'no-address' });
   if (!b.consent) return res.status(400).json({ ok: false, error: 'no-consent' });
   const apiKey = (process.env.RESEND_API_KEY || '').trim();
@@ -39,7 +42,7 @@ module.exports = async function handler(req, res) {
   const when = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
   const label = kind === 'valuation' ? 'Home valuation request' : listing ? 'Listing inquiry' : 'Early access to new listings';
   const subject = kind === 'valuation' ? `Home valuation: ${address} · ${name}` : listing ? `Inquiry: ${listing} · ${name}` : `Early access sign-up · ${name}`;
-  const tel = phone.replace(/[^\d+]/g, '');
+  const tel = '+1' + pd;
   const row = (k, v) => `<tr><td style="border-bottom:1px solid #eee;color:#666;width:110px">${k}</td><td style="border-bottom:1px solid #eee">${v}</td></tr>`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#111;line-height:1.55;max-width:560px">
 <p style="margin:0 0 6px;color:#666;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px">ashleysestates.com · ${esc(label)}</p>
