@@ -513,10 +513,12 @@
   #dmap { position:absolute; inset:0; }
   .dmapwrap .maplibregl-ctrl-attrib, .dmapwrap .maplibregl-ctrl-attrib a { font-size:9px; opacity:.7; }
   .dmapwrap .maplibregl-ctrl-bottom-left { display:none; }
-  .ddot { width:15px; height:15px; border-radius:50%; border:2.5px solid #fff; box-shadow:0 2px 8px -1px rgba(63,13,21,.55); cursor:pointer; transition:transform .25s; }
-  .ddot:hover, .ddot.hot { transform:scale(1.35); }
-  .ddot.active { transform:scale(1.6); background:#2b6cb0 !important; z-index:5; box-shadow:0 0 0 4px rgba(255,255,255,.75),0 2px 8px rgba(20,50,90,.55); }
-  .ddot.closed { background:#5e1621; } .ddot.contract { background:#5f8fb8; } .ddot.accepted, .ddot.forsale { background:#a9cbe4; }
+  .ddot { width:15px; height:15px; cursor:pointer; }
+  .ddot i { display:block; width:100%; height:100%; border-radius:50%; border:2.5px solid #fff; box-shadow:0 2px 8px -1px rgba(63,13,21,.55); transition:transform .25s; }
+  .ddot:hover i, .ddot.hot i { transform:scale(1.35); }
+  .ddot.active { z-index:5; }
+  .ddot.active i { transform:scale(1.6); background:#2b6cb0 !important; box-shadow:0 0 0 4px rgba(255,255,255,.75),0 2px 8px rgba(20,50,90,.55); }
+  .ddot.closed i { background:#5e1621; } .ddot.contract i { background:#5f8fb8; } .ddot.accepted i, .ddot.forsale i { background:#a9cbe4; }
   .dlegend { position:absolute; left:12px; bottom:12px; z-index:3; display:flex; gap:14px; background:rgba(255,255,255,.94); border:1px solid var(--sky-line); padding:8px 12px; font:600 10.5px/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--ox-dk); }
   .dlegend span { display:inline-flex; align-items:center; gap:6px; }
   .dlegend i { width:9px; height:9px; border-radius:50%; }
@@ -1020,7 +1022,7 @@
       // hide map text labels for a clean canvas, like gongrealty.com/deals
       (map.getStyle().layers||[]).forEach(function(l){ if(l.type==="symbol"){ try{ map.setLayoutProperty(l.id,"visibility","none"); }catch(e){} } });
       DEALS.forEach(function(d,i){
-        var el=document.createElement("div"); el.className="ddot "+(PCLS[d.status]||"contract");
+        var el=document.createElement("div"); el.className="ddot "+(PCLS[d.status]||"contract"); el.appendChild(document.createElement("i"));
         el.onmouseenter=function(){ hot(i,true); }; el.onmouseleave=function(){ hot(i,false); };
         el.onclick=function(){ focus(i,false); };
         markers[i]=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([d.lon,d.lat]).addTo(map);
