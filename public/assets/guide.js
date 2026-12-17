@@ -313,7 +313,7 @@
     { cat:"Attorneys", name:"Weidenbaum & Harari LLP", title:"Real Estate Attorneys · Barry Weidenbaum", phone:"(212) 832-7400", email:"bjw@whfirm.com", web:"https://whfirm.com" },
     { cat:"Attorneys", name:"Romer Debbas LLP", title:"Real Estate Attorneys", phone:"(212) 888-3100", email:"MRomer@romerdebbas.com", web:"https://romerdebbas.com" },
     { cat:"Lenders", name:"Christopher D. Ruddle", company:"Chase", title:"Sr. Home Lending Advisor II · NMLS #602271", phone:"(917) 682-4878", email:"christopher.d.ruddle@chase.com", web:"https://homelendingadvisor.chase.com/ny/new-york/1290-avenue-of-the-americas-hla-602271" },
-    { cat:"Lenders", name:"Brian McNamara", company:"Wells Fargo", title:"Home Mortgage Consultant", phone:"(646) 306-3037", email:"brian.p.mcnamara@wellsfargo.com", web:"https://homeloans.wellsfargo.com/mortgage/ny/new-york/brian-p-mcnamara" },
+    { cat:"Lenders", name:"Brian McNamara", company:"Wells Fargo", title:"Home Mortgage Consultant · NMLS #1233483", phone:"(646) 306-3037", email:"brian.p.mcnamara@wellsfargo.com", web:"https://homeloans.wellsfargo.com/mortgage/ny/new-york/brian-p-mcnamara" },
     { cat:"Lenders", name:"Brian Scott Cohen", company:"Origin Point", title:"SVP of Mortgage Lending · NMLS #410025", phone:"(646) 584-8009", email:"brianscottcohen@originpoint.com", web:"https://www.originpoint.com/bsc/home" },
     { cat:"Lenders", name:"Ron Riemer", company:"Citibank", title:"AVP, Sr. Home Lending Officer · NMLS #33210", phone:"(212) 300-3739", email:"ron.riemer@citi.com", web:"https://www.citi.com/mortgage/lo-profile?nmlsid=33210" }
   ];
