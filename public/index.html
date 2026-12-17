@@ -364,6 +364,18 @@
   .field { position:relative; margin-bottom:16px; }
   .field input { width:100%; height:45px; border:0; border-bottom:1px solid #000; padding:0 30px 0 0; background:transparent; outline:none; font-size:16px; }
   .field svg { position:absolute; right:0; top:13px; }
+  .field select { width:100%; height:45px; border:0; border-bottom:1px solid #000; border-radius:0; padding:0 30px 0 0; background:transparent; outline:none; font-size:16px; color:inherit; appearance:none; -webkit-appearance:none; cursor:pointer; }
+  .field select:invalid { color:#757575; }
+  .field select option { color:#000; }
+  .field--sel svg { pointer-events:none; }
+  .field textarea { display:block; width:100%; min-height:96px; border:0; border-bottom:1px solid #000; border-radius:0; padding:12px 0 10px; background:transparent; outline:none; font:inherit; font-size:16px; line-height:1.5; color:inherit; resize:vertical; }
+  .field select.bad, .field textarea.bad { border-bottom-color:#b3261e; }
+  .val__more .field select, .val__more .field textarea { color:#fff; border-bottom-color:rgba(255,255,255,.75); }
+  .val__more .field select:invalid, .val__more .field textarea::placeholder { color:rgba(255,255,255,.75); }
+  .val__more .field select:focus, .val__more .field textarea:focus { border-bottom-color:#fff; }
+  .val__more .field select.bad, .val__more .field textarea.bad { border-bottom-color:#ffb4a8; }
+  .val__fields--2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  @media (max-width:760px) { .val__fields--2 { grid-template-columns:1fr; } }
   .consent { display:flex; gap:12px; align-items:flex-start; font-size:12px; margin:22px 0 30px; line-height:1.5; }
   .consent input { margin-top:3px; flex:none; }
   .consent a { text-decoration:underline; }
@@ -905,6 +917,11 @@
           <div><div class="field"><input type="email" id="valEmail" placeholder="Email *" aria-label="Email" autocomplete="email" required aria-describedby="vErrEmail" tabindex="-1"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.2"><rect x="1.5" y="3.5" width="15" height="11"/><path d="m2 4 7 6 7-6"/></svg></div><p class="ferr" id="vErrEmail" role="alert"></p></div>
           <div><div class="field"><input type="tel" id="valPhone" placeholder="Phone *" aria-label="Phone" autocomplete="tel" required aria-describedby="vErrPhone" tabindex="-1"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.2"><rect x="4.5" y="1.5" width="9" height="15" rx="1.5"/><path d="M8 13.5h2"/></svg></div><p class="ferr" id="vErrPhone" role="alert"></p></div>
         </div>
+        <div class="val__fields val__fields--2">
+          <div><div class="field field--sel"><select id="valReason" aria-label="Reason for Inquiry" required aria-describedby="vErrReason" tabindex="-1"><option value="" disabled>Reason for Inquiry *</option><option>Buying</option><option selected>Selling</option><option>Renting</option><option>Investing</option><option>Home valuation</option><option>Other</option></select><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.4"><path d="m4 7 5 5 5-5"/></svg></div><p class="ferr" id="vErrReason" role="alert"></p></div>
+          <div><div class="field field--sel"><select id="valHeard" aria-label="How did you hear about us" required aria-describedby="vErrHeard" tabindex="-1"><option value="" disabled selected>How did you hear about us *</option><option>Instagram</option><option>Referral from a friend or client</option><option>StreetEasy</option><option>Google search</option><option>In the news</option><option>Other</option></select><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.4"><path d="m4 7 5 5 5-5"/></svg></div><p class="ferr" id="vErrHeard" role="alert"></p></div>
+        </div>
+        <div class="field field--msg"><textarea id="valMsg2" rows="3" placeholder="Message *" aria-label="Message" required aria-describedby="vErrMsg" maxlength="2000" tabindex="-1"></textarea></div><p class="ferr" id="vErrMsg" role="alert"></p>
         <label class="consent"><input type="checkbox" id="valConsent" tabindex="-1"><span>I agree to be contacted by Ashley Epstein via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary.</span></label>
         <p class="ferr" id="vErrConsent" role="alert"></p>
         <div class="val__send"><button class="btn btn--light" type="submit" id="valBtn" tabindex="-1">Submit</button><p class="inq-status" id="valStatus" role="status" aria-live="polite"></p></div>
@@ -922,6 +939,9 @@
     <div class="field"><input type="text" name="name" id="inqName" placeholder="Name *" aria-label="Name" autocomplete="name" required aria-describedby="errName"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="1.2"><circle cx="9" cy="6" r="3.5"/><path d="M2 17c1-4 4-6 7-6s6 2 7 6"/></svg></div><p class="ferr" id="errName" role="alert"></p>
     <div class="field"><input type="email" name="email" id="inqEmail" placeholder="Email *" aria-label="Email" autocomplete="email" required aria-describedby="errEmail"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="1.2"><rect x="1.5" y="3.5" width="15" height="11"/><path d="m2 4 7 6 7-6"/></svg></div><p class="ferr" id="errEmail" role="alert"></p>
     <div class="field"><input type="tel" name="phone" id="inqPhone" placeholder="Phone *" aria-label="Phone" autocomplete="tel" required aria-describedby="errPhone"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="1.2"><rect x="4.5" y="1.5" width="9" height="15" rx="1.5"/><path d="M8 13.5h2"/></svg></div><p class="ferr" id="errPhone" role="alert"></p>
+    <div class="field field--sel"><select name="reason" id="inqReason" aria-label="Reason for Inquiry" required aria-describedby="errReason"><option value="" disabled selected>Reason for Inquiry *</option><option>Buying</option><option>Selling</option><option>Renting</option><option>Investing</option><option>Home valuation</option><option>Other</option></select><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="1.4"><path d="m4 7 5 5 5-5"/></svg></div><p class="ferr" id="errReason" role="alert"></p>
+    <div class="field field--sel"><select name="heard" id="inqHeard" aria-label="How did you hear about us" required aria-describedby="errHeard"><option value="" disabled selected>How did you hear about us *</option><option>Instagram</option><option>Referral from a friend or client</option><option>StreetEasy</option><option>Google search</option><option>In the news</option><option>Other</option></select><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="1.4"><path d="m4 7 5 5 5-5"/></svg></div><p class="ferr" id="errHeard" role="alert"></p>
+    <div class="field field--msg"><textarea name="message" id="inqMsg" rows="3" placeholder="Message *" aria-label="Message" required aria-describedby="errMsg" maxlength="2000"></textarea></div><p class="ferr" id="errMsg" role="alert"></p>
     <label class="consent"><input type="checkbox" name="consent" id="inqConsent"><span>I agree to be contacted by Ashley Epstein via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary.</span></label>
     <p class="ferr" id="errConsent" role="alert"></p>
     <input class="hp" type="text" name="company" id="inqHp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1055,15 +1075,19 @@
   // Both forms send to Ashley from this page (api/lead.js), no email app needed
   const CALL = '<a href="tel:+15165785996">(516) 578-5996</a>';
   const checkContact = (ids) => {
-    const v = id => document.getElementById(id).value.trim(), err = (id, t) => { document.getElementById(id).textContent = t; };
+    const v = id => (document.getElementById(id).value || '').trim(), err = (id, t) => { document.getElementById(id).textContent = t; };
     const n = v(ids.name), em = v(ids.email), ph = v(ids.phone), ok = document.getElementById(ids.consent).checked;
     const good = { n: !!n, em: /^\S+@\S+\.\S+$/.test(em), ph: ph.replace(/\D/g, '').length >= 10 };
     err(ids.eName, good.n ? '' : 'Please enter your name'); document.getElementById(ids.name).classList.toggle('bad', !good.n);
     err(ids.eEmail, good.em ? '' : 'Please enter a valid email'); document.getElementById(ids.email).classList.toggle('bad', !good.em);
     err(ids.ePhone, good.ph ? '' : 'Please enter a valid phone number'); document.getElementById(ids.phone).classList.toggle('bad', !good.ph);
+    const rs = v(ids.reason), hd = v(ids.heard), ms = v(ids.msg);
+    err(ids.eReason, rs ? '' : 'Please choose a reason'); document.getElementById(ids.reason).classList.toggle('bad', !rs);
+    err(ids.eHeard, hd ? '' : 'Please tell us how you heard about Ashley'); document.getElementById(ids.heard).classList.toggle('bad', !hd);
+    err(ids.eMsg, ms ? '' : 'Please add a short message'); document.getElementById(ids.msg).classList.toggle('bad', !ms);
     err(ids.eConsent, ok ? '' : 'Please check the box to agree to be contacted');
-    if (!good.n || !good.em || !good.ph || !ok) return null;
-    return { name: n, email: em, phone: ph, consent: true, hp: v(ids.hp) };
+    if (!good.n || !good.em || !good.ph || !rs || !hd || !ms || !ok) return null;
+    return { name: n, email: em, phone: ph, reason: rs, heard: hd, message: ms, consent: true, hp: v(ids.hp) };
   };
   const sendLead = async (data, btn, status) => {
     btn.disabled = true; status.className = 'inq-status'; status.textContent = 'Sending…';
@@ -1079,7 +1103,7 @@
     }
   };
   // clear a field's error as soon as it's fixed
-  document.querySelectorAll('#valForm2 input, #inqForm input').forEach(i => i.addEventListener(i.type === 'checkbox' ? 'change' : 'input', () => {
+  document.querySelectorAll('#valForm2 input, #valForm2 select, #valForm2 textarea, #inqForm input, #inqForm select, #inqForm textarea').forEach(i => i.addEventListener(i.type === 'checkbox' || i.tagName === 'SELECT' ? 'change' : 'input', () => {
     const id = i.getAttribute('aria-describedby') || (i.type === 'checkbox' ? (i.id === 'valConsent' ? 'vErrConsent' : 'errConsent') : '');
     if (id && document.getElementById(id)) { document.getElementById(id).textContent = ''; i.classList.remove('bad'); }
   }));
@@ -1087,7 +1111,7 @@
     e.preventDefault();
     const addr = document.getElementById('valAddr').value.trim(), m = document.getElementById('valMsg');
     if (!addr) { m.textContent = 'Please enter your home address'; document.getElementById('valAddr').focus(); return; }
-    const d = checkContact({ name: 'valName', email: 'valEmail', phone: 'valPhone', consent: 'valConsent', hp: 'valHp', eName: 'vErrName', eEmail: 'vErrEmail', ePhone: 'vErrPhone', eConsent: 'vErrConsent' });
+    const d = checkContact({ name: 'valName', email: 'valEmail', phone: 'valPhone', consent: 'valConsent', hp: 'valHp', eName: 'vErrName', eEmail: 'vErrEmail', ePhone: 'vErrPhone', eConsent: 'vErrConsent', reason: 'valReason', heard: 'valHeard', msg: 'valMsg2', eReason: 'vErrReason', eHeard: 'vErrHeard', eMsg: 'vErrMsg' });
     if (!d) return;
     const ok = await sendLead(Object.assign({ kind: 'valuation', address: addr }, d), document.getElementById('valBtn'), document.getElementById('valStatus'));
     if (ok) document.getElementById('valForm2').innerHTML = '<p class="val__done">Thank you, ' + d.name.split(' ')[0].replace(/[<>&"]/g, '') + '. Ashley will be in touch soon with the value of ' + addr.replace(/[<>&"]/g, '') + '</p>';
@@ -1096,7 +1120,7 @@
   document.querySelectorAll('[data-listing]').forEach(a => a.addEventListener('click', () => { listing = a.closest('article').querySelector('.street').textContent; document.getElementById('inqAddrNote').textContent = 'Inquiring about: ' + listing; }));
   document.getElementById('inqForm').onsubmit = async (e) => {
     e.preventDefault();
-    const d = checkContact({ name: 'inqName', email: 'inqEmail', phone: 'inqPhone', consent: 'inqConsent', hp: 'inqHp', eName: 'errName', eEmail: 'errEmail', ePhone: 'errPhone', eConsent: 'errConsent' });
+    const d = checkContact({ name: 'inqName', email: 'inqEmail', phone: 'inqPhone', consent: 'inqConsent', hp: 'inqHp', eName: 'errName', eEmail: 'errEmail', ePhone: 'errPhone', eConsent: 'errConsent', reason: 'inqReason', heard: 'inqHeard', msg: 'inqMsg', eReason: 'errReason', eHeard: 'errHeard', eMsg: 'errMsg' });
     if (!d) return;
     const st = document.getElementById('inqStatus');
     const ok = await sendLead(Object.assign({ kind: 'early', listing }, d), document.getElementById('inqBtn'), st);

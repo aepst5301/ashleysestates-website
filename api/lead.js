@@ -1,5 +1,5 @@
 // Contact forms on the homepage (free home valuation + early access / listing inquiry).
-//   POST { kind: "valuation" | "early", name, email, phone, address?, listing?, consent, hp? }
+//   POST { kind: "valuation" | "early", name, email, phone, address?, listing?, reason?, heard?, message?, consent, hp? }
 //     emails Ashley through Resend. Nothing is stored.
 // Settings (Vercel env): RESEND_API_KEY (required), SHARE_TO (default a.epstein@casa-blanca.com),
 //   SHARE_FROM (default "ashleysestates.com <forms@ashleysestates.com>"). Same settings as coop-share.js.
@@ -27,6 +27,8 @@ module.exports = async function handler(req, res) {
   const kind = b.kind === 'valuation' ? 'valuation' : 'early';
   const name = clean(b.name, 100), email = clean(b.email, 200).toLowerCase(), phone = clean(b.phone, 40);
   const address = clean(b.address, 200), listing = clean(b.listing, 200);
+  const reason = clean(b.reason, 80), heard = clean(b.heard, 80);
+  const message = String(b.message == null ? '' : b.message).replace(/\r\n?/g, '\n').trim().slice(0, 2000);
   if (!name || !EMAIL_RE.test(email) || phone.replace(/\D/g, '').length < 10) return res.status(400).json({ ok: false, error: 'invalid' });
   if (kind === 'valuation' && !address) return res.status(400).json({ ok: false, error: 'no-address' });
   if (!b.consent) return res.status(400).json({ ok: false, error: 'no-consent' });
@@ -43,7 +45,7 @@ module.exports = async function handler(req, res) {
 <p style="margin:0 0 6px;color:#666;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px">ashleysestates.com · ${esc(label)}</p>
 <p style="margin:0 0 14px;font-size:22px;line-height:1.25"><b>${esc(name)}</b></p>
 <table cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;margin:0 0 18px">
-${address ? row('Home', esc(address)) : ''}${listing ? row('Listing', esc(listing)) : ''}${row('Phone', `<a href="tel:${esc(tel)}">${esc(phone)}</a>`)}${row('Email', `<a href="mailto:${esc(email)}">${esc(email)}</a>`)}${row('Consent', 'Agreed to be contacted by call, email and text')}${row('Received', when + ' ET')}</table>
+${address ? row('Home', esc(address)) : ''}${listing ? row('Listing', esc(listing)) : ''}${reason ? row('Reason', esc(reason)) : ''}${heard ? row('Heard via', esc(heard)) : ''}${message ? row('Message', esc(message).replace(/\n/g, '<br>')) : ''}${row('Phone', `<a href="tel:${esc(tel)}">${esc(phone)}</a>`)}${row('Email', `<a href="mailto:${esc(email)}">${esc(email)}</a>`)}${row('Consent', 'Agreed to be contacted by call, email and text')}${row('Received', when + ' ET')}</table>
 <p style="margin:0;color:#666;font-size:13px">Reply to this email to answer ${esc(name)} directly.</p></div>`;
   try {
     const r = await fetch('https://api.resend.com/emails', {
