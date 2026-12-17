@@ -84,7 +84,7 @@
         ["REBNY financial statement", "Assets, liabilities, income and expenses, with your debt to income and post-closing liquidity worked out", "", ["/financial-statement", "Fill out the financial statement"]],
         ["Buyer bio for the board", "A short letter on who you are, so the board sees a responsible, easy approval", "", ["/buyer-bio", "See sample bios and write yours"]],
         ["Pre-approval letter", "From your lender, showing you're cleared to finance", "If financing", ["/partners#lenders", "Meet Ashley's lenders"]],
-        ["Proof of funds", "A recent bank or brokerage statement covering the down payment and closing costs", "", ["mailto:a.epstein@casa-blanca.com?subject=Proof%20of%20funds", "Email it to Ashley as a PDF"]],
+        ["Proof of funds", "A recent bank or brokerage statement covering the down payment and closing costs", "", ["@mail", ""]],
         ["Extra documents", "Credit report, recent pay stubs and the last two years of tax returns", "If requested"]
       ]
     },
@@ -95,12 +95,19 @@
       list: [
         ["Submit Offer Form", "Your offer, financing and a one-page financial summary, all in one place", "", ["/offer-form", "Fill out the offer form"]],
         ["Pre-approval letter", "From your lender, showing you're cleared to finance", "If financing", ["/partners#lenders", "Meet Ashley's lenders"]],
-        ["Proof of funds", "A recent bank or brokerage statement covering the down payment and closing costs", "", ["mailto:a.epstein@casa-blanca.com?subject=Proof%20of%20funds", "Email it to Ashley as a PDF"]],
+        ["Proof of funds", "A recent bank or brokerage statement covering the down payment and closing costs", "", ["@mail", ""]],
         ["Extra documents", "Credit report, recent pay stubs and the last two years of tax returns", "If requested"]
       ]
     }
   };
   var reqBody = $("reqBody");
+  var MAIL = "a.epstein@casa-blanca.com";
+  if (reqBody) reqBody.addEventListener("click", function(e){
+    var b = e.target.closest(".req__copy"); if (!b) return;
+    var done = function(){ var em = b.querySelector("em"); em.textContent = "Copied"; b.classList.add("is-done"); setTimeout(function(){ em.textContent = "Copy"; b.classList.remove("is-done"); }, 1800); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(b.dataset.copy).then(done, function(){});
+    else { var t = document.createElement("textarea"); t.value = b.dataset.copy; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch(x){} t.remove(); }
+  });
   if (reqBody) {
     var paintReq = function(v){
       var R = REQ[v];
@@ -108,7 +115,8 @@
         '<h3 class="req__t">' + R.t + '</h3><p class="req__lede">' + esc(R.lede) + '</p>' +
         '<div class="req__facts">' + R.facts.map(function(f){ return '<div><b class="num">' + f[0] + '</b><span>' + f[1] + '</span><small>' + esc(f[2]) + '</small></div>'; }).join("") + '</div>' +
         '<ol class="req__list">' + R.list.map(function(l){ var L = l[3]; return '<li' + (l[2] === "If requested" ? ' class="opt"' : '') + '><b>' + esc(l[0]) + '</b>' + (l[2] ? '<span class="tag">' + l[2] + '</span>' : '<span></span>') + '<p>' + esc(l[1]) + '</p>' +
-          (L ? '<a class="req__act" href="' + esc(L[0]) + '">' + esc(L[1]) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' : '') + '</li>'; }).join("") + '</ol>';
+          (L && L[0] === "@mail" ? '<div class="req__mail"><span>Send the PDF to</span><button type="button" class="req__copy" data-copy="' + MAIL + '">' + MAIL + '<em>Copy</em></button><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=' + MAIL + '&amp;su=Proof%20of%20funds" target="_blank" rel="noopener">Open in Gmail</a></div>' : '') +
+          (L && L[0] !== "@mail" ? '<a class="req__act" href="' + esc(L[0]) + '">' + esc(L[1]) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' : '') + '</li>'; }).join("") + '</ol>';
       $("reqCap").textContent = R.cap;
       [].forEach.call(document.querySelectorAll(".req__pic img"), function(im){ im.classList.toggle("on", im.dataset.v === v); });
     };
