@@ -29,11 +29,21 @@
   </div>
 </nav>
 <div class="menu" id="menu" aria-hidden="true">
-  <button class="menu__close" id="menuClose" aria-label="Close menu">&times;</button>
-  <a href="/">Home</a>
-  ${LINKS.map(([k, h, t]) => `<a href="${h}"${cur(k)}>${t}</a>`).join('')}
-  <a href="${TEL}">${PHONE}</a>
-  <a href="/#connect">Contact</a>
+  <button class="menu__close" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <nav class="menu__links" aria-label="Menu">
+    <a href="/">Home</a>
+    ${LINKS.map(([k, h, t]) => `<a href="${h}"${cur(k)}>${t}</a>`).join('')}
+    <a href="/#connect">Contact</a>
+  </nav>
+  <div class="menu__info">
+    <p class="menu__lbl">Contact</p>
+    <a class="menu__small" href="${TEL}">${PHONE}</a>
+    <a class="menu__small" href="mailto:${EMAIL}">${EMAIL}</a>
+    <p class="menu__lbl">Office</p>
+    <p class="menu__addr">10 Hubert Street,<br>New York, NY 10013</p>
+    <p class="menu__lbl">Follow Me</p>
+    <a class="menu__social" href="https://www.instagram.com/ashleysestates/" target="_blank" rel="noopener" aria-label="Instagram @ashleysestates (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg></a>
+  </div>
 </div>`);
 
   const ig = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#000"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.4.1 4.1s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg>';

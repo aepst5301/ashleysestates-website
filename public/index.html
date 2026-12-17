@@ -63,10 +63,21 @@
   .nav.solid { background:#fff; height:90px; box-shadow:0 1px 0 var(--line); }
   .nav.solid .nav__logo img { filter:none; }
   .nav.solid ul a, .nav.solid .nav__burger { color:#000; }
-  .menu { position:fixed; inset:0; z-index:60; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; opacity:0; pointer-events:none; transition:opacity .3s; }
+  /* Phone menu: left-aligned serif list, then Contact / Office / Follow Me in small type */
+  .menu { position:fixed; inset:0; z-index:60; background:#fff; display:block; overflow-y:auto; overscroll-behavior:contain; padding:96px 28px 56px; text-align:left; opacity:0; pointer-events:none; transition:opacity .3s; --ox:#5e1621; }
   .menu.open { opacity:1; pointer-events:auto; }
-  .menu a { font:400 28px/1.2 var(--serif); text-transform:uppercase; }
-  .menu__close { position:absolute; top:24px; right:20px; width:44px; height:44px; border:0; background:none; font-size:30px; cursor:pointer; }
+  .menu::after { content:""; position:fixed; right:-60px; bottom:40px; width:340px; height:160px; background:url(/assets/ashleys-estates-logo.png) no-repeat center/contain; opacity:.05; pointer-events:none; }
+  .menu__close { position:absolute; top:28px; right:18px; width:44px; height:44px; display:grid; place-items:center; border:0; background:none; color:var(--ox); cursor:pointer; }
+  .menu__links { display:flex; flex-direction:column; align-items:flex-start; gap:0; }
+  .menu .menu__links a { display:block; padding:8px 0; font:400 min(27px,6.2vw)/1.25 var(--serif); white-space:nowrap; text-transform:none; letter-spacing:0; color:var(--ox); }
+  .menu .menu__links a[aria-current="page"] { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; }
+  .menu__info { position:relative; z-index:1; margin-top:44px; }
+  .menu__lbl { margin:34px 0 14px; font:500 13px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--ox); }
+  .menu__info .menu__lbl:first-child { margin-top:0; }
+  .menu .menu__small { display:table; margin-bottom:6px; font:300 15px/1.4 var(--sans); text-transform:none; color:var(--ox); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+  .menu__addr { margin:0; font:300 15px/1.6 var(--sans); color:var(--ox); }
+  .menu .menu__social { width:50px; height:50px; border-radius:50%; display:grid; place-items:center; background:#d9c3b4; color:#fff; transition:background .2s; }
+  .menu .menu__social:hover { background:var(--ox); }
 
   /* Hero */
   .hero { position:relative; height:100vh; min-height:640px; display:flex; align-items:center; justify-content:center; text-align:center; color:#fff; overflow:hidden; }
@@ -740,18 +751,29 @@
   </div>
 </nav>
 <div class="menu" id="menu" aria-hidden="true">
-  <button class="menu__close" id="menuClose" aria-label="Close menu">&times;</button>
-  <a href="#about">Meet Ashley</a>
-  <a href="#testimonials">Client Testimonials</a>
-  <a href="#deals">Closed Transactions</a>
-  <a href="/timeline">Purchasing Timeline</a>
-  <a href="/requirements">Buying Requirements</a>
-  <a href="/monthly-payment">Monthly Payment Calculator</a>
-  <a href="/closing-costs">Closing Cost Calculator</a>
-  <a href="/partners">Referred Partners</a>
-  <a href="#media">In the News</a>
-  <a href="tel:+15165785996">(516) 578-5996</a>
-  <a href="#connect">Contact</a>
+  <button class="menu__close" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <nav class="menu__links" aria-label="Menu">
+    <a href="#top">Home</a>
+    <a href="#about">Meet Ashley</a>
+    <a href="#testimonials">Client Testimonials</a>
+    <a href="#deals">Closed Transactions</a>
+    <a href="/timeline">Purchasing Timeline</a>
+    <a href="/requirements">Buying Requirements</a>
+    <a href="/monthly-payment">Monthly Payment Calculator</a>
+    <a href="/closing-costs">Closing Cost Calculator</a>
+    <a href="/partners">Referred Partners</a>
+    <a href="#media">In the News</a>
+    <a href="#connect">Contact</a>
+  </nav>
+  <div class="menu__info">
+    <p class="menu__lbl">Contact</p>
+    <a class="menu__small" href="tel:+15165785996">(516) 578-5996</a>
+    <a class="menu__small" href="mailto:a.epstein@casa-blanca.com">a.epstein@casa-blanca.com</a>
+    <p class="menu__lbl">Office</p>
+    <p class="menu__addr">10 Hubert Street,<br>New York, NY 10013</p>
+    <p class="menu__lbl">Follow Me</p>
+    <a class="menu__social" href="https://www.instagram.com/ashleysestates/" target="_blank" rel="noopener" aria-label="Instagram @ashleysestates (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg></a>
+  </div>
 </div>
 
 <!-- HERO -->
