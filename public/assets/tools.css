@@ -43,20 +43,21 @@ p { text-wrap:pretty; }
 @media (max-width:1400px) { .nav ul a { padding:14px 5px; font-size:11px; } .nav ul .nav__call a { padding-left:10px; } .nav__logo img { width:160px; } }
 @media (max-width:1260px) { .nav ul { display:none; } .nav__burger { display:grid; place-items:center; } }
 /* Phone menu: left-aligned serif list, then Contact / Office / Follow Me in small type */
-.menu { position:fixed; inset:0; z-index:60; background:#fff; display:block; overflow-y:auto; overscroll-behavior:contain; padding:96px 28px 56px; text-align:left; opacity:0; pointer-events:none; transition:opacity .3s; --ox:#5e1621; }
+.menu { position:fixed; inset:0; z-index:60; background:#fff; display:block; overflow-y:auto; overscroll-behavior:contain; padding:76px 28px 40px; text-align:left; opacity:0; pointer-events:none; transition:opacity .3s; --ox:#5e1621; }
 .menu.open { opacity:1; pointer-events:auto; }
 .menu::after { content:""; position:fixed; right:-60px; bottom:40px; width:340px; height:160px; background:url(/assets/ashleys-estates-logo.png) no-repeat center/contain; opacity:.05; pointer-events:none; }
-.menu__close { position:absolute; top:28px; right:18px; width:44px; height:44px; display:grid; place-items:center; border:0; background:none; color:var(--ox); cursor:pointer; }
+.menu__close { position:absolute; top:18px; right:18px; width:44px; height:44px; display:grid; place-items:center; border:0; background:none; color:var(--ox); cursor:pointer; }
 .menu__links { display:flex; flex-direction:column; align-items:flex-start; gap:0; }
-.menu .menu__links a { display:block; padding:8px 0; font:400 min(27px,6.2vw)/1.25 var(--serif); white-space:nowrap; text-transform:none; letter-spacing:0; color:var(--ox); }
+.menu .menu__links a { display:block; padding:6px 0; font:400 min(27px,6.2vw)/1.25 var(--serif); white-space:nowrap; text-transform:none; letter-spacing:0; color:var(--ox); }
 .menu .menu__links a[aria-current="page"] { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; }
-.menu__info { position:relative; z-index:1; margin-top:44px; }
-.menu__lbl { margin:34px 0 14px; font:500 13px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--ox); }
+.menu__info { position:relative; z-index:1; margin-top:28px; }
+.menu__lbl { margin:24px 0 12px; font:500 13px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--ox); }
 .menu__info .menu__lbl:first-child { margin-top:0; }
 .menu .menu__small { display:table; margin-bottom:6px; font:300 15px/1.4 var(--sans); text-transform:none; color:var(--ox); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
 .menu__addr { margin:0; font:300 15px/1.6 var(--sans); color:var(--ox); }
 .menu .menu__social { width:50px; height:50px; border-radius:50%; display:grid; place-items:center; background:#d9c3b4; color:#fff; transition:background .2s; }
 .menu .menu__social:hover { background:var(--ox); }
+@media (max-height:700px) { .menu { padding-top:64px; } .menu .menu__links a { padding:4px 0; font-size:min(24px,6vw); } .menu__info { margin-top:20px; } .menu__lbl { margin:18px 0 10px; } }
 
 /* Page header */
 .tool-hero { padding:72px var(--gutter) 40px; max-width:1180px; margin:0 auto; }

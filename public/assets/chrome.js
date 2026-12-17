@@ -31,16 +31,12 @@
 <div class="menu" id="menu" aria-hidden="true">
   <button class="menu__close" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   <nav class="menu__links" aria-label="Menu">
-    <a href="/">Home</a>
     ${LINKS.map(([k, h, t]) => `<a href="${h}"${cur(k)}>${t}</a>`).join('')}
-    <a href="/#connect">Contact</a>
   </nav>
   <div class="menu__info">
     <p class="menu__lbl">Contact</p>
     <a class="menu__small" href="${TEL}">${PHONE}</a>
     <a class="menu__small" href="mailto:${EMAIL}">${EMAIL}</a>
-    <p class="menu__lbl">Office</p>
-    <p class="menu__addr">10 Hubert Street,<br>New York, NY 10013</p>
     <p class="menu__lbl">Follow Me</p>
     <a class="menu__social" href="https://www.instagram.com/ashleysestates/" target="_blank" rel="noopener" aria-label="Instagram @ashleysestates (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg></a>
   </div>
