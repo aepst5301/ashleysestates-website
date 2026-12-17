@@ -18,7 +18,7 @@
   document.body.insertAdjacentHTML('afterbegin', `
 <nav class="nav" aria-label="Main">
   <div class="nav__in">
-    <a class="nav__logo" href="/" aria-label="Ashley Epstein, Casa Blanca, home"><img src="${BASE}/assets/casa-blanca.png" alt="Casa Blanca" width="1280" height="135"></a>
+    <a class="nav__logo" href="/" aria-label="Ashley's Estates, home"><img src="${BASE}/assets/ashleys-estates-logo.png" alt="Ashley's Estates" width="1370" height="639"></a>
     <ul>${items}</ul>
     <button class="nav__burger" id="burger" aria-label="Open menu"><svg width="28" height="18" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1h28M0 9h28M0 17h28"/></svg></button>
   </div>

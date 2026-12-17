@@ -53,7 +53,8 @@
   /* Nav */
   .nav { position:fixed; inset:0 0 auto 0; z-index:50; height:120px; display:flex; align-items:center; transition:background .35s, height .35s, box-shadow .35s; }
   .nav__in { width:100%; padding:0 var(--gutter); display:flex; align-items:center; justify-content:space-between; gap:24px; }
-  .nav__logo img { width:268px; height:auto; filter:brightness(0) invert(1); transition:filter .35s; }
+  .nav__logo img { display:block; width:auto; height:88px; filter:brightness(0) invert(1); transition:filter .35s, height .35s; }
+  .nav.solid .nav__logo img { height:66px; }
   .nav ul { display:flex; list-style:none; }
   .nav ul a { display:block; padding:21px 15px; color:#fff; font-size:16px; line-height:18px; text-transform:uppercase; transition:color .35s, opacity .2s; }
   .nav ul a:hover { opacity:.65; }
@@ -398,7 +399,7 @@
     :root { --gutter:16px; }
     .h2 { font-size:32px; }
     .nav { height:80px; } .nav.solid { height:70px; }
-    .nav__logo img { width:190px; }
+    .nav__logo img { width:auto; height:58px; } .nav.solid .nav__logo img { height:52px; }
     .hero__btns { flex-direction:column; width:100%; gap:12px; } .hero__btns .btn { width:100%; min-width:0; }
     .intro { padding:60px 16px 36px; }
     .cards { padding:0 16px 60px; } .cards__row { grid-template-columns:1fr; gap:16px; }
@@ -498,6 +499,11 @@
   .dlink { display:inline-block; margin-top:8px; font:600 11px/1 var(--sans); letter-spacing:.04em; color:var(--ox); border-bottom:1px solid rgba(94,22,33,.35); padding-bottom:2px; }
   .dlink:hover { border-color:var(--ox); }
   .deals__note { margin-top:14px; font-size:12px; color:var(--sky-mid); }
+  .se-src { display:inline-flex; align-items:center; gap:7px; margin-top:16px; padding:6px 10px 6px 6px; border-radius:8px; font-size:13px; font-weight:500; color:var(--text); text-decoration:none; transition:background .2s; }
+  .se-src img { width:18px; height:18px; filter:brightness(0); opacity:.85; }
+  .se-src .se-ext { font-size:12px; opacity:.6; }
+  .se-src:hover, .se-src:focus-visible { background:rgba(0,0,0,.05); }
+  .se-src:hover .se-txt { text-decoration:underline; text-underline-offset:3px; }
   @media (max-width:900px) {
     .deals { padding:64px 16px 40px; }
     .dstats { grid-template-columns:repeat(4,1fr); width:100%; }
@@ -607,7 +613,7 @@
 <!-- NAV -->
 <nav class="nav" id="nav">
   <div class="nav__in">
-    <a class="nav__logo" href="#top" aria-label="Casa Blanca, home"><img src="/assets/casa-blanca.png" alt="Casa Blanca" width="1280" height="135"></a>
+    <a class="nav__logo" href="#top" aria-label="Ashley's Estates, home"><img src="/assets/ashleys-estates-logo.png" alt="Ashley's Estates" width="1370" height="639"></a>
     <ul>
       <li><a href="#properties">Featured Properties</a></li>
       <li><a href="/coop">Co-op Checklist</a></li>
@@ -658,7 +664,7 @@
       <div class="dlegend"><span><i style="background:#a9cbe4"></i>Accepted</span><span><i style="background:#5f8fb8"></i>In contract</span><span><i style="background:#5e1621"></i>Closed</span></div>
     </div>
   </div>
-  <p class="deals__note">Closed deals are verified by recorded closings on StreetEasy.</p>
+  <a class="se-src" href="https://streeteasy.com/profile/953174-ashley-epstein?tab_profile=past_deals" target="_blank" rel="noopener" aria-label="Official record: Ashley Epstein's past deals verified on StreetEasy (opens in a new tab)"><img src="assets/icon-streeteasy.png" alt="" width="18" height="18"><span class="se-txt">Verified on StreetEasy</span><span class="se-ext" aria-hidden="true">&#8599;</span></a>
 </section>
 
 <!-- MEET -->
