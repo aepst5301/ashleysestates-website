@@ -53,8 +53,7 @@
   /* Nav */
   .nav { position:fixed; inset:0 0 auto 0; z-index:50; height:120px; display:flex; align-items:center; transition:background .35s, height .35s, box-shadow .35s; }
   .nav__in { width:100%; padding:0 var(--gutter); display:flex; align-items:center; justify-content:space-between; gap:24px; }
-  .nav__logo img { display:block; width:auto; height:88px; filter:brightness(0) invert(1); transition:filter .35s, height .35s; }
-  .nav.solid .nav__logo img { height:66px; }
+  .nav__logo img { width:268px; height:auto; filter:brightness(0) invert(1); transition:filter .35s; }
   .nav ul { display:flex; list-style:none; }
   .nav ul a { display:block; padding:21px 15px; color:#fff; font-size:16px; line-height:18px; text-transform:uppercase; transition:color .35s, opacity .2s; }
   .nav ul a:hover { opacity:.65; }
@@ -73,9 +72,9 @@
   @keyframes slowzoom { from { transform:scale(1); } to { transform:scale(1.08); } }
   .hero__content { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; padding:0 20px; }
   .hero__logo { margin:0; line-height:0; animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both .2s; }
-  .hero__logo img { width:250px; max-width:55vw; height:auto; filter:drop-shadow(0 2px 14px rgba(0,0,0,.35)); }
+  .hero__logo img { display:block; width:440px; max-width:78vw; height:auto; filter:brightness(0) invert(1) drop-shadow(0 2px 14px rgba(0,0,0,.35)); }
   @keyframes rise { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
-  .hero__sub { margin-top:18px; font-size:16px; animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both .5s; }
+  .hero__sub { margin-top:26px; font-size:16px; animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both .5s; }
   .hero__btns { margin-top:40px; display:flex; gap:20px; animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both .8s; }
 
   .fair { padding:24px 20px; text-align:center; font-size:14px; }
@@ -399,7 +398,7 @@
     :root { --gutter:16px; }
     .h2 { font-size:32px; }
     .nav { height:80px; } .nav.solid { height:70px; }
-    .nav__logo img { width:auto; height:58px; } .nav.solid .nav__logo img { height:52px; }
+    .nav__logo img { width:190px; }
     .hero__btns { flex-direction:column; width:100%; gap:12px; } .hero__btns .btn { width:100%; min-width:0; }
     .intro { padding:60px 16px 36px; }
     .cards { padding:0 16px 60px; } .cards__row { grid-template-columns:1fr; gap:16px; }
@@ -615,7 +614,7 @@
 <!-- NAV -->
 <nav class="nav" id="nav">
   <div class="nav__in">
-    <a class="nav__logo" href="#top" aria-label="Ashley's Estates, home"><img src="/assets/ashleys-estates-logo.png" alt="Ashley's Estates" width="1370" height="639"></a>
+    <a class="nav__logo" href="#top" aria-label="Casa Blanca, home"><img src="/assets/casa-blanca.png" alt="Casa Blanca" width="1280" height="135"></a>
     <ul>
       <li><a href="#deals">Deal History</a></li>
       <li><a href="/coop">Co-op Checklist</a></li>
@@ -639,7 +638,7 @@
 <section class="hero shade" id="top">
   <div class="hero__media ph ph--dark" data-label="Hero photo or video"></div>
   <div class="hero__content">
-    <h1 class="hero__logo"><span class="hero__mono" aria-label="Ashley Epstein">AE</span></h1>
+    <h1 class="hero__logo"><img src="/assets/ashleys-estates-logo.png" alt="Ashley's Estates" width="1370" height="639"></h1>
     <p class="hero__sub">Ashley Epstein</p>
     <div class="hero__btns">
       <a class="btn btn--light" href="#connect">Looking to buy?</a>
