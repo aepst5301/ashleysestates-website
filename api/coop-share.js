@@ -5,9 +5,9 @@
 //     emails Ashley through Resend with the filled PDF + Excel copy attached. Nothing is stored.
 //   GET -> 404 (no saved links on this site)
 // Settings (Vercel env): RESEND_API_KEY (required), SHARE_TO (default a.epstein@casa-blanca.com),
-//   SHARE_FROM (default "ashleysestates.com <forms@ashleysestates.com>").
+//   SHARE_FROM (default "ashleysestates.com <onboarding@resend.dev>": Resend's shared sender, no DNS needed; it can only deliver to the Resend account owner, a.epstein@casa-blanca.com).
 const TO = () => (process.env.SHARE_TO || 'a.epstein@casa-blanca.com').trim();
-const FROM = () => (process.env.SHARE_FROM || 'ashleysestates.com <forms@ashleysestates.com>').trim();
+const FROM = () => (process.env.SHARE_FROM || 'ashleysestates.com <onboarding@resend.dev>').trim();
 const MAX_DATA = 1_500_000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

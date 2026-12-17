@@ -2,9 +2,9 @@
 //   POST { kind: "valuation" | "early", name, email, phone, address?, listing?, reason?, heard?, message?, consent, hp? }
 //     emails Ashley through Resend. Nothing is stored.
 // Settings (Vercel env): RESEND_API_KEY (required), SHARE_TO (default a.epstein@casa-blanca.com),
-//   SHARE_FROM (default "ashleysestates.com <forms@ashleysestates.com>"). Same settings as coop-share.js.
+//   SHARE_FROM (default "ashleysestates.com <onboarding@resend.dev>": Resend's shared sender, no DNS needed; it can only deliver to the Resend account owner, a.epstein@casa-blanca.com). Same settings as coop-share.js.
 const TO = () => (process.env.SHARE_TO || 'a.epstein@casa-blanca.com').trim();
-const FROM = () => (process.env.SHARE_FROM || 'ashleysestates.com <forms@ashleysestates.com>').trim();
+const FROM = () => (process.env.SHARE_FROM || 'ashleysestates.com <onboarding@resend.dev>').trim();
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // per-instance limiter: 6 sends per visitor per hour
