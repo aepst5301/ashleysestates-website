@@ -409,7 +409,9 @@
   .work__text p + p { margin-top:14px; }
   /* even edges without gappy word spacing: justify + gentle hyphenation, last line stays centered */
   .work__text p { text-align:justify; text-align-last:center; -webkit-hyphens:auto; hyphens:auto; hyphenate-limit-chars:7 3 3; text-wrap:pretty; }
-  @media (max-width:768px) { .work__text p { text-align:left; text-align-last:left; } }
+  @media (max-width:768px) { .work__text p { text-align:center; text-align-last:center; -webkit-hyphens:manual; hyphens:manual; text-wrap:balance; } }
+  .work__sub span { white-space:nowrap; }
+  @media (max-width:768px) { .work__sub { font-size:11.5px; letter-spacing:.14em; text-wrap:balance; } .work__sub span { display:block; } .work__sub span + span { margin-top:4px; } }
   .work__text p.work__close { font:400 26px/1.35 var(--serif); text-align:center; text-align-last:center; -webkit-hyphens:manual; hyphens:manual; margin-top:24px; text-wrap:balance; }
   @media (max-width:768px) { .work__text p.work__close { font-size:21px; } } /* phones: too narrow to justify without wide gaps */
 
@@ -494,7 +496,6 @@
     .hoods { padding:64px 16px; } .hoods__row { grid-template-columns:1fr; gap:12px; } .hood h3 { font-size:32px; } .hood span { opacity:1; transform:none; }
     .early { grid-template-columns:1fr; padding:64px 16px; gap:40px; }
     .work { padding:110px 16px; }
-    .work__text p { text-align:center; -webkit-hyphens:manual; hyphens:manual; }
     .foot__info { grid-template-columns:1fr; } .foot__nav, .socials { justify-content:flex-start; }
     .foot__legal, .foot__copy { flex-direction:column; align-items:flex-start; }
     .btn { min-width:0; }
@@ -953,7 +954,7 @@
   <div class="parallax ph ph--dark" data-label="Background photo"></div>
   <div class="work__c reveal">
     <h2 class="h2">Work With Ashley</h2>
-    <p class="work__sub">Your Goals. Your Next Move. My Priority.</p>
+    <p class="work__sub"><span>Your Goals.</span> <span>Your Next Move.</span> <span>My Priority.</span></p>
     <div class="work__text">
       <p>Whether buying or selling, Ashley provides personalized guidance, expert market knowledge, and strong negotiation skills to make your real estate experience seamless from start to finish.</p>
       <p>With a commitment to relationships, results, and exceptional service, Ashley is dedicated to helping you make your next move with confidence.</p>
