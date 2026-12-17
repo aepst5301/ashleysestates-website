@@ -314,7 +314,7 @@
     { cat:"Attorneys", name:"Romer Debbas LLP", title:"Real Estate Attorneys" },
     { cat:"Lenders", name:"Christopher D. Ruddle", company:"Chase", title:"Sr. Home Lending Advisor II · NMLS #602271", phone:"(917) 682-4878", email:"christopher.d.ruddle@chase.com" },
     { cat:"Lenders", name:"Brian McNamara", company:"Wells Fargo", title:"Home Mortgage Consultant", phone:"(646) 306-3037", email:"brian.p.mcnamara@wellsfargo.com" },
-    { cat:"Lenders", name:"Brian Scott Cohen", company:"Origin Point", title:"SVP of Mortgage Lending · NMLS #410025", phone:"(646) 584-8009", email:"brianscottcohen@grarate.com" },
+    { cat:"Lenders", name:"Brian Scott Cohen", company:"Origin Point", title:"SVP of Mortgage Lending · NMLS #410025", phone:"(646) 584-8009", email:"brianscottcohen@originpoint.com", web:"https://www.originpoint.com/bsc/home" },
     { cat:"Lenders", name:"Ron Riemer", company:"Citibank", title:"AVP, Sr. Home Lending Officer · NMLS #33210", phone:"(212) 300-3739", email:"ron.riemer@citi.com" }
   ];
   var CAT_ORDER = ["Attorneys", "Lenders", "Finance", "Legal", "Title", "Inspections", "Insurance", "Design", "Home Improvement", "Moving", "Marketing"];
