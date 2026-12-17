@@ -31,3 +31,8 @@ create index if not exists leads_ts_idx on public.leads (ts);
 
 alter table public.events enable row level security;
 alter table public.leads  enable row level security;
+
+-- Newer Supabase projects don't open new tables to the server key automatically: allow it here.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.events, public.leads to service_role;
+grant usage, select on all sequences in schema public to service_role;
