@@ -310,12 +310,12 @@
   // { cat: "Finance", name: "", company: "", title: "", phone: "212-555-0100", email: "", web: "https://...", photo: "assets/partners/name.jpg" }
   var PARTNERS = [
     { cat:"Attorneys", name:"Wexler & Kaufman PLLC", title:"Real Estate Attorneys · Marc Kaufman", phone:"(516) 242-2404", email:"info@wlklegal.com", web:"https://wlklegal.com" },
-    { cat:"Attorneys", name:"Weidenbaum & Harari LLP", title:"Real Estate Attorneys · Barry Weidenbaum", phone:"(212) 832-7400" },
-    { cat:"Attorneys", name:"Romer Debbas LLP", title:"Real Estate Attorneys" },
-    { cat:"Lenders", name:"Christopher D. Ruddle", company:"Chase", title:"Sr. Home Lending Advisor II · NMLS #602271", phone:"(917) 682-4878", email:"christopher.d.ruddle@chase.com" },
-    { cat:"Lenders", name:"Brian McNamara", company:"Wells Fargo", title:"Home Mortgage Consultant", phone:"(646) 306-3037", email:"brian.p.mcnamara@wellsfargo.com" },
+    { cat:"Attorneys", name:"Weidenbaum & Harari LLP", title:"Real Estate Attorneys · Barry Weidenbaum", phone:"(212) 832-7400", email:"bjw@whfirm.com", web:"https://whfirm.com" },
+    { cat:"Attorneys", name:"Romer Debbas LLP", title:"Real Estate Attorneys", phone:"(212) 888-3100", email:"MRomer@romerdebbas.com", web:"https://romerdebbas.com" },
+    { cat:"Lenders", name:"Christopher D. Ruddle", company:"Chase", title:"Sr. Home Lending Advisor II · NMLS #602271", phone:"(917) 682-4878", email:"christopher.d.ruddle@chase.com", web:"https://homelendingadvisor.chase.com/ny/new-york/1290-avenue-of-the-americas-hla-602271" },
+    { cat:"Lenders", name:"Brian McNamara", company:"Wells Fargo", title:"Home Mortgage Consultant", phone:"(646) 306-3037", email:"brian.p.mcnamara@wellsfargo.com", web:"https://homeloans.wellsfargo.com/mortgage/ny/new-york/brian-p-mcnamara" },
     { cat:"Lenders", name:"Brian Scott Cohen", company:"Origin Point", title:"SVP of Mortgage Lending · NMLS #410025", phone:"(646) 584-8009", email:"brianscottcohen@originpoint.com", web:"https://www.originpoint.com/bsc/home" },
-    { cat:"Lenders", name:"Ron Riemer", company:"Citibank", title:"AVP, Sr. Home Lending Officer · NMLS #33210", phone:"(212) 300-3739", email:"ron.riemer@citi.com" }
+    { cat:"Lenders", name:"Ron Riemer", company:"Citibank", title:"AVP, Sr. Home Lending Officer · NMLS #33210", phone:"(212) 300-3739", email:"ron.riemer@citi.com", web:"https://www.citi.com/mortgage/lo-profile?nmlsid=33210" }
   ];
   var CAT_ORDER = ["Attorneys", "Lenders", "Finance", "Legal", "Title", "Inspections", "Insurance", "Design", "Home Improvement", "Moving", "Marketing"];
   var band = $("partnersBand");
@@ -331,7 +331,7 @@
     var initials = function(n){ return String(n || "").split(/\s+/).filter(function(w){ return /^[A-Za-z]/.test(w) && !/^(P?LLC|LLP|PC|PLLC)$/i.test(w); }).map(function(w){ return w[0]; }).filter(function(c, i, a){ return i === 0 || i === a.length - 1; }).join("").toUpperCase(); };
     var card = function(p){
       var tel = String(p.phone || "").replace(/[^0-9+]/g, "");
-      var host = p.web ? String(p.web).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : "";
+      var host = p.web ? String(p.web).replace(/^https?:\/\/(www\.)?/, "").replace(/[\/?#].*$/, "") : "";
       return '<article class="pt" data-cat="' + esc(p.cat) + '">' +
         '<div class="pt__ph">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="" width="112" height="112" loading="lazy">' : esc(initials(p.name))) + '</div>' +
         '<span class="pt__cat">' + esc(p.cat) + '</span><h3 class="pt__n">' + esc(p.name) + '</h3>' +
