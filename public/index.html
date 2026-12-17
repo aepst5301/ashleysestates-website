@@ -879,6 +879,48 @@
 
   // Forms open the visitor's email app, addressed to Ashley (no server needed)
   const mail = (subject, body) => { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); };
+  // NYC address suggestions as you type (NYC Planning GeoSearch: free, no key, five boroughs only)
+  (() => {
+    const inp = document.getElementById('valAddr'), form = document.getElementById('valForm');
+    inp.setAttribute('autocomplete', 'off'); inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list'); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', 'addrList');
+    const list = document.createElement('ul'); list.className = 'addr-list'; list.id = 'addrList'; list.setAttribute('role', 'listbox'); list.hidden = true; form.appendChild(list);
+    const title = t => t.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()).replace(/\b(\d+)(St|Nd|Rd|Th)\b/g, (m, n, x) => n + x.toLowerCase());
+    let items = [], sel = -1, timer = 0, seq = 0, ctrl = null;
+    const close = () => { list.hidden = true; inp.setAttribute('aria-expanded', 'false'); sel = -1; };
+    const pick = i => { const it = items[i]; if (!it) return; inp.value = it.full; close(); inp.focus(); };
+    const draw = () => {
+      if (!items.length) { close(); return; }
+      list.innerHTML = items.map((it, i) => `<li role="option" id="addr${i}" aria-selected="${i === sel}"><b>${it.line}</b><span>${it.area}</span></li>`).join('');
+      list.hidden = false; inp.setAttribute('aria-expanded', 'true');
+      if (sel >= 0) inp.setAttribute('aria-activedescendant', 'addr' + sel); else inp.removeAttribute('aria-activedescendant');
+    };
+    const BORO = { Manhattan: 'New York', 'Staten Island': 'Staten Island', Bronx: 'Bronx', Brooklyn: 'Brooklyn', Queens: 'Queens' };
+    const run = async q => {
+      const my = ++seq; if (ctrl) ctrl.abort(); ctrl = new AbortController();
+      try {
+        const r = await fetch('https://geosearch.planninglabs.nyc/v2/autocomplete?text=' + encodeURIComponent(q), { signal: ctrl.signal });
+        const j = await r.json(); if (my !== seq) return;
+        const seen = new Set();
+        items = (j.features || []).map(f => {
+          const p = f.properties || {}, boro = p.borough || '', zip = p.postalcode || '';
+          const line = title(p.name || p.label || ''), area = [p.neighbourhood ? title(p.neighbourhood) : '', boro, zip].filter(Boolean).join(' · ');
+          return { line, area: area || 'New York City', full: line + ', ' + (BORO[boro] || 'New York') + ', NY' + (zip ? ' ' + zip : '') };
+        }).filter(it => it.line && !seen.has(it.full) && seen.add(it.full)).slice(0, 6);
+        sel = -1; draw();
+      } catch (e) { if (e.name !== 'AbortError') close(); }
+    };
+    inp.addEventListener('input', () => { clearTimeout(timer); const q = inp.value.trim(); if (q.length < 2) { seq++; items = []; close(); return; } timer = setTimeout(() => run(q), 120); });
+    inp.addEventListener('keydown', e => {
+      if (list.hidden) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % items.length; draw(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); sel = sel <= 0 ? items.length - 1 : sel - 1; draw(); }
+      else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); pick(sel); }
+      else if (e.key === 'Escape') close();
+    });
+    list.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (!li) return; e.preventDefault(); pick([...list.children].indexOf(li)); });
+    inp.addEventListener('blur', () => setTimeout(close, 120));
+    inp.addEventListener('focus', () => { if (items.length && inp.value.trim().length >= 2) draw(); });
+  })();
   document.getElementById('valForm').onsubmit = (e) => {
     e.preventDefault(); const a = document.getElementById('valAddr').value.trim(), m = document.getElementById('valMsg');
     if (!a) { m.textContent = 'Please enter your home address.'; return; }
