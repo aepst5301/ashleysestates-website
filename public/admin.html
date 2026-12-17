@@ -1074,7 +1074,7 @@
     document.getElementById('updated').textContent = 'Sample data, not live';
   } else
   // already signed in (cookie present): skip straight to the dashboard
-  fetch('/api/admin').then(function(r){ if(r.ok){ show(); return r.json(); } return null; })
+  fetch('/api/admin').then(function(r){ if(r.ok){ show(); return r.json(); } if(r.status >= 500){ var e = document.getElementById('pwErr'); if(e) e.textContent = 'Signed in, but the database did not answer'; } return null; })
     .then(function(d){ if(d && d.ok){ render(d); } }).catch(function(){});
 
   // ---- On-page SEO audit (on demand) ----

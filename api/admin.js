@@ -183,12 +183,17 @@ module.exports = async (req, res) => {
     if (b.action === 'logout') { setCookie(res, '', 0); return res.status(200).json({ ok: true }); }
     if (!PASS() || !db.configured()) return res.status(503).json({ ok: false, error: 'not_configured' });
     if (!loginLimit(db.ipOf(req) || 'x')) { res.setHeader('Retry-After', '900'); return res.status(429).json({ ok: false, error: 'rate_limited', message: 'Too many tries. Please wait 15 minutes and try again.' }); }
-    const pw = String(b.password || '');
+    const pw = String(b.password || '').trim();
     if (!pw || !safeEqual(pw, PASS())) { await logAccess(req, false); return res.status(401).json({ ok: false }); }
     setCookie(res, token(), MAX_AGE);
     return res.status(200).json({ ok: true });
   }
   if (req.method !== 'GET') return res.status(405).json({ ok: false });
+  if (/[?&]view=health\b/.test(req.url || '')) {
+    const out = { passwordSet: !!PASS(), supabaseSet: db.configured(), urlLooksRight: /^https:\/\/[a-z0-9]+\.supabase\.co\/?$/i.test((process.env.SUPABASE_URL || '').trim()), keyType: (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim().startsWith('sb_secret_') ? 'secret' : (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim().startsWith('sb_publishable_') ? 'publishable (wrong one)' : (process.env.SUPABASE_SERVICE_ROLE_KEY ? 'legacy' : 'missing') };
+    try { await db.count('events'); await db.count('leads'); out.database = 'ok'; } catch (e) { out.database = String(e.message || '').replace(/^supabase /, '').slice(0, 120); }
+    return res.status(200).json(out);
+  }
   if (!signedIn(req)) return res.status(401).json({ ok: false });
   try {
     if (/[?&]view=seo\b/.test(req.url || '')) return res.status(200).json(await seo.audit());
