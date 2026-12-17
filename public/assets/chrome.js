@@ -5,19 +5,20 @@
   const PHONE = '(516) 578-5996', TEL = 'tel:+15165785996', EMAIL = 'a.epstein@casa-blanca.com';
   // Same links, same order, in the top bar, phone menu and footer (homepage index.html mirrors this)
   const LINKS = [
-    ['', '/#deals', 'Deal History'],
-    ['', '/#about', 'About Ashley'],
-    ['', '/#media', 'In the Media'],
-    ['timeline', `${BASE}/timeline`, 'Timeline'],
-    ['requirements', `${BASE}/requirements`, 'Requirements'],
-    ['closing', `${BASE}/closing-costs`, 'Closing Costs'],
-    ['payment', `${BASE}/monthly-payment`, 'Monthly Payment'],
-    ['partners', `${BASE}/partners`, 'Partners'],
+    ['', '/#about', 'Meet Ashley'],
+    ['', '/#testimonials', 'Client Testimonials'],
+    ['', '/#deals', 'Closed Transactions'],
+    ['timeline', `${BASE}/timeline`, 'Purchasing Timeline'],
+    ['requirements', `${BASE}/requirements`, 'Buying Requirements'],
+    ['payment', `${BASE}/monthly-payment`, 'Monthly Payment Calculator'],
+    ['closing', `${BASE}/closing-costs`, 'Closing Cost Calculator'],
+    ['partners', `${BASE}/partners`, 'Referred Partners'],
+    ['', '/#media', 'In the News'],
   ];
-  const NAV = LINKS;
+  const NAV = [['', '/', 'Home'], ...LINKS];
   const page = document.body.dataset.page || '';
   const cur = (k) => (k && k === page ? ' aria-current="page"' : '');
-  const items = NAV.map(([k, h, t]) => `<li><a href="${h}"${cur(k)}>${t}</a></li>`).join('') + `<li class="nav__call"><a href="${TEL}">${PHONE}</a><a class="nav__connect" href="/#connect">Let&rsquo;s Connect</a></li>`;
+  const items = NAV.map(([k, h, t]) => `<li><a href="${h}"${cur(k)}>${t}</a></li>`).join('') + `<li class="nav__call"><a href="${TEL}">${PHONE}</a><a class="nav__connect" href="/#connect">Contact</a></li>`;
 
   document.body.insertAdjacentHTML('afterbegin', `
 <nav class="nav" aria-label="Main">
@@ -30,9 +31,9 @@
 <div class="menu" id="menu" aria-hidden="true">
   <button class="menu__close" id="menuClose" aria-label="Close menu">&times;</button>
   <a href="/">Home</a>
-  ${NAV.map(([k, h, t]) => `<a href="${h}"${cur(k)}>${t}</a>`).join('')}
+  ${LINKS.map(([k, h, t]) => `<a href="${h}"${cur(k)}>${t}</a>`).join('')}
   <a href="${TEL}">${PHONE}</a>
-  <a href="/#connect">Let&rsquo;s Connect</a>
+  <a href="/#connect">Contact</a>
 </div>`);
 
   const ig = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#000"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.4.1 4.1s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg>';
@@ -42,7 +43,7 @@
   document.body.insertAdjacentHTML('beforeend', `
 <footer class="foot">
   <div class="foot__info">
-    <div class="foot__col"><h5>ASHLEY EPSTEIN</h5><a href="${TEL}">${PHONE}</a><a href="mailto:${EMAIL}">${EMAIL}</a><a class="foot__connect" href="/#connect">Let&rsquo;s Connect</a></div>
+    <div class="foot__col"><h5>ASHLEY EPSTEIN</h5><a href="${TEL}">${PHONE}</a><a href="mailto:${EMAIL}">${EMAIL}</a><a class="foot__connect" href="/#connect">Contact</a></div>
     <div class="foot__col"><h5>ADDRESS</h5><p>10 Hubert St<br>New York, NY 10013</p></div>
     <div>
       <ul class="foot__nav"><li><a href="/">Home</a></li>${LINKS.map(([, h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>

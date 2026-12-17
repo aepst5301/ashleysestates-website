@@ -82,6 +82,10 @@
   .hero__track img { height:100%; width:auto; aspect-ratio:4/3; object-fit:cover; flex:none; margin-right:6px; }
   @keyframes reel { to { transform:translateX(-50%); } }
   /* 7 menu items: keep the logo full size and tighten the links on smaller laptops */
+
+  /* 10 long labels: two-line links in the top bar */
+  .nav ul a { white-space:normal; max-width:9.2em; text-align:center; font-size:13px; line-height:15px; padding:14px 9px; letter-spacing:.04em; }
+  .nav ul .nav__call a { max-width:none; text-align:right; white-space:nowrap; }
   .nav__logo { flex:none; }
   .nav__call { display:flex; flex-direction:column; align-items:flex-end; }
   .nav ul .nav__call a { padding:6px 0 4px 15px; }
@@ -89,9 +93,9 @@
   .nav ul .nav__call .nav__connect:hover { opacity:.5; }
   .foot__col .foot__connect { margin-top:10px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; text-decoration:underline; text-underline-offset:4px; }
 
-  @media (max-width:1800px) { .nav ul a { padding:21px 9px; font-size:13.5px; } .nav__logo img { width:200px; } }
-  @media (max-width:1560px) { .nav ul a { padding:21px 7px; font-size:12.5px; } .nav__logo img { width:180px; } }
-  @media (max-width:1400px) { .nav ul a { padding:21px 6px; font-size:12px; } .nav ul .nav__call a { padding-left:10px; } .nav__logo img { width:160px; } }
+  @media (max-width:1800px) { .nav ul a { padding:14px 8px; font-size:12.5px; } .nav__logo img { width:200px; } }
+  @media (max-width:1560px) { .nav ul a { padding:14px 6px; font-size:12px; } .nav__logo img { width:180px; } }
+  @media (max-width:1400px) { .nav ul a { padding:14px 5px; font-size:11px; } .nav ul .nav__call a { padding-left:10px; } .nav__logo img { width:160px; } }
   @media (max-width:1260px) { .nav ul { display:none; } .nav__burger { display:grid; place-items:center; } }
   .early__reel { position:relative; overflow:hidden; background:#e9e4de; }
   .early__track { display:flex; height:100%; width:max-content; animation:reel 60s linear infinite; }
@@ -590,6 +594,28 @@
   @media (max-width:768px) { .meet--ae .h2 { font-size:36px; } }
 </style>
 <style>
+  /* Client Testimonials (Astryx-style card: soft radius, hairline border, layered shadow) */
+  .tst { max-width:1440px; margin:0 auto; padding:120px var(--gutter) 0; --ox:#5e1621; --line:#e6e0db; --dim:#5d5853; --dim2:#8a847e; --sky-lt:#eaf3f9; }
+  .tst__head { text-align:center; margin-bottom:44px; }
+  .tst__eyebrow { display:inline-flex; align-items:center; gap:14px; font:600 12px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--ox); margin-bottom:18px; }
+  .tst__eyebrow::before, .tst__eyebrow::after { content:""; width:40px; height:1px; background:currentColor; opacity:.5; }
+  .tst__head .h2 { line-height:1; }
+  .tst__card { position:relative; max-width:1040px; margin:0 auto; padding:clamp(36px,5vw,72px) clamp(24px,6vw,88px) clamp(28px,4vw,48px); background:linear-gradient(180deg,#fff 0%,#fbf9f7 100%); border:1px solid var(--line); border-radius:20px; box-shadow:0 1px 2px rgba(40,20,20,.05), 0 30px 60px -42px rgba(60,20,25,.45); overflow:hidden; }
+  .tst__card::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,transparent,var(--ox) 30%,var(--ox) 70%,transparent); opacity:.85; }
+  .tst__mark { position:absolute; top:clamp(22px,3vw,40px); left:clamp(18px,3vw,40px); width:clamp(48px,6vw,76px); fill:var(--ox); opacity:.09; }
+  .tst__quote { margin:0; position:relative; }
+  .tst__quote p { font:400 17px/1.75 var(--sans); color:var(--dim); max-width:66ch; margin:22px auto 0; text-align:center; text-wrap:pretty; }
+  .tst__quote p.tst__lead { margin-top:0; font:italic 400 clamp(22px,2.3vw,31px)/1.42 var(--serif); color:#1d1b19; max-width:none; text-wrap:balance; }
+  .tst__lead mark { background:linear-gradient(transparent 62%, var(--sky-lt) 62%); color:inherit; padding:0 .06em; }
+  .tst__by { display:flex; align-items:center; gap:14px; margin-top:40px; padding-top:26px; border-top:1px solid var(--line); }
+  .tst__av { flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:var(--ox); color:#fff; font:600 14px/1 var(--sans); letter-spacing:.06em; box-shadow:0 0 0 3px #fff, 0 0 0 4px var(--line); }
+  .tst__who { display:flex; flex-direction:column; gap:6px; }
+  .tst__name { font:600 15px/1 var(--sans); color:#1d1b19; }
+  .tst__role { font:600 11px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--dim2); }
+  .tst__tags { margin-left:auto; display:flex; gap:8px; }
+  .tst__tags span { font:600 12px/1 var(--sans); color:var(--ox); padding:8px 12px; border:1px solid rgba(94,22,33,.18); background:rgba(94,22,33,.04); border-radius:999px; }
+  @media (max-width:768px) { .tst { padding-top:80px; } .tst__head { margin-bottom:28px; } .tst__card { border-radius:16px; } .tst__quote p { text-align:left; font-size:16px; } .tst__tags { display:none; } }
+
   /* In the Media (cloned from gongrealty.com, restyled) */
   .media { max-width:1440px; margin:0 auto; padding:120px var(--gutter) 40px; --ox:#5e1621; --ox-dk:#3f0d15; --sky-lt:#eaf3f9; --sky-line:#cbdcea; --line:#e6e0db; --dim:#5d5853; --dim2:#8a847e; }
   .media__head { display:flex; align-items:flex-end; gap:24px; margin-bottom:28px; }
@@ -696,15 +722,17 @@
   <div class="nav__in">
     <a class="nav__logo" href="#top" aria-label="Casa Blanca, home"><img src="/assets/casa-blanca.png" alt="Casa Blanca" width="1280" height="135"></a>
     <ul>
-      <li><a href="#deals">Deal History</a></li>
-      <li><a href="#about">About Ashley</a></li>
-      <li><a href="#media">In the Media</a></li>
-      <li><a href="/timeline">Timeline</a></li>
-      <li><a href="/requirements">Requirements</a></li>
-      <li><a href="/closing-costs">Closing Costs</a></li>
-      <li><a href="/monthly-payment">Monthly Payment</a></li>
-      <li><a href="/partners">Partners</a></li>
-      <li class="nav__call"><a href="tel:+15165785996">(516) 578-5996</a><a class="nav__connect" href="#connect">Let&rsquo;s Connect</a></li>
+      <li><a href="#top">Home</a></li>
+      <li><a href="#about">Meet Ashley</a></li>
+      <li><a href="#testimonials">Client Testimonials</a></li>
+      <li><a href="#deals">Closed Transactions</a></li>
+      <li><a href="/timeline">Purchasing Timeline</a></li>
+      <li><a href="/requirements">Buying Requirements</a></li>
+      <li><a href="/monthly-payment">Monthly Payment Calculator</a></li>
+      <li><a href="/closing-costs">Closing Cost Calculator</a></li>
+      <li><a href="/partners">Referred Partners</a></li>
+      <li><a href="#media">In the News</a></li>
+      <li class="nav__call"><a href="tel:+15165785996">(516) 578-5996</a><a class="nav__connect" href="#connect">Contact</a></li>
     </ul>
     <button class="nav__burger" id="burger" aria-label="Open menu">
       <svg width="28" height="18" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1h28M0 9h28M0 17h28"/></svg>
@@ -713,16 +741,17 @@
 </nav>
 <div class="menu" id="menu" aria-hidden="true">
   <button class="menu__close" id="menuClose" aria-label="Close menu">&times;</button>
-  <a href="#deals">Deal History</a>
-  <a href="#about">About Ashley</a>
-  <a href="#media">In the Media</a>
-  <a href="/timeline">Timeline</a>
-  <a href="/requirements">Requirements</a>
-  <a href="/closing-costs">Closing Costs</a>
-  <a href="/monthly-payment">Monthly Payment</a>
-  <a href="/partners">Partners</a>
+  <a href="#about">Meet Ashley</a>
+  <a href="#testimonials">Client Testimonials</a>
+  <a href="#deals">Closed Transactions</a>
+  <a href="/timeline">Purchasing Timeline</a>
+  <a href="/requirements">Buying Requirements</a>
+  <a href="/monthly-payment">Monthly Payment Calculator</a>
+  <a href="/closing-costs">Closing Cost Calculator</a>
+  <a href="/partners">Referred Partners</a>
+  <a href="#media">In the News</a>
   <a href="tel:+15165785996">(516) 578-5996</a>
-  <a href="#connect">Let&rsquo;s Connect</a>
+  <a href="#connect">Contact</a>
 </div>
 
 <!-- HERO -->
@@ -742,7 +771,7 @@
 <!-- DEAL HISTORY (list + map) -->
 <section class="deals" id="deals">
   <div class="deals__head">
-    <div><p class="deals__eyebrow">Track record</p><h2 class="h2 reveal">Deal History</h2></div>
+    <div><p class="deals__eyebrow">Track record</p><h2 class="h2 reveal">Closed Transactions</h2></div>
   </div>
   <div class="dseg" id="dseg" role="group" aria-label="Filter deals">
     <button type="button" class="on" data-f="all">All</button><button type="button" data-f="buy">Buy side</button><button type="button" data-f="sell">Sell side</button><button type="button" data-f="rent">Rentals</button>
@@ -773,10 +802,30 @@
 
 </section>
 
-<!-- IN THE MEDIA -->
+<!-- CLIENT TESTIMONIALS -->
+<section class="tst" id="testimonials" aria-labelledby="tst-h">
+  <div class="tst__head reveal">
+    <p class="tst__eyebrow">Client Testimonials</p>
+    <h2 class="h2" id="tst-h">The Client Perspective</h2>
+  </div>
+  <figure class="tst__card reveal">
+    <svg class="tst__mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M0 48V28C0 12 8.4 2.6 25 0l2.4 5.8C18.8 8.4 14.4 13.4 14 21h12v27H0Zm36 0V28C36 12 44.4 2.6 61 0l2.4 5.8C54.8 8.4 50.4 13.4 50 21h12v27H36Z"/></svg>
+    <blockquote class="tst__quote">
+      <p class="tst__lead">I can&rsquo;t say enough good things about working with Ashley. We went through so many apartments together, and she really took the time to understand me, my needs, and what would be the best fit. She was <mark>honest, responsive, patient, and an absolute pleasure</mark> to work with throughout the entire process.</p>
+      <p>I ended up finding my dream apartment and couldn&rsquo;t be happier. I&rsquo;m so grateful for all her help and will absolutely be recommending her to anyone I know looking for real estate in New York City.</p>
+    </blockquote>
+    <figcaption class="tst__by">
+      <span class="tst__av" aria-hidden="true">DG</span>
+      <span class="tst__who"><span class="tst__name">Daniel G</span><span class="tst__role">Client &middot; New York City</span></span>
+      <span class="tst__tags" aria-hidden="true"><span>Honest</span><span>Responsive</span><span>Patient</span></span>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- IN THE NEWS -->
 <section class="media" id="media" aria-labelledby="media-h">
   <div class="media__head reveal">
-    <div><p class="media__eyebrow">Press</p><h2 class="h2" id="media-h">In the Media</h2></div>
+    <div><p class="media__eyebrow">Press</p><h2 class="h2" id="media-h">In the News</h2></div>
     <span class="media__count">12 outlets</span>
   </div>
   <article class="press reveal">
@@ -882,7 +931,7 @@
       <h5>ASHLEY EPSTEIN</h5>
       <a href="tel:+15165785996">(516) 578-5996</a>
       <a href="mailto:a.epstein@casa-blanca.com">a.epstein@casa-blanca.com</a>
-      <a class="foot__connect" href="#connect">Let&rsquo;s Connect</a>
+      <a class="foot__connect" href="#connect">Contact</a>
     </div>
     <div class="foot__col">
       <h5>ADDRESS</h5>
@@ -891,14 +940,15 @@
     <div>
       <ul class="foot__nav">
         <li><a href="#top">Home</a></li>
-        <li><a href="#deals">Deal History</a></li>
-        <li><a href="#about">About Ashley</a></li>
-        <li><a href="#media">In the Media</a></li>
-        <li><a href="/timeline">Timeline</a></li>
-        <li><a href="/requirements">Requirements</a></li>
-        <li><a href="/closing-costs">Closing Costs</a></li>
-        <li><a href="/monthly-payment">Monthly Payment</a></li>
-        <li><a href="/partners">Partners</a></li>
+        <li><a href="#about">Meet Ashley</a></li>
+        <li><a href="#testimonials">Client Testimonials</a></li>
+        <li><a href="#deals">Closed Transactions</a></li>
+        <li><a href="/timeline">Purchasing Timeline</a></li>
+        <li><a href="/requirements">Buying Requirements</a></li>
+        <li><a href="/monthly-payment">Monthly Payment Calculator</a></li>
+        <li><a href="/closing-costs">Closing Cost Calculator</a></li>
+        <li><a href="/partners">Referred Partners</a></li>
+        <li><a href="#media">In the News</a></li>
       </ul>
     </div>
   </div>
