@@ -991,7 +991,7 @@ function example(){
 }
 
 /* ================= StreetEasy lookup ================= */
-const API="/api/listing";
+const API="https://portal.gongrealty.com/api/coop-listing"; // same lookup the other tools use
 function seStatus(html,cls){ const el=$("#seStatus"); if(!el) return; el.className="se-status"+(cls?" "+cls:""); el.innerHTML=html; }
 function showFound(){
   const d=S.deal; if(!d.address && !d.price) return;
