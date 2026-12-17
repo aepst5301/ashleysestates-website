@@ -79,6 +79,10 @@
   .hero__track { display:flex; height:100%; width:max-content; animation:reel 320s linear infinite; }
   .hero__track img { height:100%; width:auto; aspect-ratio:4/3; object-fit:cover; flex:none; margin-right:6px; }
   @keyframes reel { to { transform:translateX(-50%); } }
+  .early__reel { position:relative; overflow:hidden; background:#e9e4de; }
+  .early__track { display:flex; height:100%; width:max-content; animation:reel 60s linear infinite; }
+  .early__track img { height:100%; width:auto; aspect-ratio:1320/792; object-fit:cover; flex:none; margin-right:6px; }
+  @media (prefers-reduced-motion: reduce) { .early__track { animation:none; } }
   .hero::before { content:""; position:absolute; inset:0; z-index:1; background:radial-gradient(ellipse 42% 40% at 50% 50%, rgba(255,255,255,.86), rgba(255,255,255,.62) 55%, rgba(255,255,255,.18) 100%); }
   .nav:not(.solid) ul a, .nav:not(.solid) .nav__burger { color:#000; }
   .nav:not(.solid) .nav__logo img { filter:none; }
@@ -900,7 +904,7 @@
     <button class="btn btn--dark" type="submit" id="inqBtn">Submit</button>
     <p class="inq-status" id="inqStatus" role="status" aria-live="polite"></p>
   </form>
-  <div class="early__photo ph reveal" data-label="Interior photo"></div>
+  <div class="early__photo early__reel reveal"><div class="early__track"><img src="assets/connect-prewar.jpg" width="1320" height="792" alt="Prewar living room with a marble fireplace and tall windows" loading="lazy"><img src="assets/connect-skyline.jpg" width="1320" height="792" alt="Corner living room with floor-to-ceiling windows and a sunset skyline view" loading="lazy"><img src="assets/connect-prewar.jpg" width="1320" height="792" aria-hidden="true" alt="" loading="lazy"><img src="assets/connect-skyline.jpg" width="1320" height="792" aria-hidden="true" alt="" loading="lazy"></div></div>
 </section>
 
 <!-- WORK WITH -->
