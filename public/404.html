@@ -3,28 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ashley Epstein</title>
-<meta name="description" content="Ashley Epstein. Ashley&rsquo;s site will be live soon.">
+<title>Page Not Found | Ashley Epstein</title>
+<meta name="description" content="This page doesn't exist on ashleysestates.com. Head back to Ashley Epstein's homepage or her buyer and seller tools.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico?v=5" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
-<link rel="canonical" href="https://ashleysestates.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tools.css">
 <style>
-  :root { --bg:#f4f1ea; --ink:#16181d; --muted:#6b6a66; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#121316; --ink:#f4f1ea; --muted:#9a988f; } }
-  * { box-sizing:border-box; margin:0; }
-  html,body { height:100%; }
-  body { background:var(--bg); color:var(--ink); font-family:Georgia,"Times New Roman",serif;
-         display:grid; place-items:center; padding:24px; text-align:center; }
-  h1 { font-weight:400; font-size:clamp(2.4rem,7vw,4.5rem); letter-spacing:-0.02em; line-height:1; }
-  p { margin-top:18px; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:.8rem;
-      letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
+  .nf { min-height:calc(100vh - 90px); display:grid; place-items:center; padding:72px var(--gutter) 88px; text-align:center; }
+  .nf__in { max-width:640px; }
+  .nf__code { font:600 12px/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:#6b1322; }
+  .nf h1 { margin-top:18px; font:400 clamp(40px,7vw,64px)/1.05 var(--serif); text-transform:uppercase; letter-spacing:.01em; text-wrap:balance; }
+  .nf__sub { margin:18px auto 0; max-width:460px; color:var(--muted); font-size:17px; text-wrap:balance; }
+  .nf__btns { margin-top:34px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .nf__btns .btn--wine { background:#6b1322; border-color:#6b1322; color:#fff; }
+  .nf__btns .btn--wine:hover { background:#4a0d18; border-color:#4a0d18; }
+  .nf__links { margin-top:48px; padding-top:28px; border-top:1px solid var(--line); }
+  .nf__links p { font:600 11px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+  .nf__links ul { list-style:none; margin-top:16px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px 22px; }
+  .nf__links a { font-size:15px; text-decoration:underline; text-decoration-color:rgba(0,0,0,.25); text-underline-offset:5px; transition:text-decoration-color .2s; }
+  .nf__links a:hover { text-decoration-color:#6b1322; }
+  @media (max-width:768px) { .nf { min-height:calc(100vh - 70px); padding-top:56px; } .nf__btns .btn { flex:1 1 0; min-width:0; padding-left:12px; padding-right:12px; } }
 </style>
 </head>
 <body>
-  <main>
-    <h1>Ashley&rsquo;s site will be live soon</h1>
-    <p>ashleysestates.com</p>
-  </main>
+
+<main class="nf">
+  <div class="nf__in">
+    <p class="nf__code">Error 404</p>
+    <h1>Page Not Found</h1>
+    <p class="nf__sub">This page moved or no longer exists. Everything else is just a click away</p>
+    <div class="nf__btns">
+      <a class="btn btn--wine" href="/">Back to Home</a>
+      <a class="btn btn--dark" href="/#connect">Contact Ashley</a>
+    </div>
+    <nav class="nf__links" aria-label="Popular pages">
+      <p>Popular pages</p>
+      <ul>
+        <li><a href="/#valuation">Home Valuation</a></li>
+        <li><a href="/timeline">Purchasing Timeline</a></li>
+        <li><a href="/requirements">Buying Requirements</a></li>
+        <li><a href="/monthly-payment">Monthly Payment Calculator</a></li>
+        <li><a href="/closing-costs">Closing Cost Calculator</a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+
+<script src="/assets/chrome.js" defer></script>
 </body>
 </html>
