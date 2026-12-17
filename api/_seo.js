@@ -13,7 +13,7 @@ const PAGES = [
   { path: '/offer-form', title: 'Condo · Submit Offer Form' },
   { path: '/monthly-payment', title: 'Monthly Payment Calculator' },
   { path: '/closing-costs', title: 'Closing Cost Calculator' },
-  { path: '/partners', title: 'Referred Partners' },
+  { path: '/partners', title: 'Preferred Partners' },
 ];
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')

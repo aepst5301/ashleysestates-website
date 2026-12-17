@@ -1,4 +1,4 @@
-/* Buyer's guide: timeline, buying requirements, closing costs, referred partners */
+/* Buyer's guide: timeline, buying requirements, closing costs, preferred partners */
 .gd { --ox:#5e1621; --ox-dk:#3f0d15; --ink2:#1d1b19; --line:#e6e0db; --line2:#efeae5; --dim:#5d5853; --dim2:#8a847e; --cream:#faf8f6; --sky-lt:#eaf3f9;
   max-width:1440px; margin:0 auto; padding:110px var(--gutter) 30px; }
 .gd-band { background:var(--cream, #faf8f6); border-top:1px solid #efeae5; border-bottom:1px solid #efeae5; margin-top:80px; }
@@ -175,7 +175,7 @@
 .cc__fine b { color:var(--ink2); }
 .cc__fine .btn { flex:none; min-width:0; }
 
-/* ---------- referred partners ---------- */
+/* ---------- preferred partners ---------- */
 .pt-f { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px; }
 .pt-f button { min-height:40px; padding:0 16px; border:1px solid var(--line); background:#fff; font:600 12px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--dim); cursor:pointer; white-space:nowrap; transition:border-color .2s, background .2s, color .2s; }
 .pt-f button:hover { border-color:var(--ox); color:var(--ink2); }

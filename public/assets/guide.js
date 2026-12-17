@@ -1,4 +1,4 @@
-/* Buyer's guide: purchasing timeline, buying requirements, closing cost calculator, referred partners */
+/* Buyer's guide: purchasing timeline, buying requirements, closing cost calculator, preferred partners */
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
@@ -314,7 +314,7 @@
     calc();
   })();
 
-  /* ================= REFERRED PARTNERS ================= */
+  /* ================= PREFERRED PARTNERS ================= */
   // Add people here. The section stays hidden while this list is empty.
   // { cat: "Finance", name: "", company: "", title: "", phone: "212-555-0100", email: "", web: "https://...", photo: "assets/partners/name.jpg" }
   var PARTNERS = [

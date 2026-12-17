@@ -13,7 +13,7 @@
     ['requirements', `${BASE}/requirements`, 'Buying Requirements'],
     ['payment', `${BASE}/monthly-payment`, 'Monthly Payment Calculator'],
     ['closing', `${BASE}/closing-costs`, 'Closing Cost Calculator'],
-    ['partners', `${BASE}/partners`, 'Referred Partners'],
+    ['partners', `${BASE}/partners`, 'Preferred Partners'],
     ['', '/#media', 'In the News'],
   ];
   const NAV = [['', '/', 'Home'], ...LINKS];
