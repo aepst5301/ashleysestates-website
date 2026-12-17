@@ -6,6 +6,17 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.ashleysestates.com"
+        }
+      ],
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
       "source": "/coop",
       "destination": "/requirements",
       "permanent": true
@@ -29,18 +40,6 @@
       "source": "/condo/step-1",
       "destination": "/offer-form",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "admin.ashleysestates.com"
-        }
-      ],
-      "destination": "/admin.html"
     }
   ],
   "headers": [
