@@ -311,7 +311,7 @@
   var PARTNERS = [
     { cat:"Attorneys", name:"Wexler & Kaufman PLLC", title:"Real Estate Attorneys · Marc Kaufman", phone:"(516) 242-2404", email:"info@wlklegal.com", web:"https://wlklegal.com" },
     { cat:"Attorneys", name:"Weidenbaum & Harari LLP", title:"Real Estate Attorneys · Barry Weidenbaum", phone:"(212) 832-7400", email:"bjw@whfirm.com", web:"https://whfirm.com" },
-    { cat:"Attorneys", name:"Romer Debbas LLP", title:"Real Estate Attorneys", phone:"(212) 888-3100", email:"MRomer@romerdebbas.com", web:"https://romerdebbas.com" },
+    { cat:"Attorneys", name:"Romer Debbas LLP", title:"Real Estate Attorneys · Michael Romer", phone:"(212) 888-3100", email:"MRomer@romerdebbas.com", web:"https://romerdebbas.com" },
     { cat:"Lenders", name:"Christopher D. Ruddle", company:"Chase", title:"Sr. Home Lending Advisor II · NMLS #602271", phone:"(917) 682-4878", email:"christopher.d.ruddle@chase.com", web:"https://homelendingadvisor.chase.com/ny/new-york/1290-avenue-of-the-americas-hla-602271" },
     { cat:"Lenders", name:"Brian McNamara", company:"Wells Fargo", title:"Home Mortgage Consultant · NMLS #1233483", phone:"(646) 306-3037", email:"brian.p.mcnamara@wellsfargo.com", web:"https://homeloans.wellsfargo.com/mortgage/ny/new-york/brian-p-mcnamara" },
     { cat:"Lenders", name:"Brian Scott Cohen", company:"Origin Point", title:"SVP of Mortgage Lending · NMLS #410025", phone:"(646) 584-8009", email:"brianscottcohen@originpoint.com", web:"https://www.originpoint.com/bsc/home" },
