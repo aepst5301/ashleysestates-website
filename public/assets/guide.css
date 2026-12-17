@@ -184,6 +184,7 @@
 .pt__ln a { display:inline-flex; align-items:center; justify-content:center; gap:8px; color:var(--dim); min-width:0; }
 .pt__ln a span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .pt__ln a:hover { color:var(--ox); }
+.pt__soon { font-size:12.5px; letter-spacing:.04em; color:var(--dim2); font-style:italic; }
 .pt__ln svg { width:14px; height:14px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 
 /* ---------- tablet ---------- */

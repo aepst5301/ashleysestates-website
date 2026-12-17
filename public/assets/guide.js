@@ -308,8 +308,16 @@
   /* ================= REFERRED PARTNERS ================= */
   // Add people here. The section stays hidden while this list is empty.
   // { cat: "Finance", name: "", company: "", title: "", phone: "212-555-0100", email: "", web: "https://...", photo: "assets/partners/name.jpg" }
-  var PARTNERS = [];
-  var CAT_ORDER = ["Finance", "Legal", "Title", "Inspections", "Insurance", "Design", "Home Improvement", "Moving", "Marketing"];
+  var PARTNERS = [
+    { cat: "Attorneys", name: "Wexler & Kaufman PLLC", title: "Real Estate Attorneys" },
+    { cat: "Attorneys", name: "Weidenbaum & Harari LLP", title: "Real Estate Attorneys" },
+    { cat: "Attorneys", name: "Romer Debbas LLP", title: "Real Estate Attorneys" },
+    { cat: "Lenders", name: "Christopher D. Ruddle", company: "Chase", title: "Sr. Home Lending Advisor II · NMLS #602271", phone: "(917) 721-8571", email: "christopher.d.ruddle@chase.com" },
+    { cat: "Lenders", name: "Brian McNamara", company: "Wells Fargo", title: "Home Mortgage Consultant" },
+    { cat: "Lenders", name: "Brian Scott Cohen", company: "Origin Point", title: "SVP of Mortgage Lending · NMLS #410025", phone: "(646) 584-8009" },
+    { cat: "Lenders", name: "Ron Riemer", company: "Citibank", title: "AVP, Sr. Home Lending Officer · NMLS #33210", phone: "(212) 300-3739", email: "ron.riemer@citi.com" }
+  ];
+  var CAT_ORDER = ["Attorneys", "Lenders", "Finance", "Legal", "Title", "Inspections", "Insurance", "Design", "Home Improvement", "Moving", "Marketing"];
   var band = $("partnersBand");
   if (band && PARTNERS.length) {
     band.hidden = false;
@@ -320,7 +328,7 @@
       em: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg>',
       wb: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/></svg>'
     };
-    var initials = function(n){ return String(n || "").split(/\s+/).filter(Boolean).map(function(w){ return w[0]; }).slice(0, 2).join("").toUpperCase(); };
+    var initials = function(n){ return String(n || "").split(/\s+/).filter(function(w){ return /^[A-Za-z]/.test(w) && !/^(P?LLC|LLP|PC|PLLC)$/i.test(w); }).map(function(w){ return w[0]; }).filter(function(c, i, a){ return i === 0 || i === a.length - 1; }).join("").toUpperCase(); };
     var card = function(p){
       var tel = String(p.phone || "").replace(/[^0-9+]/g, "");
       var host = p.web ? String(p.web).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : "";
@@ -332,6 +340,7 @@
           (tel ? '<a href="tel:' + esc(tel) + '">' + ico.ph + '<span class="num">' + esc(p.phone) + '</span></a>' : '') +
           (p.email ? '<a href="mailto:' + esc(p.email) + '">' + ico.em + '<span>' + esc(p.email) + '</span></a>' : '') +
           (p.web ? '<a href="' + esc(p.web) + '" target="_blank" rel="noopener">' + ico.wb + '<span>' + esc(host) + '</span></a>' : '') +
+          (!tel && !p.email && !p.web ? '<span class="pt__soon">Contact details coming soon</span>' : '') +
         '</div></article>';
     };
     var grid = $("ptGrid"), filt = $("ptFilter");
