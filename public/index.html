@@ -72,7 +72,19 @@
   @keyframes slowzoom { from { transform:scale(1); } to { transform:scale(1.08); } }
   .hero__content { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; padding:0 20px; }
   .hero__logo { margin:0; line-height:0; animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both .2s; }
-  .hero__logo img { display:block; width:440px; max-width:78vw; height:auto; filter:brightness(0) invert(1) drop-shadow(0 2px 14px rgba(0,0,0,.35)); }
+  .hero__logo img { display:block; width:460px; max-width:80vw; height:auto; }
+  /* hero: deal photos slide sideways behind a light veil so the wine logo reads */
+  .hero { background:#f4f1ee; }
+  .hero__reel { position:absolute; inset:0; overflow:hidden; }
+  .hero__track { display:flex; height:100%; width:max-content; animation:reel 140s linear infinite; }
+  .hero__track img { height:100%; width:auto; aspect-ratio:4/3; object-fit:cover; flex:none; margin-right:6px; }
+  @keyframes reel { to { transform:translateX(-50%); } }
+  .hero::before { content:""; position:absolute; inset:0; z-index:1; background:radial-gradient(ellipse 60% 55% at 50% 52%, rgba(255,255,255,.9), rgba(255,255,255,.72) 60%, rgba(255,255,255,.55)); }
+  .nav:not(.solid) ul a, .nav:not(.solid) .nav__burger { color:#000; }
+  .nav:not(.solid) .nav__logo img { filter:none; }
+  .btn--wine { color:#6b1322; border-color:#6b1322; background:rgba(255,255,255,.6); } .btn--wine:hover { background:#6b1322; color:#fff; }
+  .btn--wine-solid { background:#6b1322; color:#fff; border-color:#6b1322; } .btn--wine-solid:hover { background:#4a0d18; border-color:#4a0d18; }
+  @media (prefers-reduced-motion: reduce) { .hero__track { animation:none; } }
   @keyframes rise { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
   .hero__sub { margin-top:26px; font-size:16px; animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both .5s; }
   .hero__btns { margin-top:40px; display:flex; gap:20px; animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both .8s; }
@@ -635,14 +647,13 @@
 </div>
 
 <!-- HERO -->
-<section class="hero shade" id="top">
-  <div class="hero__media ph ph--dark" data-label="Hero photo or video"></div>
+<section class="hero" id="top">
+  <div class="hero__reel" aria-hidden="true"><div class="hero__track"><img src="assets/deals/collection-apartments-802-dean-street-brooklyn-401.jpg" alt="" width="768" height="576" decoding="async"><img src="assets/deals/nolen-901.jpg" alt="" width="768" height="576" decoding="async"><img src="assets/deals/the-caledonia-2208.jpg" alt="" width="768" height="576" decoding="async"><img src="assets/deals/bleecker-court-421e.jpg" alt="" width="768" height="576" decoding="async"><img src="assets/deals/49-west-12-street-new_york-8h.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/marlo-towers-2g.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/211-10-18-avenue-bayside-2j.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/215-west-91-street-new_york-111.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/100-united-nations-plaza-new_york-3d.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/the-mayfair-301-east-69-street-new_york-14l.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/16-east-98-street-new_york-1a.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/149-east-18-street-new_york-2.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/8-east-96-street-new_york-4c.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/the-ainsley-206.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/collection-apartments-802-dean-street-brooklyn-401.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/nolen-901.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/the-caledonia-2208.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/bleecker-court-421e.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/49-west-12-street-new_york-8h.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/marlo-towers-2g.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/211-10-18-avenue-bayside-2j.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/215-west-91-street-new_york-111.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/100-united-nations-plaza-new_york-3d.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/the-mayfair-301-east-69-street-new_york-14l.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/16-east-98-street-new_york-1a.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/149-east-18-street-new_york-2.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/8-east-96-street-new_york-4c.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"><img src="assets/deals/the-ainsley-206.jpg" alt="" width="768" height="576" decoding="async" loading="lazy"></div></div>
   <div class="hero__content">
     <h1 class="hero__logo"><img src="/assets/ashleys-estates-logo.png" alt="Ashley's Estates" width="1370" height="639"></h1>
-    <p class="hero__sub">Ashley Epstein</p>
     <div class="hero__btns">
-      <a class="btn btn--light" href="#connect">Looking to buy?</a>
-      <a class="btn btn--solid-white" href="#valuation">Looking to sell?</a>
+      <a class="btn btn--wine" href="#connect">Looking to buy?</a>
+      <a class="btn btn--wine-solid" href="#valuation">Looking to sell?</a>
     </div>
   </div>
 </section>
@@ -694,8 +705,7 @@
   <article class="press reveal">
     <div class="press-main">
       <div class="press-top"><img src="assets/press/icon-bi.png" alt="" width="30" height="30" loading="lazy"><span class="press-pub">Business Insider</span><time class="press-date" datetime="2026-12-13">December 13, 2026</time></div>
-      <h3 class="press-hl">&ldquo;Ashley Epstein quit her job in insurance to work as a real estate agent in New York. <mark>She now makes more than double her old salary.</mark>&rdquo;</h3>
-      <p class="press-by">By James Rodriguez</p>
+      <h3 class="press-hl">From Career Change to NYC Real Estate Success: <mark>Ashley Epstein Is Making Her Mark on Manhattan</mark></h3>
       <p class="press-body">At 27, <strong>Ashley Epstein</strong> traded a traditional corporate career for New York City&rsquo;s competitive real estate market. After two years in insurance, she stepped outside her comfort zone to pursue a career that offered greater independence, personal connection, and room to grow.</p>
       <p class="press-body">Today she helps buyers and sellers with everything from first-time purchases to luxury properties. Her success reflects persistence, hands-on mentorship, market knowledge, and a relationship-first approach, and by her third year in real estate she had more than doubled her previous corporate salary.</p>
       <blockquote class="press-q">&ldquo;Success in real estate isn&rsquo;t about how long you&rsquo;ve been in the business. It&rsquo;s about how hard you&rsquo;re willing to work, the relationships you build, and the trust you earn.&rdquo;<cite>Ashley Epstein</cite></blockquote>
