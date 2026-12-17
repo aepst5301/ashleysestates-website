@@ -129,27 +129,30 @@
   }
   function seg(id, v){ [].forEach.call($(id).querySelectorAll("button"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.v === v)); }); }
 
-  function detail(){
-    var i = S.sel, st = STAGES[i], det = $("tpDet"), skip = !!P.skip[i];
-    var done = S.here >= 0 && i !== S.here && P.e[i] <= P.s[S.here] && !skip;
-    var bud = [];
-    if (!skip) for (var k = 0; k < 9; k++) if (k !== i && !P.skip[k] && P.s[k] < P.e[i] && P.s[i] < P.e[k]) bud.push(k);
-    rows.forEach(function(r, k){ r.setAttribute("aria-pressed", String(k === i)); r.classList.toggle("is-buddy", bud.indexOf(k) >= 0); });
-    det.style.setProperty("--c", st.c);
-    $("tpBig").textContent = String(i + 1).padStart(2, "0");
+  // 05 mortgage and 06 application go hand in hand: showing one shows both, stacked
+  var group = function(i){ return i === 4 || i === 5 ? [4, 5] : [i]; };
+  function block(i){
+    var st = STAGES[i], skip = !!P.skip[i];
+    var done = S.here >= 0 && P.e[i] <= P.s[S.here] && group(S.here).indexOf(i) < 0 && !skip;
     var where = st.lane === "seq" ? "Step " + (i + 1) + " of 9" : st.lane === "fin" ? "Financing" : st.lane === "bld" ? "Building approval" : "The finish line";
     var when = skip ? "Skipped for condos" : done ? "Done" : md(add(P.start, P.s[i])) + " – " + md(add(P.start, P.e[i]));
-    $("tpChips").innerHTML = '<span class="tp-chip"><i></i>' + esc(where) + '</span><span class="tp-chip tp-chip--date">' + esc(when) + '</span><span class="tp-chip">Usually ' + esc(st.d + (st.dn ? " " + st.dn : "")) + '</span>' +
-      bud.map(function(k){ return '<button type="button" class="tp-chip tp-chip--bud" data-go="' + k + '" style="--c:' + STAGES[k].c + '"><i></i>Same time as ' + String(k + 1).padStart(2, "0") + ' ' + esc(STAGES[k].s) + '</button>'; }).join("");
-    $("tpName").textContent = st.n;
-    $("tpDesc").textContent = st.x;
-    $("tpPrev").disabled = i === 0; $("tpNext").disabled = i === 8;
+    return '<div class="tp-blk" style="--c:' + st.c + '"><div class="tp-det__big">' + String(i + 1).padStart(2, "0") + '</div><div>' +
+      '<div class="tp-det__chips"><span class="tp-chip"><i></i>' + esc(where) + '</span><span class="tp-chip tp-chip--date">' + esc(when) + '</span><span class="tp-chip">Usually ' + esc(st.d + (st.dn ? " " + st.dn : "")) + '</span></div>' +
+      '<h3>' + esc(st.n) + '</h3><p>' + esc(st.x) + '</p></div></div>';
+  }
+  function detail(){
+    var g = group(S.sel), first = g[0], last = g[g.length - 1];
+    rows.forEach(function(r, k){ r.setAttribute("aria-pressed", String(g.indexOf(k) >= 0)); r.classList.remove("is-buddy"); });
+    $("tpBody").innerHTML = g.map(block).join(g.length > 1 ? '<div class="tp-same"><span>At the same time</span></div>' : "");
+    $("tpDet").classList.toggle("is-pair", g.length > 1);
+    $("tpPrev").disabled = first === 0; $("tpNext").disabled = last === 8;
+    var link = null; g.forEach(function(k){ if (!link && STAGES[k].link) link = STAGES[k].link; });
     var lk = $("tpLink");
-    if (st.link) { lk.hidden = false; lk.href = st.link.href; lk.querySelector("span").textContent = st.link.t; } else lk.hidden = true;
-    var here = $("tpHere");
-    here.disabled = skip;
-    here.setAttribute("aria-pressed", String(S.here === i));
-    here.lastChild.textContent = S.here === i ? "You're here · undo" : "I'm at this step";
+    if (link) { lk.hidden = false; lk.href = link.href; lk.querySelector("span").textContent = link.t; } else lk.hidden = true;
+    var here = $("tpHere"), on = S.here >= 0 && group(S.here)[0] === first;
+    here.disabled = !!P.skip[first];
+    here.setAttribute("aria-pressed", String(on));
+    here.lastChild.textContent = on ? "You're here · undo" : g.length > 1 ? "I'm at these steps" : "I'm at this step";
   }
 
   // ---- events
@@ -162,10 +165,9 @@
   $("tpPace").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; S.pace = +b.dataset.v; render(true); });
   $("tpStart").addEventListener("change", function(){ if (!this.value) return; S.start = new Date(this.value + "T00:00:00"); S.here = -1; render(true); });
   $("tpReset").addEventListener("click", function(){ S = { type:"coop", pace:1, start:null, here:-1, sel:S.sel }; render(true); });
-  $("tpChips").addEventListener("click", function(e){ var b = e.target.closest("[data-go]"); if (!b) return; stop(); S.sel = +b.dataset.go; detail(); });
-  $("tpPrev").addEventListener("click", function(){ stop(); S.sel = Math.max(0, S.sel - 1); detail(); });
-  $("tpNext").addEventListener("click", function(){ stop(); S.sel = Math.min(8, S.sel + 1); detail(); });
-  $("tpHere").addEventListener("click", function(){ stop(); S.here = S.here === S.sel ? -1 : S.sel; if (S.here >= 0) S.start = null; render(true); });
+  $("tpPrev").addEventListener("click", function(){ stop(); S.sel = Math.max(0, group(S.sel)[0] - 1); detail(); });
+  $("tpNext").addEventListener("click", function(){ stop(); var g = group(S.sel); S.sel = Math.min(8, g[g.length - 1] + 1); detail(); });
+  $("tpHere").addEventListener("click", function(){ stop(); var g0 = group(S.sel)[0]; S.here = S.here >= 0 && group(S.here)[0] === g0 ? -1 : g0; if (S.here >= 0) S.start = null; render(true); });
   var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ render(false); }, 150); });
 
   // ---- play: a cursor walks the timeline and opens each stage as it passes
