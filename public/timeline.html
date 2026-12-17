@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tools.css">
 <link rel="stylesheet" href="/assets/guide.css">
+<link rel="stylesheet" href="/assets/timeline.css">
 </head>
 <body data-page="timeline" class="gd-page">
 
@@ -21,22 +22,45 @@
 <!-- PURCHASING TIMELINE -->
 <section class="gd" id="timeline" aria-labelledby="tl-h">
   <div class="gd__head reveal">
-    <div><p class="gd__eyebrow">Buyer&rsquo;s guide</p><h1 class="h2" id="tl-h">Purchasing Timeline</h1><p class="gd__sub">Tap any stage to see what happens and how long it usually takes</p></div>
-    <span class="gd__count">9 stages</span>
+    <div><p class="gd__eyebrow">Buyer&rsquo;s guide</p><h1 class="h2" id="tl-h">Purchasing Timeline</h1><p class="gd__sub">Pick co-op or condo, a pace and a start date to see when you could have the keys. Tap any stage for what happens</p></div>
   </div>
-  <div class="tl reveal" id="tl">
-    <div class="tl__row" id="tlRow"></div>
-    <div class="tl__detail" id="tlDetail" aria-live="polite">
-      <div class="tl__big num" id="tlBig">01</div>
-      <div class="tl__info"><span class="tl__tag" id="tlTag"><i></i><span></span></span><h3 class="tl__name" id="tlName"></h3><span class="tl__dur" id="tlDur"></span><p class="tl__desc" id="tlDesc"></p></div>
-      <div class="tl__nav"><button type="button" id="tlPrev" aria-label="Previous stage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="tlNext" aria-label="Next stage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="tp reveal" id="tp">
+    <div class="tp-card tp-ctl">
+      <div class="tp-field"><span>Home type</span><div class="tp-seg" id="tpType" role="group" aria-label="Home type"><button type="button" data-v="coop">Co-op</button><button type="button" data-v="condo">Condo</button></div></div>
+      <div class="tp-field"><span>Pace</span><div class="tp-seg" id="tpPace" role="group" aria-label="Pace"><button type="button" data-v="0">Fast</button><button type="button" data-v="1">Typical</button><button type="button" data-v="2">Slower</button></div></div>
+      <label class="tp-field"><span>Starting</span><input class="tp-date" type="date" id="tpStart"></label>
+      <button type="button" class="tp-reset" id="tpReset" hidden>Start over</button>
     </div>
+    <div class="tp-stats">
+      <div class="tp-card tp-stat tp-stat--keys" id="tpKeys"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg><small>Keys in hand around</small><b>--</b><em></em></div>
+      <div class="tp-card tp-stat" id="tpSigned"><small>Contract signed around</small><b>--</b><em></em></div>
+      <div class="tp-card tp-stat" id="tpAppr"><small id="tpApprLbl">Board approval around</small><b>--</b><em></em></div>
+    </div>
+    <div class="tp-card tp-chart">
+      <div class="tp-chart__top"><h2>Your timeline</h2><button type="button" class="tp-play" id="tpPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Play</span></button></div>
+      <div class="tp-grid">
+        <div class="tp-axis" id="tpAxis"></div>
+        <div class="tp-rows" id="tpRows"></div>
+      </div>
+      <div class="tp-legend"><span><i style="background:#c98a4e"></i>One after another</span><span><i style="background:#4b6b8c"></i>Financing and building approval run at the same time</span></div>
+    </div>
+    <div class="tp-card tp-det" id="tpDet" aria-live="polite">
+      <div class="tp-det__big" id="tpBig">01</div>
+      <div><div class="tp-det__chips" id="tpChips"></div><h3 id="tpName"></h3><p id="tpDesc"></p></div>
+      <div class="tp-det__foot">
+        <button type="button" class="tp-btn" id="tpPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+        <button type="button" class="tp-btn" id="tpNext">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <span class="tp-sp"></span>
+        <a class="tp-btn tp-btn--link" id="tpLink" href="/partners" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2a6.5 6.5 0 0 1 3 5.8"/></svg><span></span></a>
+        <button type="button" class="tp-btn tp-btn--here" id="tpHere" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>I'm at this step</span></button>
+      </div>
+    </div>
+    <p class="tp-note">Typical New York City timing. Every deal, lender and building moves at its own pace</p>
   </div>
-  <p class="tl__note reveal">Typical New York City timing. Every deal, lender and building moves at its own pace</p>
 </section>
 </main>
 
 <script src="/assets/chrome.js" defer></script>
-<script src="/assets/guide.js" defer></script>
+<script src="/assets/timeline.js" defer></script>
 </body>
 </html>

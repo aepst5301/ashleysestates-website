@@ -352,6 +352,7 @@
     filt.hidden = cats.length < 2;
     filt.addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) show(b.dataset.c); });
     $("ptCount").textContent = PARTNERS.length + (PARTNERS.length === 1 ? " partner" : " partners");
-    show("All");
+    var want = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    show(cats.filter(function(c){ return c.toLowerCase() === want; })[0] || "All");
   }
 })();
