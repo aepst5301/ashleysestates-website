@@ -110,7 +110,7 @@
         '<h3 class="req__t">' + R.t + '</h3><p class="req__lede">' + esc(R.lede) + '</p>' +
         '<div class="req__facts">' + R.facts.map(function(f){ return '<div><b class="num">' + f[0] + '</b><span>' + f[1] + '</span><small>' + esc(f[2]) + '</small></div>'; }).join("") + '</div>' +
         '<ol class="req__list">' + R.list.map(function(l){ return '<li' + (l[2] === "If requested" ? ' class="opt"' : '') + '><b>' + esc(l[0]) + '</b>' + (l[2] ? '<span class="tag">' + l[2] + '</span>' : '<span></span>') + '<p>' + esc(l[1]) + '</p></li>'; }).join("") + '</ol>' +
-        '<div class="req__go"><a class="btn btn--wine-solid" href="#connect">' + R.go + '</a></div>';
+        '<div class="req__go"><a class="btn btn--wine-solid" href="/#connect">' + R.go + '</a></div>';
       $("reqCap").textContent = R.cap;
       [].forEach.call(document.querySelectorAll(".req__pic img"), function(im){ im.classList.toggle("on", im.dataset.v === v); });
     };

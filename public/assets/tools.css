@@ -136,3 +136,7 @@ select.input { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www
   .cookie h4 { font-size:20px; } .cookie__actions { flex-direction:column; }
   .pmodal__actions { flex-direction:column; }
 }
+
+/* 7 menu items: keep the logo full size and tighten the links on smaller laptops */
+.nav__logo { flex:none; }
+@media (min-width:1201px) and (max-width:1480px) { .nav ul a { padding:21px 10px; font-size:14px; } .nav__logo img { width:210px; } }

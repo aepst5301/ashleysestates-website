@@ -79,6 +79,9 @@
   .hero__track { display:flex; height:100%; width:max-content; animation:reel 320s linear infinite; }
   .hero__track img { height:100%; width:auto; aspect-ratio:4/3; object-fit:cover; flex:none; margin-right:6px; }
   @keyframes reel { to { transform:translateX(-50%); } }
+  /* 7 menu items: keep the logo full size and tighten the links on smaller laptops */
+  .nav__logo { flex:none; }
+  @media (min-width:1201px) and (max-width:1480px) { .nav ul a { padding:21px 10px; font-size:14px; } .nav__logo img { width:210px; } }
   .early__reel { position:relative; overflow:hidden; background:#e9e4de; }
   .early__track { display:flex; height:100%; width:max-content; animation:reel 60s linear infinite; }
   .early__track img { height:100%; width:auto; aspect-ratio:1320/792; object-fit:cover; flex:none; margin-right:6px; }
@@ -652,7 +655,6 @@
   }
 </style>
 <script>document.documentElement.dataset.m="a";</script>
-<link rel="stylesheet" href="/assets/guide.css">
 </head>
 <body>
 
@@ -662,7 +664,10 @@
     <a class="nav__logo" href="#top" aria-label="Casa Blanca, home"><img src="/assets/casa-blanca.png" alt="Casa Blanca" width="1280" height="135"></a>
     <ul>
       <li><a href="#deals">Deal History</a></li>
-      <li><a href="/coop">Co-op Checklist</a></li>
+      <li><a href="/timeline">Timeline</a></li>
+      <li><a href="/requirements">Requirements</a></li>
+      <li><a href="/closing-costs">Closing Costs</a></li>
+      <li><a href="/partners">Partners</a></li>
       <li><a href="#connect">Let's Connect</a></li>
       <li><a href="tel:+15165785996">(516) 578-5996</a></li>
     </ul>
@@ -674,7 +679,10 @@
 <div class="menu" id="menu" aria-hidden="true">
   <button class="menu__close" id="menuClose" aria-label="Close menu">&times;</button>
   <a href="#deals">Deal History</a>
-  <a href="/coop">Co-op Checklist</a>
+  <a href="/timeline">Timeline</a>
+  <a href="/requirements">Requirements</a>
+  <a href="/closing-costs">Closing Costs</a>
+  <a href="/partners">Partners</a>
   <a href="#connect">Let's Connect</a>
   <a href="tel:+15165785996">(516) 578-5996</a>
 </div>
@@ -764,115 +772,6 @@
   </article>
 </section>
 
-<!-- PURCHASING TIMELINE -->
-<section class="gd" id="timeline" aria-labelledby="tl-h">
-  <div class="gd__head reveal">
-    <div><p class="gd__eyebrow">Buyer&rsquo;s guide</p><h2 class="h2" id="tl-h">Purchasing Timeline</h2><p class="gd__sub">Tap any stage to see what happens and how long it usually takes</p></div>
-    <span class="gd__count">9 stages</span>
-  </div>
-  <div class="tl reveal" id="tl">
-    <div class="tl__row" id="tlRow"></div>
-    <div class="tl__detail" id="tlDetail" aria-live="polite">
-      <div class="tl__big num" id="tlBig">01</div>
-      <div class="tl__info"><span class="tl__tag" id="tlTag"><i></i><span></span></span><h3 class="tl__name" id="tlName"></h3><span class="tl__dur" id="tlDur"></span><p class="tl__desc" id="tlDesc"></p></div>
-      <div class="tl__nav"><button type="button" id="tlPrev" aria-label="Previous stage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="tlNext" aria-label="Next stage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    </div>
-  </div>
-  <p class="tl__note reveal">Typical New York City timing. Every deal, lender and building moves at its own pace</p>
-</section>
-
-<!-- BUYING REQUIREMENTS -->
-<div class="gd-band">
-<section class="gd" id="requirements" aria-labelledby="req-h">
-  <div class="gd__head reveal">
-    <div><p class="gd__eyebrow">Buyer&rsquo;s guide</p><h2 class="h2" id="req-h">Buying Requirements</h2><p class="gd__sub">What you&rsquo;ll need to make an offer, and what the building will ask for</p></div>
-    <div class="seg2" id="reqSeg" role="group" aria-label="Home type" style="margin-left:auto"><button type="button" data-v="coop" aria-pressed="true">Co-op</button><button type="button" data-v="condo" aria-pressed="false">Condo</button></div>
-  </div>
-  <article class="req reveal" id="req">
-    <div class="req__pic">
-      <img class="on" data-v="coop" src="assets/deals/8-east-96-street-new_york-4c.jpg" width="768" height="576" loading="lazy" alt="Prewar co-op living room on the Upper East Side">
-      <img data-v="condo" src="assets/deals/the-benson-condominium-10n.jpg" width="768" height="576" loading="lazy" alt="Condo living room with floor-to-ceiling windows">
-      <span class="req__cap" id="reqCap">8 East 96th Street, sold by Ashley</span>
-    </div>
-    <div class="req__body" id="reqBody"></div>
-  </article>
-</section>
-</div>
-
-<!-- CLOSING COST CALCULATOR -->
-<section class="gd" id="closing-costs" aria-labelledby="cc-h">
-  <div class="gd__head reveal">
-    <div><p class="gd__eyebrow">Buyer &amp; seller</p><h2 class="h2" id="cc-h">Closing Cost Calculator</h2><p class="gd__sub">Paste a StreetEasy link or type a price to see both sides of the closing</p></div>
-    <span class="gd__count">NYC rates</span>
-  </div>
-  <div class="cc reveal">
-    <div class="cc__in">
-      <label class="cc__lab" for="seUrl">StreetEasy link</label>
-      <form class="cc__se" id="seForm" autocomplete="off">
-        <div class="f"><img src="assets/icon-streeteasy.png" alt="" width="18" height="18"><input class="inp" id="seUrl" type="url" inputmode="url" placeholder="https://streeteasy.com/building/…"></div>
-        <button class="cc__btn" id="seBtn" type="submit">Fill from StreetEasy</button>
-      </form>
-      <p class="cc__st" id="seStatus" role="status" aria-live="polite"></p>
-      <div class="cc__or">No link handy? Tell us about the home</div>
-      <div class="cc__grid">
-        <div><label class="cc__lab" for="ccPrice">Price</label><input class="inp num" id="ccPrice" inputmode="numeric" value="$1,000,000"></div>
-        <div><span class="cc__lab" id="typeLab">Home type</span>
-          <div class="seg2" id="ccType" role="group" aria-labelledby="typeLab" style="--n:3"><button type="button" data-v="condo" aria-pressed="true">Condo</button><button type="button" data-v="coop" aria-pressed="false">Co-op</button><button type="button" data-v="house" aria-pressed="false">House</button></div>
-        </div>
-        <div class="finbox"><span class="cc__lab" id="finLab">Buyer mortgage</span>
-          <div class="cc__fin">
-            <div class="seg2" id="ccFin" role="group" aria-labelledby="finLab" style="--n:5"><button type="button" data-v="0" aria-pressed="false">Cash</button><button type="button" data-v="70" aria-pressed="false">70%</button><button type="button" data-v="75" aria-pressed="false">75%</button><button type="button" data-v="80" aria-pressed="true">80%</button><button type="button" data-v="90" aria-pressed="false">90%</button></div>
-            <input class="inp num" id="ccLoan" inputmode="numeric" aria-label="Loan amount" value="$800,000">
-          </div>
-        </div>
-      </div>
-      <div class="cc__more">
-        <label class="tog"><input type="checkbox" id="newDev"><span class="sw" aria-hidden="true"></span><span>New development<small>Buyer pays the sponsor&rsquo;s transfer taxes</small></span></label>
-        <label class="tog"><input type="checkbox" id="hasMtg" checked><span class="sw" aria-hidden="true"></span><span>Seller has a loan<small>Payoff and satisfaction fees</small></span></label>
-        <label class="tog"><input type="checkbox" id="poa"><span class="sw" aria-hidden="true"></span><span>Seller signs by POA<small>Power of attorney recording</small></span></label>
-        <div id="bAttyBox"><label class="cc__lab" for="bAtty">Buyer&rsquo;s attorney</label><input class="inp num" id="bAtty" inputmode="numeric" value="$3,500"></div>
-        <div id="sAttyBox"><label class="cc__lab" for="sAtty">Seller&rsquo;s attorney</label><input class="inp num" id="sAtty" inputmode="numeric" value="$3,500"></div>
-        <div id="flipBox"><label class="cc__lab" for="flip">Flip tax</label><div class="pct"><input class="inp num" id="flip" inputmode="decimal" value="0"></div></div>
-        <div id="commBox"><label class="cc__lab" for="comm">Broker commission</label><div class="pct"><input class="inp num" id="comm" inputmode="decimal" value="6"></div></div>
-      </div>
-    </div>
-    <div class="cc__sum" aria-label="Summary">
-      <div class="prop"><div class="k">Property</div><div class="addr" id="sumAddr">--</div><div class="s" id="sumType">--</div></div>
-      <div class="price"><div class="k">Price</div><div class="v num" id="sumPrice">--</div><div class="s" id="sumLoan">--</div></div>
-      <div class="buyer"><div class="k">Buyer pays</div><div class="v num" id="sumBuyer">--</div><div class="s" id="sumBuyerS">--</div></div>
-      <div class="seller"><div class="k">Seller pays</div><div class="v num" id="sumSeller">--</div><div class="s" id="sumSellerS">--</div></div>
-    </div>
-    <div class="cc__sides">
-      <div class="cc__side buyer">
-        <div class="cc__hd"><div><span class="cc__who">Buying</span><h3>Buyer closing costs</h3></div><div class="cc__tot"><b class="num" id="bTot">--</b><span id="bPct">--</span></div></div>
-        <div class="cc__key"><span id="bKeyL">Cash needed at closing</span><b class="num" id="bKey">--</b></div>
-        <div class="cc__stack" id="bStack" aria-hidden="true"></div><div class="cc__leg" id="bLegend"></div><div id="bRows"></div>
-      </div>
-      <div class="cc__side seller">
-        <div class="cc__hd"><div><span class="cc__who">Selling</span><h3>Seller closing costs</h3></div><div class="cc__tot"><b class="num" id="sTot">--</b><span id="sPct">--</span></div></div>
-        <div class="cc__key"><span>Net to the seller</span><b class="num" id="sKey">--</b></div>
-        <div class="cc__stack" id="sStack" aria-hidden="true"></div><div class="cc__leg" id="sLegend"></div><div id="sRows"></div>
-      </div>
-    </div>
-    <div class="cc__fine">
-      <p><b>These are estimates.</b> Taxes follow current NYC and New York State rates. Title, lender and building fees are typical amounts; your building, lender and attorney set the real numbers. Cash needed at closing is the down payment plus closing costs, before any contract deposit already paid.</p>
-      <a class="btn btn--wine-solid" href="tel:+15165785996">Talk it through with Ashley</a>
-    </div>
-  </div>
-</section>
-
-<!-- REFERRED PARTNERS (stays hidden until the PARTNERS list in assets/guide.js has people in it) -->
-<div class="gd-band" id="partnersBand" hidden>
-<section class="gd" id="partners" aria-labelledby="pt-h">
-  <div class="gd__head reveal">
-    <div><p class="gd__eyebrow">Trusted network</p><h2 class="h2" id="pt-h">Referred Partners</h2><p class="gd__sub">The lenders, attorneys and pros Ashley trusts with her own clients</p></div>
-    <span class="gd__count" id="ptCount"></span>
-  </div>
-  <div class="pt-f reveal" id="ptFilter" role="group" aria-label="Filter partners"></div>
-  <div class="pt-grid" id="ptGrid"></div>
-</section>
-</div>
-
 <!-- HOME VALUATION -->
 <section class="val shade" id="valuation">
   <div class="val__bg ph" data-label=""></div>
@@ -938,7 +837,10 @@
       <ul class="foot__nav">
         <li><a href="#top">Home</a></li>
         <li><a href="#about">About Ashley</a></li>
+        <li><a href="/timeline">Purchasing Timeline</a></li>
+        <li><a href="/requirements">Buying Requirements</a></li>
         <li><a href="/closing-costs">Closing Costs</a></li>
+        <li><a href="/partners">Referred Partners</a></li>
         <li><a href="/monthly-payment">Monthly Payment</a></li>
         <li><a href="/coop">Co-op Checklist</a></li>
         <li><a href="#connect">Let's Connect</a></li>
@@ -1152,6 +1054,5 @@
   new MutationObserver(function(){ L.scrollLeft=0; upd(); }).observe(L,{childList:true}); upd();
 })();
 </script>
-<script src="/assets/guide.js" defer></script>
 </body>
 </html>

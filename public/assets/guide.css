@@ -267,3 +267,13 @@
   .pt-grid { grid-template-columns:1fr; }
 }
 @media (prefers-reduced-motion:reduce) { .gd *, .gd *::before { transition:none !important; } }
+
+/* ---------- stand-alone pages (timeline, requirements, closing costs, partners) ---------- */
+.gd-page .gd .h2 { font-size:50px; text-transform:uppercase; }
+.gd-page .gd { padding-top:64px; padding-bottom:96px; }
+.gd-page .btn--wine-solid { background:#6b1322; color:#fff; border-color:#6b1322; } .gd-page .btn--wine-solid:hover { background:#4a0d18; border-color:#4a0d18; }
+.gd-faq { margin-top:64px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 56px; }
+.gd-faq h3 { font:400 22px/1.2 var(--serif); margin-bottom:8px; color:#1d1b19; }
+.gd-faq p { font-size:15px; line-height:1.7; color:var(--dim); }
+@media (max-width:960px) { .gd-faq { grid-template-columns:1fr; } }
+@media (max-width:768px) { .gd-page .gd .h2 { font-size:32px; } .gd-page .gd { padding-top:40px; padding-bottom:64px; } }
