@@ -17,6 +17,7 @@
   ];
   const NAV = [['', '/', 'Home'], ...LINKS];
   const page = document.body.dataset.page || '';
+  { const sc = document.createElement('script'); sc.src = `${BASE}/assets/nav-more.js`; sc.defer = true; document.head.appendChild(sc); }
   const cur = (k) => (k && k === page ? ' aria-current="page"' : '');
   const items = NAV.map(([k, h, t]) => `<li><a href="${h}"${cur(k)}>${t}</a></li>`).join('') + `<li class="nav__call"><a href="${TEL}">${PHONE}</a><a class="nav__connect" href="/#connect">Contact</a></li>`;
 

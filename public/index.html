@@ -600,6 +600,23 @@
     .dlist { padding:12px; grid-template-columns:1fr; }
     .dmapwrap { border-left:0; border-top:1px solid var(--sky-line); }
   }
+/* Top bar, one line per label: calm title case, links that don't fit go under "More" (assets/nav-more.js) */
+.nav ul a, .nav ul .nav__more-btn { white-space:nowrap; max-width:none; text-transform:none; font:500 14px/20px var(--sans); letter-spacing:0; padding:10px 11px; }
+.nav ul a[aria-current="page"], .nav__more.has-current > .nav__more-btn { box-shadow:none; background:linear-gradient(currentColor,currentColor) no-repeat center bottom 4px / calc(100% - 22px) 1.5px; }
+.nav ul .nav__call a { font-size:14px; padding:2px 0 2px 16px; }
+.nav ul .nav__call .nav__connect { font:500 11px/16px var(--sans); letter-spacing:.14em; text-transform:uppercase; padding-top:0; }
+.nav__more { position:relative; }
+.nav__more[hidden] { display:none; }
+.nav__more-btn { display:flex; align-items:center; gap:6px; border:0; background:none; color:inherit; cursor:pointer; transition:opacity .2s; }
+.nav__more-btn:hover { opacity:.6; }
+.nav__more-btn svg { transition:transform .25s ease; }
+.nav__more.open .nav__more-btn svg { transform:rotate(180deg); }
+.nav ul.nav__more-panel { position:absolute; top:calc(100% + 10px); right:0; display:flex; flex-direction:column; min-width:240px; padding:8px; background:#fff; border:1px solid rgba(0,0,0,.08); border-radius:12px; box-shadow:0 18px 40px -12px rgba(0,0,0,.22); opacity:0; visibility:hidden; transform:translateY(-6px); transition:opacity .2s ease, transform .2s ease, visibility 0s .2s; z-index:60; }
+.nav__more.open .nav__more-panel { opacity:1; visibility:visible; transform:none; transition:opacity .2s ease, transform .2s ease; }
+.nav ul.nav__more-panel a { padding:10px 14px; border-radius:8px; text-align:left; }
+.nav ul.nav__more-panel a:hover { opacity:1; background:rgba(0,0,0,.05); }
+.nav ul.nav__more-panel a[aria-current="page"] { background:rgba(0,0,0,.05); }
+@media (max-width:1560px) { .nav ul a, .nav ul .nav__more-btn { font-size:13.5px; padding:10px 9px; } }
 </style>
 <style>
   /* Meet Ashley: wide photo + bio, balanced heights */
@@ -1288,5 +1305,6 @@
   new MutationObserver(function(){ L.scrollLeft=0; upd(); }).observe(L,{childList:true}); upd();
 })();
 </script>
+<script src="/assets/nav-more.js" defer></script>
 </body>
 </html>
