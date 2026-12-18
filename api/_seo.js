@@ -14,6 +14,7 @@ const PAGES = [
   { path: '/monthly-payment', title: 'Monthly Payment Calculator' },
   { path: '/closing-costs', title: 'Closing Cost Calculator' },
   { path: '/partners', title: 'Preferred Partners' },
+  { path: '/privacy', title: 'Privacy Policy' },
 ];
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')

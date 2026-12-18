@@ -44,6 +44,10 @@
   .dfoot { display:grid; grid-template-columns:1.4fr repeat(3, max-content); justify-content:space-between; align-items:start; gap:48px; }
   .foot .dfoot__name { margin:0 0 16px; font:400 26px/1.1 var(--serif); color:#000; }
   .dfoot__me > a, .dfoot__me > p:not(.dfoot__name) { display:table; margin:0 0 6px; font-size:14px; color:inherit; }
+  .foot .dfoot__name { margin-bottom:6px; }
+  .foot .dfoot__me .dfoot__title { margin:0 0 16px; font:500 11px/1.6 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:#6b1322; }
+  .foot .dfoot__me .dfoot__legal { display:flex; gap:10px; margin:20px 0 0; font-size:13px; white-space:nowrap; }
+  .dfoot__legal a { text-decoration:underline; text-underline-offset:3px; color:inherit; }
   .dfoot__me .dfoot__addr { margin-top:14px; color:#555; line-height:1.6; }
   .dfoot__me .socials { justify-content:flex-start !important; margin-top:22px; }
   .dfoot__col { margin:0; padding:0; }
@@ -132,10 +136,11 @@ html.dmenu-lock { overflow:hidden; }`;
       const addr = info.querySelector('.foot__col p');
       const df = document.createElement('div');
       df.className = 'dfoot';
-      df.innerHTML = `<div class="dfoot__me"><p class="dfoot__name">Ashley Epstein</p>${tel ? `<a href="${tel.getAttribute('href')}">${tel.textContent.trim()}</a>` : ''}<a href="mailto:a.epstein@casa-blanca.com">a.epstein@casa-blanca.com</a>${addr ? `<p class="dfoot__addr">${addr.innerHTML}</p>` : ''}</div>`
+      df.innerHTML = `<div class="dfoot__me"><p class="dfoot__name">Ashley Epstein</p><p class="dfoot__title">Licensed Real Estate Salesperson<br>Casa Blanca Real Estate</p>${tel ? `<a href="${tel.getAttribute('href')}">${tel.textContent.trim()}</a>` : ''}<a href="mailto:a.epstein@casa-blanca.com">a.epstein@casa-blanca.com</a>${addr ? `<p class="dfoot__addr">${addr.innerHTML}</p>` : ''}</div>`
         + GROUPS.map(([lbl, items]) => `<nav class="dfoot__col" aria-label="${lbl} (footer)"><p class="dfoot__lbl">${lbl}</p>${items.map(flink).join('')}</nav>`).join('');
       const soc = info.querySelector('.socials');
       if (soc) df.firstElementChild.appendChild(soc.cloneNode(true));
+      df.firstElementChild.insertAdjacentHTML('beforeend', '<p class="dfoot__legal"><a href="/fair-housing-notice.pdf" target="_blank" rel="noopener">Fair Housing Notice</a><span aria-hidden="true">·</span><a href="/privacy">Privacy Policy</a></p>');
       info.appendChild(df);
     }
 
