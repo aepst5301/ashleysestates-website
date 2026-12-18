@@ -38,6 +38,20 @@
 .dmenu__social { width:50px; height:50px; border-radius:50%; display:grid !important; place-items:center; background:#d9c3b4; color:#fff !important; text-decoration:none !important; transition:background .2s; }
 .dmenu__social:hover { background:var(--ox); }
 @media (prefers-reduced-motion: reduce) { .dmenu, .dmenu.open { transition:none; } }
+@media ${DESKTOP} {
+  .foot .foot__info > :not(.dfoot) { display:none !important; }
+  .foot .foot__info { display:block; }
+  .dfoot { display:grid; grid-template-columns:1.4fr repeat(3, max-content); justify-content:space-between; align-items:start; gap:48px; }
+  .foot .dfoot__name { margin:0 0 16px; font:400 26px/1.1 var(--serif); color:#000; }
+  .dfoot__me > a, .dfoot__me > p:not(.dfoot__name) { display:table; margin:0 0 6px; font-size:14px; color:inherit; }
+  .dfoot__me .dfoot__addr { margin-top:14px; color:#555; line-height:1.6; }
+  .dfoot__me .socials { justify-content:flex-start !important; margin-top:22px; }
+  .dfoot__col { margin:0; padding:0; }
+  .foot .dfoot__lbl { margin:6px 0 18px; font:500 12px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:#6b1322; }
+  .dfoot__col a { display:table; margin:0 0 12px; font-size:15px; color:inherit; white-space:nowrap; background:linear-gradient(currentColor,currentColor) no-repeat left bottom / 0 1px; padding-bottom:2px; transition:background-size .3s ease; }
+  .dfoot__col a:hover { background-size:100% 1px; }
+}
+@media not all and ${DESKTOP} { .dfoot { display:none !important; } }
 html.dmenu-lock { overflow:hidden; }`;
 
   const burger = '<svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h24M0 7h24M0 13h24"/></svg>';
@@ -96,6 +110,22 @@ html.dmenu-lock { overflow:hidden; }`;
   </div>
 </div>`;
     document.body.appendChild(menu);
+
+    // Footer: same Buy / Plan / Ashley groups (desktop only; phones keep the old footer)
+    const info = document.querySelector('.foot .foot__info');
+    if (info && !info.querySelector('.dfoot')) {
+      const fl = {};
+      info.querySelectorAll('.foot__nav a').forEach((a) => { fl[a.textContent.trim()] = a.getAttribute('href'); });
+      const flink = (t) => (fl[t] ? `<a href="${fl[t]}">${t}</a>` : '');
+      const addr = info.querySelector('.foot__col p');
+      const df = document.createElement('div');
+      df.className = 'dfoot';
+      df.innerHTML = `<div class="dfoot__me"><p class="dfoot__name">Ashley Epstein</p>${tel ? `<a href="${tel.getAttribute('href')}">${tel.textContent.trim()}</a>` : ''}<a href="mailto:a.epstein@casa-blanca.com">a.epstein@casa-blanca.com</a>${addr ? `<p class="dfoot__addr">${addr.innerHTML}</p>` : ''}</div>`
+        + GROUPS.map(([lbl, items]) => `<nav class="dfoot__col" aria-label="${lbl} (footer)"><p class="dfoot__lbl">${lbl}</p>${items.map(flink).join('')}</nav>`).join('');
+      const soc = info.querySelector('.socials');
+      if (soc) df.firstElementChild.appendChild(soc.cloneNode(true));
+      info.appendChild(df);
+    }
 
     const openBtn = bar.querySelector('.dnav__menu');
     const closeBtn = menu.querySelector('.dmenu__close');
