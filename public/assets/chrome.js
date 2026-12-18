@@ -34,7 +34,7 @@
 <div class="menu" id="menu" aria-hidden="true">
   <button class="menu__close" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   <nav class="menu__links" aria-label="Menu">
-    ${LINKS.map(([k, h, t]) => `<a href="${h}"${cur(k)}>${t}</a>`).join('')}<a href="/#connect">Contact</a>
+    ${NAV.map(([k, h, t]) => `<a href="${h}"${cur(k)}>${t}</a>`).join('')}<a href="/#connect">Contact</a>
   </nav>
   <div class="menu__info">
     <p class="menu__lbl">Contact</p>
