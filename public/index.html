@@ -760,6 +760,24 @@
   .tstB__arrow[disabled] { opacity:.35; cursor:default; }
   .tstB__arrow:focus-visible, .tstB__dot:focus-visible { outline:2px solid var(--ox); outline-offset:2px; }
   @media (prefers-reduced-motion: reduce) { .tstB__track { scroll-behavior:auto; } }
+  /* Phones: whole section (heading + card + controls) fits in one screen */
+  @media (max-width:768px) {
+    .tst { padding-top:56px; }
+    .tst__head { margin-bottom:16px; }
+    .tst__eyebrow { margin-bottom:10px; font-size:11px; }
+    .tst__head .h2 { font-size:28px; }
+    .tst__card { padding:22px 18px 16px; }
+    .tst__mark { top:12px; left:12px; width:34px; }
+    .tst__quote p.tst__lead { font-size:18px; line-height:1.4; }
+    .tst__quote p { font-size:14px; line-height:1.55; margin-top:10px; }
+    .tstB__slide .tst__by { margin-top:16px; padding-top:12px; gap:12px; }
+    .tst__av { width:36px; height:36px; font-size:12px; }
+    .tst__name { font-size:14px; }
+    .tst__role { font-size:10px; }
+    .tstB__track { gap:16px; padding-bottom:28px; margin-bottom:-24px; }
+    .tstB__ctrl { margin-top:12px; }
+    .tstB__arrow { width:40px; height:40px; }
+  }
 
   /* In the Media (cloned from gongrealty.com, restyled) */
   .media { max-width:1440px; margin:0 auto; padding:120px var(--gutter) 40px; --ox:#5e1621; --ox-dk:#3f0d15; --sky-lt:#eaf3f9; --sky-line:#cbdcea; --line:#e6e0db; --dim:#5d5853; --dim2:#8a847e; }
