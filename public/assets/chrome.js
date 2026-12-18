@@ -57,6 +57,7 @@
     <div>
       <ul class="foot__nav"><li><a href="/">Home</a></li>${LINKS.map(([, h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>
       <ul class="socials">
+        <li><a href="https://www.instagram.com/ashleysestates/" target="_blank" rel="noopener" aria-label="Ashley's Estates on Instagram">${ig}</a></li>
       </ul>
     </div>
   </div>
